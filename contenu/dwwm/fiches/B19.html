@@ -2028,6 +2028,14 @@
       .a-sorte .contenu {
         font-weight: 400;
       }
+      /* La ligne choisie dans une liste, redite en entier sous la liste fermée. */
+      .a-apparier > li > .choisie {
+        display: block;
+        width: 100%;
+      }
+      .a-apparier > li > .choisie:empty {
+        display: none;
+      }
       /* Un tableau à deux colonnes de lignes de code, lu ligne à ligne. */
       .table-lue td.mono {
         font-size: 0.6875rem;
@@ -2107,8 +2115,9 @@
       <div data-ecran="Le lendemain">
         <p class="accroche">
           Le lendemain, Awa reçoit une plainte. La borne a fonctionné toute la journée sans afficher
-          un seul message d’erreur. Pourtant, une voiture restée 30 minutes pile s’est vu demander 2
-          euros. Le panneau du parking dit : « Gratuit jusqu’à 30 minutes comprises. »
+          un seul message d’erreur, le texte qu’une machine montre quand elle ne peut pas continuer.
+          Pourtant, une voiture restée 30 minutes pile s’est vu demander 2 euros. Le panneau du
+          parking dit : « Gratuit jusqu’à 30 minutes comprises. »
         </p>
         <div
           class="ex"
@@ -2141,11 +2150,11 @@
         <p>
           Ce bloc ouvre le module « Introduction à la programmation » et sa première partie, « Du
           problème au programme ». Tu sais déjà lire une condition avec ET, OU et NON, te déplacer
-          dans la fenêtre de commandes et créer un fichier. Ici, tu ne lances encore rien sur ta
-          machine : tu apprends à poser un problème, à écrire sa méthode et à la suivre à la main.
-          Le bloc suivant, « Python sur son poste », te fera lancer ton premier programme, un texte
-          qu’un ordinateur suit ligne après ligne ; chaque bloc du module partira ensuite d’une
-          méthode écrite comme ici.
+          dans la fenêtre de commandes et créer un fichier. Ici, tu ne fais encore rien fonctionner
+          sur ta machine : tu apprends à poser un problème, à écrire sa méthode et à la suivre à la
+          main. Le bloc suivant, « Python sur son poste », te fera lancer ton premier programme,
+          c’est-à-dire demander à un ordinateur de suivre un texte écrit pour lui ; chaque bloc du
+          module partira ensuite d’une méthode écrite comme ici.
         </p>
         <h3>À quoi ça sert</h3>
         <p>
@@ -2259,7 +2268,7 @@
             <p class="discret">Pour lire :</p>
             <ul>
               <li>
-                Un programme est un texte qu’un ordinateur suit ligne après ligne. Le lancer, c’est
+                Un programme est un texte écrit pour qu’un ordinateur le suive. Le lancer, c’est
                 demander à l’ordinateur de le suivre.
               </li>
             </ul>
@@ -2715,12 +2724,12 @@ AFFICHER prix</pre>
         <ul>
           <li>
             <span class="mono">LIRE duree</span> : attendre une valeur donnée de l’extérieur (ici,
-            la durée du ticket) et la ranger sous le nom <span class="mono">duree</span>.
+            la durée du ticket) et l’affecter au nom <span class="mono">duree</span>.
           </li>
           <li>
-            <span class="mono">prix ← 2</span> : ranger la valeur 2 sous le nom
-            <span class="mono">prix</span>. Le terme est <strong>affecter</strong> : cette ligne
-            affecte 2 à <span class="mono">prix</span>. On dit « prix reçoit 2 ».
+            <span class="mono">prix ← 2</span> : <strong>affecter</strong> la valeur 2 au nom
+            <span class="mono">prix</span>. On lit « prix reçoit 2 ». Une image aide : la valeur est
+            rangée sous le nom.
           </li>
           <li>
             <span class="mono">AFFICHER prix</span> : montrer une valeur, une seule, à la personne
@@ -2728,8 +2737,8 @@ AFFICHER prix</pre>
           </li>
           <li>
             <span class="mono">=</span> compare deux valeurs dans une condition :
-            <span class="mono">SI duree = 30 ALORS</span>. Il ne range jamais rien. La borne se sert
-            de deux autres comparaisons : ≤ (inférieur ou égal à) et
+            <span class="mono">SI duree = 30 ALORS</span>. Il n’affecte jamais rien. La borne se
+            sert de deux autres comparaisons : ≤ (inférieur ou égal à) et
             <span class="mono">&lt;</span> (strictement inférieur à).
           </li>
         </ul>
@@ -2740,21 +2749,21 @@ AFFICHER prix</pre>
           data-reponse="fleche"
           data-aide1="Cherche la ligne où un nom reçoit une valeur."
           data-aide2="Relis ce que fait chacune des trois écritures : la flèche, le signe =, AFFICHER."
-          data-explication="prix ← 5 affecte 5 à prix. SI prix = 5 ALORS compare ; AFFICHER 5 montre 5 sans rien ranger."
-          data-variante-enonce="← range la valeur de droite sous le nom de gauche ; = compare deux valeurs. Laquelle de ces lignes attend une valeur donnée de l’extérieur ?"
+          data-explication="prix ← 5 affecte 5 à prix. SI prix = 5 ALORS compare ; AFFICHER 5 montre 5 sans rien affecter."
+          data-variante-enonce="← affecte (range) la valeur de droite au nom de gauche ; = compare deux valeurs. Laquelle de ces lignes attend une valeur donnée de l’extérieur ?"
           data-variante-reponse="lire"
           data-variante-options="lire=LIRE age|fleche=age ← 12|aff=AFFICHER age"
           data-variante-retours="fleche=D’où vient le 12 : de l’extérieur, ou de la ligne elle-même ?|aff=Cette ligne reçoit-elle une valeur, ou en montre-t-elle une ?"
           data-variante-aide1="Cherche la ligne dont la valeur n’est pas écrite dans le texte."
           data-variante-aide2="Relis ce que fait chacune des trois écritures : LIRE, la flèche, AFFICHER."
-          data-variante-explication="LIRE age attend une valeur donnée de l’extérieur et la range sous age. age ← 12 range une valeur écrite dans la ligne ; AFFICHER age en montre une."
+          data-variante-explication="LIRE age attend une valeur donnée de l’extérieur et l’affecte à age. age ← 12 affecte une valeur écrite dans la ligne ; AFFICHER age en montre une."
         >
-          <p class="q">Laquelle de ces lignes range 5 sous le nom prix ?</p>
+          <p class="q">Laquelle de ces lignes affecte 5 au nom prix ?</p>
           <ul class="options">
             <li data-option="fleche"><span class="mono">prix ← 5</span></li>
             <li
               data-option="egal"
-              data-retour="Dans cette ligne, le signe = range-t-il, ou compare-t-il ?"
+              data-retour="Dans cette ligne, le signe = affecte-t-il, ou compare-t-il ?"
             >
               <span class="mono">SI prix = 5 ALORS</span>
             </li>
@@ -2776,9 +2785,9 @@ AFFICHER prix</pre>
         <p>
           <strong>Un nom</strong>, comme <span class="mono">duree</span> ou
           <span class="mono">prix</span>, désigne une valeur gardée en mémoire. Les lignes suivantes
-          peuvent la relire, ou la remplacer par une autre. « Ranger » est une image, et elle a une
-          limite : sous un nom, il n’y a jamais qu’une valeur à la fois ; en ranger une nouvelle
-          efface l’ancienne.
+          peuvent la relire, ou la remplacer par une autre. « Ranger une valeur sous un nom » est
+          l’image de l’affectation, et elle a une limite : sous un nom, il n’y a jamais qu’une
+          valeur à la fois ; en affecter une nouvelle efface l’ancienne.
         </p>
         <pre
           class="listing"
@@ -2802,7 +2811,7 @@ AFFICHER total</pre>
           data-aide2="La deuxième ligne se calcule une fois, avec la valeur que prix a à ce moment-là."
           data-aide3="La troisième ligne remplace la valeur de prix ; elle ne touche pas à total."
           data-explication="À la deuxième ligne, prix vaut 2 : total reçoit 3. La troisième remplace prix par 5, sans toucher à total. La dernière affiche 3."
-          data-variante-enonce="Chaque numéro ouvre une ligne ; ← range la valeur de droite sous le nom de gauche. (1) age ← 10 (2) reduction ← age - 4 (3) age ← 12 (4) AFFICHER reduction. Quel nombre s’affiche ?"
+          data-variante-enonce="Chaque numéro ouvre une ligne ; ← affecte (range) la valeur de droite au nom de gauche. (1) age ← 10 (2) reduction ← age - 4 (3) age ← 12 (4) AFFICHER reduction. Quel nombre s’affiche ?"
           data-variante-reponse="6"
           data-variante-accepte="6"
           data-variante-clavier="Le nombre affiché"
@@ -2814,7 +2823,7 @@ AFFICHER total</pre>
           <div class="cadre pour-lire">
             <p class="discret">Pour lire :</p>
             <ul>
-              <li>La flèche ← range la valeur de droite sous le nom de gauche.</li>
+              <li>La flèche ← affecte (range) la valeur de droite au nom de gauche.</li>
             </ul>
           </div>
           <p class="q">Écris le nombre affiché par la dernière de ces quatre lignes.</p>
@@ -2835,15 +2844,13 @@ AFFICHER total</pre>
             Les mots-clés, les mots fixes du pseudo-code, en majuscules :
             <span class="mono">LIRE</span>, <span class="mono">AFFICHER</span>,
             <span class="mono">SI</span>, <span class="mono">ALORS</span>,
-            <span class="mono">SINON</span>, <span class="mono">FIN SI</span>. Ceux que tu connais
-            de « Décider : la logique » en sont aussi : <span class="mono">ET</span>,
-            <span class="mono">OU</span>, <span class="mono">NON</span> relient ou renversent des
-            conditions ; <span class="mono">VRAI</span> et <span class="mono">FAUX</span> sont les
-            deux valeurs d’une condition.
+            <span class="mono">SINON</span>, <span class="mono">FIN SI</span>. Les mots de « Décider
+            : la logique » (<span class="mono">ET</span>, <span class="mono">OU</span>,
+            <span class="mono">NON</span>) s’écrivent de même, en majuscules.
           </li>
           <li>
-            ← range une valeur sous un nom ; <span class="mono">=</span> compare deux valeurs, il ne
-            range rien.
+            ← affecte (range) une valeur à un nom ; <span class="mono">=</span> compare deux
+            valeurs, il n’affecte rien.
           </li>
           <li>
             Un nom en minuscules, en un seul mot, sans espace ni accent ; deux mots se relient par
@@ -2862,13 +2869,8 @@ AFFICHER total</pre>
           </li>
         </ul>
         <p>
-          Au clavier, quatre signes se tapent en deux touches :
-          <span class="mono">&lt;-</span> pour ←, <span class="mono">&lt;=</span> pour ≤,
-          <span class="mono">&gt;=</span> pour ≥ (supérieur ou égal à),
-          <span class="mono">!=</span> pour ≠ (différent de).
-          <span class="mono">&gt;</span> (strictement supérieur à) se tape tel quel, comme
-          <span class="mono">&lt;</span>. Pour calculer :
-          <span class="mono">+ - * /</span> ajoutent, soustraient, multiplient, divisent.
+          Au clavier, la flèche ← se tape en deux touches : <span class="mono">&lt;-</span>. Les
+          autres signes te seront donnés là où ils servent.
         </p>
         <div
           class="ex"
@@ -2876,9 +2878,9 @@ AFFICHER total</pre>
           data-id="convention-ligne"
           data-reponse="bon"
           data-aide1="Regarde d’abord le nom, à gauche : relis la règle des noms."
-          data-aide2="Regarde ensuite le signe : lequel range une valeur, lequel compare ?"
+          data-aide2="Regarde ensuite le signe : lequel affecte une valeur, lequel compare ?"
           data-explication="prix_reduit est en minuscules, en un seul mot, sans accent, et <- est la flèche tapée au clavier."
-          data-variante-enonce="Pour lire : dans la convention, un mot-clé est en majuscules ; un nom est en minuscules, en un seul mot, sans espace ni accent ; ← (au clavier <-) range une valeur. Laquelle de ces lignes suit la convention ?"
+          data-variante-enonce="Pour lire : dans la convention, un mot-clé est en majuscules ; un nom est en minuscules, en un seul mot, sans espace ni accent ; ← (au clavier <-) affecte (range) une valeur. Laquelle de ces lignes suit la convention ?"
           data-variante-reponse="bon"
           data-variante-options="bon=AFFICHER total_ttc|min=afficher total_ttc|accent=AFFICHER total payé"
           data-variante-retours="min=Comment la convention écrit-elle un mot-clé ?|accent=Combien de mots ce nom compte-t-il, et porte-t-il un accent ?"
@@ -2887,7 +2889,7 @@ AFFICHER total</pre>
           data-variante-explication="AFFICHER est en majuscules, et total_ttc est en minuscules, en un seul mot, sans accent."
         >
           <p class="q">
-            Awa veut ranger 3 sous un nom qui dit « prix réduit ». Quelle ligne suit la convention ?
+            Awa veut affecter 3 à un nom qui dit « prix réduit ». Quelle ligne suit la convention ?
           </p>
           <ul class="options">
             <li data-option="bon"><span class="mono">prix_reduit &lt;- 3</span></li>
@@ -2899,7 +2901,7 @@ AFFICHER total</pre>
             </li>
             <li
               data-option="egal"
-              data-retour="Dans la convention, que fait le signe = : ranger, ou comparer ?"
+              data-retour="Dans la convention, que fait le signe = : affecter, ou comparer ?"
             >
               <span class="mono">Prix_Reduit = 3</span>
             </li>
@@ -2937,7 +2939,7 @@ AFFICHER prix</pre>
           data-aide1="Exécute les lignes une par une, de haut en bas, en notant la valeur de prix."
           data-aide2="Au moment du premier affichage, quelles lignes ont déjà été exécutées ?"
           data-explication="La première ligne affecte 2 à prix, la deuxième l’affiche. La troisième le remplace par 5, la quatrième affiche 5."
-          data-variante-enonce="Chaque numéro ouvre une ligne ; ← range la valeur de droite sous le nom de gauche. (1) total ← 4 (2) total ← 10 (3) AFFICHER total (4) AFFICHER total. Qu’affichent ces lignes, dans l’ordre ?"
+          data-variante-enonce="Chaque numéro ouvre une ligne ; ← affecte (range) la valeur de droite au nom de gauche. (1) total ← 4 (2) total ← 10 (3) AFFICHER total (4) AFFICHER total. Qu’affichent ces lignes, dans l’ordre ?"
           data-variante-reponse="dix-dix"
           data-variante-options="dix-dix=10, puis 10|quatre-dix=4, puis 10|quatre-quatre=4, puis 4"
           data-variante-retours="quatre-dix=Au moment du premier affichage, la ligne 2 a-t-elle déjà été exécutée ?|quatre-quatre=Que vaut total après la ligne 2 ?"
@@ -2948,7 +2950,7 @@ AFFICHER prix</pre>
           <div class="cadre pour-lire">
             <p class="discret">Pour lire :</p>
             <ul>
-              <li>La flèche ← range la valeur de droite sous le nom de gauche.</li>
+              <li>La flèche ← affecte (range) la valeur de droite au nom de gauche.</li>
             </ul>
           </div>
           <p class="q">Awa essaie ces quatre lignes. Qu’affichent-elles, dans l’ordre ?</p>
@@ -3027,24 +3029,24 @@ AFFICHER "Bonne route"</pre>
           data-widget="choix"
           data-id="si-sans-sinon"
           data-reponse="route"
-          data-aide1="Pour 45 minutes, la condition du SI est-elle vraie ?"
+          data-aide1="Pour 50 minutes, la condition du SI est-elle vraie ?"
           data-aide2="La dernière ligne est-elle dans le bloc du SI, ou après FIN SI ?"
-          data-explication="45 ≤ 30 est faux : le bloc du SI n’est pas exécuté. La ligne après FIN SI, elle, s’exécute toujours."
-          data-variante-enonce='Pour lire : < veut dire « strictement inférieur à » ; chaque numéro entre parenthèses ouvre une ligne. (1) LIRE age (2) SI age < 6 ALORS (3) AFFICHER "Entrée gratuite" (4) FIN SI (5) AFFICHER "Bonne baignade". Pour un enfant de 8 ans, qu’affichent ces cinq lignes ?'
+          data-explication="50 ≤ 30 est faux : le bloc du SI n’est pas exécuté. La ligne après FIN SI, elle, s’exécute toujours."
+          data-variante-enonce='Pour lire : < veut dire « strictement inférieur à » ; chaque numéro entre parenthèses ouvre une ligne. (1) LIRE age (2) SI age < 4 ALORS (3) AFFICHER "Entrée gratuite" (4) FIN SI (5) AFFICHER "Bonne visite". Pour un enfant de 8 ans, au musée, qu’affichent ces cinq lignes ?'
           data-variante-reponse="bain"
-          data-variante-options="bain=« Bonne baignade », et rien d’autre|deux=« Entrée gratuite », puis « Bonne baignade »|rien=Rien du tout"
+          data-variante-options="bain=« Bonne visite », et rien d’autre|deux=« Entrée gratuite », puis « Bonne visite »|rien=Rien du tout"
           data-variante-retours="deux=Pour 8 ans, la condition du SI est-elle vraie ?|rien=La dernière ligne dépend-elle du SI ?"
           data-variante-aide1="Pour 8 ans, la condition du SI est-elle vraie ?"
           data-variante-aide2="La dernière ligne est-elle dans le bloc du SI, ou après FIN SI ?"
-          data-variante-explication="8 < 6 est faux : le bloc du SI n’est pas exécuté. La ligne après FIN SI, elle, s’exécute toujours."
+          data-variante-explication="8 < 4 est faux : le bloc du SI n’est pas exécuté. La ligne après FIN SI, elle, s’exécute toujours."
         >
           <p class="q">
-            Une voiture est restée 45 minutes. Qu’affiche ce second texte, celui de cinq lignes ?
+            Une voiture est restée 50 minutes. Qu’affiche ce second texte, celui de cinq lignes ?
           </p>
           <ul class="options">
             <li
               data-option="deux"
-              data-retour="Pour 45 minutes, la condition du SI est-elle vraie ?"
+              data-retour="Pour 50 minutes, la condition du SI est-elle vraie ?"
             >
               « Gratuit », puis « Bonne route »
             </li>
@@ -3100,8 +3102,8 @@ AFFICHER "Bonne route"</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>
-                Le signe ≤ veut dire « inférieur ou égal à » ; la flèche ← range la valeur de droite
-                sous le nom de gauche.
+                Le signe ≤ veut dire « inférieur ou égal à » ; la flèche ← affecte (range) la valeur
+                de droite au nom de gauche.
               </li>
             </ul>
           </div>
@@ -3192,7 +3194,7 @@ AFFICHER "Bonne route"</pre>
           data-aide2="Si la ligne 2 est fausse, fais de même pour la ligne 4 ; si elle est fausse aussi, c’est le bloc du SINON."
           data-aide3="≤ accepte l’égalité : un nombre est inférieur ou égal à lui-même."
           data-explication="30 ≤ 30 est vrai : prix vaut 0. 31 et 120 échouent à la ligne 2 et passent la ligne 4 : 2. Pour 121, aucune condition n’est vraie : 5."
-          data-variante-enonce="Pour lire : ≤ veut dire « inférieur ou égal à ». Déroule le même pseudo-code, celui de neuf lignes, pour quatre autres voitures. Qu’affiche la borne ?"
+          data-variante-enonce="Pour lire : ≤ : inférieur ou égal à ; ← affecte (range) une valeur à un nom. Déroule le même pseudo-code, celui de neuf lignes, pour quatre autres voitures. Qu’affiche la borne ?"
           data-variante-reponse="a=5,b=0,c=5,d=2"
           data-variante-elements="a~200 minutes|b~29 minutes|c~121 minutes|d~119 minutes"
           data-variante-retours="a=Regarde la première durée : une des deux conditions est-elle vraie pour elle ?|b=Regarde la deuxième durée : écris la ligne 2 avec ce nombre. Est-elle vraie ?|c=Regarde la troisième durée : écris la ligne 4 avec ce nombre. Est-elle vraie ?|d=Regarde la dernière durée : quelle est la première condition vraie pour elle ?"
@@ -3205,8 +3207,8 @@ AFFICHER "Bonne route"</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>
-                Le signe ≤ veut dire « inférieur ou égal à » ; la flèche ← range la valeur de droite
-                sous le nom de gauche.
+                Le signe ≤ veut dire « inférieur ou égal à » ; la flèche ← affecte (range) la valeur
+                de droite au nom de gauche.
               </li>
             </ul>
           </div>
@@ -3242,7 +3244,7 @@ AFFICHER "Bonne route"</pre>
       <div data-ecran="Ajouter à une valeur">
         <p class="accroche">
           Le prix est affiché. La borne doit maintenant compter ce que l’automobiliste a déjà payé,
-          pièce après pièce. Awa a besoin d’une ligne qui ajoute à une valeur déjà rangée.
+          pièce après pièce. Awa a besoin d’une ligne qui ajoute à une valeur déjà affectée.
         </p>
         <pre
           class="listing"
@@ -3253,8 +3255,8 @@ paye ← paye + 2
 AFFICHER paye</pre>
         <p>
           La ligne <span class="mono">paye ← paye + 2</span> se lit en deux temps : on calcule la
-          droite de la flèche avec la valeur déjà rangée sous <span class="mono">paye</span>, puis
-          le résultat la remplace.
+          droite de la flèche avec la valeur déjà affectée à <span class="mono">paye</span>, puis le
+          résultat la remplace.
         </p>
         <div
           class="ex"
@@ -3267,7 +3269,7 @@ AFFICHER paye</pre>
           data-aide2="Dans la deuxième ligne, remplace paye, à droite de la flèche, par cette valeur."
           data-aide3="Calcule 4 plus 2 : c’est la nouvelle valeur de paye."
           data-explication="Après la première ligne, paye vaut 4. La droite de la flèche vaut 4 + 2 : paye reçoit 6, et la dernière ligne affiche 6."
-          data-variante-enonce="Chaque numéro ouvre une ligne ; ← range la valeur de droite sous le nom de gauche. (1) stock ← 10 (2) stock ← stock - 3 (3) stock ← stock - 3 (4) AFFICHER stock. Quel nombre s’affiche ?"
+          data-variante-enonce="Chaque numéro ouvre une ligne ; ← affecte (range) la valeur de droite au nom de gauche. (1) stock ← 10 (2) stock ← stock - 3 (3) stock ← stock - 3 (4) AFFICHER stock. Quel nombre s’affiche ?"
           data-variante-reponse="4"
           data-variante-accepte="4"
           data-variante-clavier="Le nombre affiché"
@@ -3279,7 +3281,7 @@ AFFICHER paye</pre>
           <div class="cadre pour-lire">
             <p class="discret">Pour lire :</p>
             <ul>
-              <li>La flèche ← range la valeur de droite sous le nom de gauche.</li>
+              <li>La flèche ← affecte (range) la valeur de droite au nom de gauche.</li>
             </ul>
           </div>
           <p class="q">Écris le nombre affiché par la dernière de ces trois lignes.</p>
@@ -3308,8 +3310,8 @@ AFFICHER paye - prix</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Le signe &lt; veut dire « strictement inférieur à » ; la flèche ← range la valeur de
-              droite sous le nom de gauche.
+              Le signe &lt; veut dire « strictement inférieur à » ; la flèche ← affecte (range) la
+              valeur de droite au nom de gauche.
             </li>
           </ul>
         </div>
@@ -3462,7 +3464,7 @@ AFFICHER paye - prix</pre>
             <ul>
               <li>
                 ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; la flèche
-                ← range la valeur de droite sous le nom de gauche.
+                ← affecte (range) la valeur de droite au nom de gauche.
               </li>
             </ul>
           </div>
@@ -3560,6 +3562,15 @@ FIN POUR</pre>
           Regarde seulement : chaque ligne de pseudo-code a, en face, la ligne qui la traduit. Tu
           n’as rien à écrire ni à retenir de la colonne de droite.
         </p>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire la colonne de gauche :</p>
+          <ul>
+            <li>
+              Le signe ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; la
+              flèche ← affecte (range) la valeur de droite au nom de gauche.
+            </li>
+          </ul>
+        </div>
         <div
           class="defile"
           data-lecture="Un tableau à deux colonnes : à gauche les treize lignes de pseudo-code de la borne, à droite les treize lignes de Python qui les traduisent, une pour une, dans le même ordre. LIRE devient input, SI devient if, SINON SI devient elif, SINON devient else, AFFICHER devient print, TANT QUE devient while, la flèche devient le signe égal. Les lignes FIN SI et FIN TANT QUE n’ont pas de jumelle."
@@ -3668,7 +3679,7 @@ FIN POUR</pre>
           data-prediction
           data-id="autre-langage"
           data-reponse="traduction"
-          data-aide1="Le panneau a-t-il changé ? Et les quinze lignes de pseudo-code ?"
+          data-aide1="Le panneau a-t-il changé ? Et la méthode d’Awa ?"
           data-aide2="En passant du pseudo-code à Python, Awa avait gardé les noms et l’ordre des lignes, et changé les mots. Que fera-t-elle pour un autre langage ?"
           data-explication="La méthode reste la même. Awa la réécrit avec les mots et les règles de l’autre langage."
           data-variante-enonce="Un collègue reprend l’algorithme d’une caisse de cinéma, écrit sur papier, pour le faire tourner sur une machine qui ne comprend que le langage PHP. Que doit-il écrire de nouveau ?"
@@ -3682,12 +3693,12 @@ FIN POUR</pre>
           <p class="q">Que doit refaire Awa pour cette seconde borne ?</p>
           <ul class="options">
             <li data-option="traduction">
-              Réécrire les quinze lignes avec les mots de l’autre langage : la méthode ne change
-              pas.
+              Réécrire le programme de la borne avec les mots de l’autre langage : la méthode ne
+              change pas.
             </li>
             <li
               data-option="methode"
-              data-retour="Awa avait-elle un ordinateur quand elle a écrit sa méthode sur papier ?"
+              data-retour="La règle du panneau dépend-elle du langage que la machine comprend ?"
               data-erreur="E1"
             >
               Inventer une autre méthode : chaque langage a son algorithme.
@@ -3710,6 +3721,10 @@ FIN POUR</pre>
           qui le sépare du pseudo-code. Un collègue qui lit <span class="mono">SINO</span> comprend
           <span class="mono">SINON</span> et continue. Python, lui, ne comprend pas
           <span class="mono">esle</span> à la place de <span class="mono">else</span>.
+        </p>
+        <p class="discret">
+          Un mot que tu entendras : « compilé » ou « interprété ». Il qualifie l’outil qui fait
+          exécuter le programme par la machine, pas le langage.
         </p>
         <p data-si-essai="p1:faux">
           Pour la caissière et sa feuille, dont un collègue disait « ce n’est pas un algorithme »,
@@ -3837,7 +3852,8 @@ SyntaxError: invalid syntax</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>
-                Le signe / divise ; la flèche ← range la valeur de droite sous le nom de gauche.
+                Le signe / divise ; la flèche ← affecte (range) la valeur de droite au nom de
+                gauche.
               </li>
               <li>Diviser par 0 est impossible : aucun nombre n’en est le résultat.</li>
             </ul>
@@ -3851,7 +3867,7 @@ SyntaxError: invalid syntax</pre>
               data-option="rien"
               data-retour="Le langage a-t-il une raison de refuser ce texte à la lecture ?"
             >
-              Seulement un message d’erreur, comme pour la faute de frappe.
+              Seulement un message d’erreur : rien ne s’affiche avant.
             </li>
             <li data-option="zero" data-retour="Quel nombre, multiplié par 0, donne 2 ?">
               Le prix, 2, puis 0.
@@ -3883,9 +3899,8 @@ ZeroDivisionError: division by zero</pre>
       </div>
       <div data-ecran="La borne installée">
         <p class="accroche">
-          Reste à comprendre la borne installée, celle de la plainte : 2 euros demandés pour 30
-          minutes pile. Son pseudo-code avait été écrit avant l’arrivée d’Awa. Elle le retrouve : sa
-          ligne 2 dit
+          Reste à comprendre la borne installée, celle de la plainte. Son pseudo-code avait été
+          écrit avant l’arrivée d’Awa. Elle le retrouve : sa ligne 2 dit
           <span class="mono">SI duree &lt; 30 ALORS</span>. Le programme le traduit fidèlement, sans
           faute de frappe. Awa lui fait passer ses trois exemples.
         </p>
@@ -3912,7 +3927,7 @@ ZeroDivisionError: division by zero</pre>
           data-aide2="Si la ligne 2 est fausse, passe à la ligne 4. Déroule ce qui est écrit, sans regarder le panneau."
           data-aide3="Un nombre n’est pas strictement inférieur à lui-même."
           data-explication="30 < 30 est faux : la borne passe à la ligne 4, vraie, et affiche 2. Pour 31, de même : 2. Pour 121, aucune condition n’est vraie : 5."
-          data-variante-enonce="Pour lire : < veut dire « strictement inférieur à », ≤ « inférieur ou égal à ». Déroule les mêmes neuf lignes, celles de la borne installée, pour trois autres voitures. Qu’affiche la borne ?"
+          data-variante-enonce="Pour lire : < : strictement inférieur à ; ≤ : inférieur ou égal à ; ← affecte (range) une valeur à un nom. Déroule les mêmes neuf lignes, celles de la borne installée, pour trois autres voitures. Qu’affiche la borne ?"
           data-variante-reponse="a=0,b=2,c=2"
           data-variante-elements="a~29 minutes|b~30 minutes|c~120 minutes"
           data-variante-retours="a=Regarde la première durée : écris la ligne 2 avec ce nombre. Est-elle vraie ?|b=Regarde la deuxième durée : écris la ligne 2 avec ce nombre, comme elle est écrite ici. Est-elle vraie ?|c=Regarde la dernière durée : écris la ligne 4 avec ce nombre. Est-elle vraie ?"
@@ -3926,7 +3941,7 @@ ZeroDivisionError: division by zero</pre>
             <ul>
               <li>
                 Le signe &lt; veut dire « strictement inférieur à » ; ≤, « inférieur ou égal à » ;
-                la flèche ← range la valeur de droite sous le nom de gauche.
+                la flèche ← affecte (range) la valeur de droite au nom de gauche.
               </li>
             </ul>
           </div>
@@ -3988,16 +4003,24 @@ ZeroDivisionError: division by zero</pre>
           ><span class="fleche">la machine l’exécute, sans rien d’impossible</span
           ><span class="boite">La borne affiche 2 pour 30 minutes, sans message</span>
         </div>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Le signe &lt; veut dire « strictement inférieur à » ; ≤, « inférieur ou égal à ».
+            </li>
+          </ul>
+        </div>
         <p>
-          Les deux autres erreurs d’Awa ont leur place sur le même chemin. La faute de frappe est
-          née à la deuxième flèche, quand on a traduit : la méthode était juste, le texte du
-          programme mal écrit. La division par 0 s’est montrée à la troisième flèche, quand la
-          machine a exécuté le texte : il était bien écrit, mais personne n’avait prévu un ticket de
-          0 heure.
+          Ici, c’est la première flèche qui s’est mal passée. Les deux autres erreurs d’Awa ont
+          chacune la leur, sur le même chemin. Pour la faute de frappe, la deuxième, quand on a
+          traduit : la méthode était juste, le texte du programme mal écrit. Pour la division par 0,
+          la troisième, quand la machine a exécuté le texte : il était bien écrit, mais une valeur
+          lue, 0 heure, a rendu une instruction impossible.
         </p>
         <p>
           <strong>Un bug</strong> désigne toute erreur d’un programme, quelle que soit sa sorte et
-          la flèche où elle est née : y compris celle qui ne donne aucun message.
+          la flèche qui s’est mal passée.
         </p>
         <div
           class="ex"
@@ -4041,8 +4064,8 @@ ZeroDivisionError: division by zero</pre>
       </div>
       <div data-ecran="Deux observations">
         <p class="accroche">
-          Awa a rencontré trois erreurs. Pour savoir où chercher la prochaine fois, elle se pose
-          deux questions, toujours dans cet ordre.
+          Awa a rencontré trois erreurs. Pour savoir où chercher la prochaine fois, elle fait deux
+          observations, toujours dans cet ordre.
         </p>
         <ol>
           <li>
@@ -4057,54 +4080,57 @@ ZeroDivisionError: division by zero</pre>
           </li>
         </ol>
         <p>
-          Ces deux questions ont une limite. Si l’instruction impossible est la toute première du
+          Ces deux observations ont une limite. Si l’instruction impossible est la toute première du
           programme, rien ne s’affiche avant le message, comme pour une erreur de syntaxe : il faut
-          alors lire le message, qui nomme l’erreur. Dans les situations que tu classeras, il est
-          toujours dit si une ligne au moins a été exécutée.
+          alors lire le message, qui nomme l’erreur. Dans les situations que tu classeras, ce qui
+          paraît à l’écran suffit à le savoir.
         </p>
 
         <div
           class="ex"
           data-widget="apparier"
           data-id="classer-erreurs"
-          data-options="syntaxe=Syntaxe|execution=Exécution|logique=Logique"
+          data-options="syntaxe=Aucune ligne exécutée, un message : syntaxe|execution=Des lignes exécutées, puis un message : exécution|logique=Tout exécuté, aucun message, résultat faux : logique"
           data-reponse="a=execution,b=logique,c=syntaxe"
-          data-aide1="Pour chaque situation, réponds d’abord à la première question d’Awa."
-          data-aide2="Si quelque chose a été exécuté, passe à la seconde question : la situation parle-t-elle d’un message ?"
-          data-aide3="Une seule situation ne montre aucun affichage du programme lui-même."
+          data-aide1="Pour chaque situation, fais d’abord la première observation d’Awa."
+          data-aide2="Si quelque chose a été exécuté, passe à la seconde observation : l’écran montre-t-il un message ?"
+          data-aide3="Dans une seule situation, l’écran ne montre que le message."
           data-explication="La caisse a affiché « Bonjour » avant son message : exécution. Le total faux arrive au bout, sans message : logique. Le titre de la ligne 1 n’a pas paru : rien n’a été exécuté, syntaxe."
-          data-variante-enonce="Trois programmes, trois bugs. Pour chacun, pose les deux questions dans l’ordre (une instruction a-t-elle été exécutée ? y a-t-il un message ?) et choisis la sorte d’erreur."
-          data-variante-options="syntaxe=Syntaxe|execution=Exécution|logique=Logique"
+          data-variante-enonce="Trois programmes, trois bugs. Pour chacun, fais les deux observations dans l’ordre (une instruction a-t-elle été exécutée ? y a-t-il un message ?) et choisis la ligne qui les dit, avec la sorte d’erreur."
+          data-variante-options="syntaxe=Aucune ligne exécutée, un message : syntaxe|execution=Des lignes exécutées, puis un message : exécution|logique=Tout exécuté, aucun message, résultat faux : logique"
           data-variante-reponse="a=logique,b=syntaxe,c=execution"
-          data-variante-elements="a~Un programme de notes va jusqu’à sa dernière ligne, sans message, et affiche une moyenne de 25 sur 20.|b~On lance un programme de vingt lignes : aucune ne s’exécute, un message cite la ligne 20.|c~Un programme affiche « Chargement », puis s’arrête sur un message qui cite la ligne 8."
-          data-variante-retours="a=Le programme s’est-il arrêté en route ?|b=Une ligne au moins a-t-elle été exécutée ?|c=Qu’est-ce qui s’est affiché avant le message ?"
-          data-variante-aide1="Pour chaque situation, réponds d’abord à la première question."
-          data-variante-aide2="Si quelque chose a été exécuté, passe à la seconde question : la situation parle-t-elle d’un message ?"
-          data-variante-aide3="Une seule situation dit qu’aucune ligne ne s’exécute."
-          data-variante-explication="La moyenne fausse arrive au bout, sans message : logique. Aucune ligne exécutée : syntaxe. « Chargement » affiché avant le message : exécution."
+          data-variante-elements="a~Un programme de notes affiche une moyenne de 25 sur 20, puis « Fin », sa dernière ligne. L’écran ne montre rien d’autre.|b~La ligne 1 d’un programme de vingt lignes affiche « Début ». On le lance : l’écran montre une seule chose, un message qui cite la ligne 20.|c~Un programme affiche « Chargement ». Juste dessous, l’écran montre un message qui cite la ligne 8. La suite ne paraît pas."
+          data-variante-retours="a=La dernière ligne a-t-elle paru, et vois-tu un message ?|b=« Début » a-t-il paru ?|c=Qu’est-ce qui s’est affiché avant le message ?"
+          data-variante-aide1="Pour chaque situation, fais d’abord la première observation."
+          data-variante-aide2="Si quelque chose a été exécuté, passe à la seconde observation : l’écran montre-t-il un message ?"
+          data-variante-aide3="Dans une seule situation, l’écran ne montre que le message."
+          data-variante-explication="La moyenne fausse arrive au bout, sans message : logique. « Début » n’a pas paru, aucune ligne n’a été exécutée : syntaxe. « Chargement » affiché avant le message : exécution."
         >
-          <p class="q">Trois autres programmes ont un bug. De quelle sorte est chaque erreur ?</p>
+          <p class="q">
+            Trois autres programmes ont un bug. Pour chacun, choisis la ligne qui dit tes deux
+            observations et la sorte d’erreur.
+          </p>
           <ul class="a-apparier">
             <li
               data-element="a"
               data-retour="Regarde la caisse : qu’a-t-elle affiché avant son message ?"
             >
-              Le programme d’une caisse affiche « Bonjour », attend un âge, puis s’arrête sur un
-              message qui cite la ligne 7.
+              Le programme d’une caisse affiche « Bonjour » et attend un âge. Juste dessous, l’écran
+              montre un message qui cite la ligne 7. Le prix ne paraît pas.
             </li>
             <li
               data-element="b"
-              data-retour="Regarde le total : le programme s’est-il arrêté en route ?"
+              data-retour="Regarde le total : la dernière ligne a-t-elle paru, et vois-tu un message ?"
             >
-              Un programme va jusqu’à sa dernière ligne, sans message, et affiche un total de 15
-              euros au lieu de 12.
+              Un programme affiche un total de 15 euros au lieu de 12, puis « Merci », sa dernière
+              ligne. L’écran ne montre rien d’autre.
             </li>
             <li
               data-element="c"
               data-retour="Regarde le titre : la ligne 1 a-t-elle été exécutée ?"
             >
-              La ligne 1 d’un programme doit afficher un titre. On le lance : le titre ne paraît
-              pas, un message cite la ligne 9.
+              La ligne 1 d’un programme doit afficher un titre. On le lance : l’écran montre une
+              seule chose, un message qui cite la ligne 9.
             </li>
           </ul>
         </div>
@@ -4187,7 +4213,7 @@ ZeroDivisionError: division by zero</pre>
         <p>
           Le minimum demandé dans ce module : trois exemples, un par branche, c’est-à-dire par cas
           de la chaîne, dont les deux valeurs limites d’un même seuil. Awa avait écrit 30, 31 et 121
-          : le 30 a révélé la faute. Mais ce minimum laisse des trous.
+          : le 30 a révélé la faute.
         </p>
         <div
           class="ex"
@@ -4213,6 +4239,7 @@ ZeroDivisionError: division by zero</pre>
                 Le panneau : gratuit jusqu’à 30 minutes comprises ; 2 euros jusqu’à 120 minutes
                 comprises ; 5 euros au-delà.
               </li>
+              <li>Le signe ≤ veut dire « inférieur ou égal à ».</li>
               <li>
                 Les deux valeurs limites d’un seuil : la dernière valeur avant le changement et la
                 première après.
@@ -4239,7 +4266,7 @@ ZeroDivisionError: division by zero</pre>
           </ul>
         </div>
         <p>
-          Si la deuxième condition du pseudo-code,
+          Ce minimum laisse donc des trous. Si la deuxième condition du pseudo-code,
           <span class="mono">SINON SI duree ≤ 120 ALORS</span>, disait
           <span class="mono">duree ≤ 100</span>, les trois exemples donneraient encore 0, 2 et 5 :
           la faute passerait. Awa ajoute donc un quatrième exemple, 120 minutes : 2 euros. Tester
@@ -4348,8 +4375,9 @@ ZeroDivisionError: division by zero</pre>
         </div>
         <p>
           En haut de ton fichier, tape une ligne qui dit l’entrée, une ligne qui dit la sortie, puis
-          trois exemples chiffrés que tu choisis, un par ligne. Enregistre : Ctrl+S (Commande+S sur
-          un Mac).
+          trois exemples chiffrés, un par ligne, que tu choisis pour vérifier la caisse : ils te
+          serviront, une fois le pseudo-code écrit, à voir s’il donne les bons prix. Enregistre :
+          Ctrl+S (Commande+S sur un Mac).
         </p>
         <p class="discret">
           Essaie d’abord seul, jusqu’à avoir tapé une ligne dans ton fichier : les coups de pouce
@@ -4402,7 +4430,7 @@ ZeroDivisionError: division by zero</pre>
               ; les lignes d’un bloc décalées.
             </li>
             <li>
-              Au clavier : <span class="mono">&lt;-</span> range une valeur sous un nom ;
+              Au clavier : <span class="mono">&lt;-</span> affecte (range) une valeur à un nom ;
               <span class="mono">&lt;</span> (strictement inférieur à) et
               <span class="mono">&gt;</span> (strictement supérieur à) se tapent tels quels ;
               <span class="mono">&lt;=</span> remplace ≤ (inférieur ou égal à),
@@ -4446,10 +4474,14 @@ ZeroDivisionError: division by zero</pre>
       <div data-ecran="Dérouler tes exemples">
         <p class="discret">Tu es ici : ton pseudo-code est tapé sous tes trois exemples.</p>
         <p>
+          L’énoncé, de nouveau : « Les enfants de moins de 6 ans entrent gratuitement. De 6 à 17 ans
+          compris, l’entrée coûte 3 euros. À partir de 18 ans, elle coûte 5 euros. »
+        </p>
+        <p>
           Déroule ton pseudo-code à la main pour chacun de tes trois exemples, sur ton papier. Dans
           le fichier, complète la ligne de chaque exemple par le résultat obtenu, à côté du résultat
-          attendu. Si les deux diffèrent, corrige ton pseudo-code, puis déroule de nouveau les trois
-          exemples. Enregistre.
+          attendu. Si les deux diffèrent, relis l’énoncé : corrige l’exemple s’il est faux, sinon
+          ton pseudo-code, puis déroule de nouveau les trois exemples. Enregistre.
         </p>
         <p class="discret">
           Essaie d’abord seul, jusqu’à avoir déroulé un exemple : les coups de pouce viennent après.
@@ -4489,14 +4521,15 @@ ZeroDivisionError: division by zero</pre>
       </p>
       <p>
         <strong>Ce que tu vois</strong> : une situation, en une ou deux phrases, qui dit ce qu’un
-        programme a fait une fois lancé. <strong>Ce que tu fais</strong> : tu touches la sorte de
-        l’erreur, parmi les trois boutons Syntaxe, Exécution, Logique.
+        programme a fait une fois lancé. <strong>Ce que tu fais</strong> : tu touches le bouton qui
+        dit tes deux observations et la sorte de l’erreur : syntaxe, exécution ou logique.
       </p>
       <p class="discret">
         Une série est une suite de <span data-n-aisance>douze</span> situations tirées au hasard. La
         situation suivante te dit si la précédente était juste ; à la fin, la page liste tes fautes.
         Une série est réussie quand toutes tes réponses sont justes, dans le temps affiché. Il en
-        faut trois, chacune un jour différent : tu peux passer à la suite et revenir un autre jour.
+        faut <span data-n-paliers>trois</span>, chacune un jour différent : tu peux passer à la
+        suite et revenir un autre jour.
       </p>
       <div class="outil" data-widget="aisance"></div>
     </template>
@@ -4514,7 +4547,7 @@ ZeroDivisionError: division by zero</pre>
           data-widget="choix"
           data-id="pari-fin"
           data-reponse="methode"
-          data-aide1="Pose les deux questions d’Awa : une instruction a-t-elle été exécutée ? Y a-t-il un message ?"
+          data-aide1="Fais les deux observations d’Awa : une instruction a-t-elle été exécutée ? Y a-t-il un message ?"
           data-aide2="La machine signale un texte mal écrit ou une instruction impossible. Que ne peut-elle pas savoir ?"
           data-explication="La borne a exécuté son programme jusqu’au bout, sans message : c’est une erreur de logique, elle vient de ce qui a été écrit."
         >
@@ -4543,13 +4576,14 @@ ZeroDivisionError: division by zero</pre>
         </div>
         <p>
           La machine n’a pas mal calculé : elle a exécuté
-          <span class="mono">SI duree &lt; 30</span> exactement comme c’est écrit. Et l’absence de
-          message ne prouve rien : la machine signale un texte mal écrit ou une instruction
-          impossible, jamais une méthode qui ne dit pas ce qu’on voulait.
+          <span class="mono">SI duree &lt; 30</span> exactement comme c’est écrit (&lt; veut dire «
+          strictement inférieur à »). Et l’absence de message ne prouve rien : la machine signale un
+          texte mal écrit ou une instruction impossible, jamais une méthode qui ne dit pas ce qu’on
+          voulait.
         </p>
         <p>
-          La faute est née à la première flèche du schéma, quand on a écrit la méthode. Un seul
-          exemple préparé, « 30 minutes : 0 euro », l’aurait révélée avant que la borne soit
+          C’est la première flèche du schéma qui s’est mal passée, quand on a écrit la méthode. Un
+          seul exemple préparé, « 30 minutes : 0 euro », l’aurait révélée avant que la borne soit
           installée.
         </p>
       </div>
@@ -4574,7 +4608,7 @@ ZeroDivisionError: division by zero</pre>
           class="ex"
           data-widget="schema"
           data-id="f1"
-          data-cas="Le problème de la cantine : on donne si l’élève est boursier, on veut le prix ; pour un boursier, 3 euros. On écrit la méthode : l’algorithme est juste, il donne 3 au boursier. On le traduit dans un langage, et la faute est là : le texte du programme est mal écrit à la ligne 2. La machine lit le texte en entier, le refuse et n’exécute aucune instruction : le distributeur n’affiche aucun prix, seulement un message. C’est une erreur de syntaxe : elle est née à la deuxième flèche, la traduction, pas dans la méthode."
+          data-cas="Le problème de la cantine : on donne si l’élève est boursier, on veut le prix ; pour un boursier, 3 euros. On écrit la méthode : l’algorithme est juste, il donne 3 au boursier. On le traduit dans un langage, et la faute est là : le texte du programme est mal écrit à la ligne 2. La machine lit le texte en entier, le refuse et n’exécute aucune instruction : le distributeur n’affiche aucun prix, seulement un message. C’est une erreur de syntaxe : c’est la deuxième flèche, la traduction, qui s’est mal passée, pas l’écriture de la méthode."
         >
           <p class="q">
             Remplis le schéma de la cantine dans l’ordre. La première boîte est donnée ; chaque
@@ -4593,7 +4627,7 @@ ZeroDivisionError: division by zero</pre>
             <li
               class="boite"
               data-pose
-              data-champ="Que montre le distributeur, et à quelle flèche la faute est-elle née ?"
+              data-champ="Que montre le distributeur, et quelle flèche s’est mal passée ?"
             >
               Ce qui s’affiche
             </li>
@@ -4992,7 +5026,7 @@ ZeroDivisionError: division by zero</pre>
         data-accepte-c="FIN SI"
         data-retour-casse="Comment la convention écrit-elle un mot-clé ?"
         data-aide1="Lis l’énoncé à côté du pseudo-code : quelle phrase chaque ligne à trou traduit-elle ?"
-        data-aide2="Le premier trou compare, le deuxième range une valeur, le troisième ferme la chaîne."
+        data-aide2="Le premier trou compare, le deuxième affecte une valeur, le troisième ferme la chaîne."
         data-aide3="« Jusqu’à 8 heures comprises » accepte 8 lui-même."
       >
         <p>
@@ -5016,8 +5050,8 @@ AFFICHER prix</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; ← range la
-              valeur de droite sous le nom de gauche. Au clavier,
+              ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; ← affecte
+              (range) la valeur de droite au nom de gauche. Au clavier,
               <span class="mono">&lt;-</span> remplace ←, <span class="mono">&lt;=</span> remplace ≤
               ; <span class="mono">&lt;</span> se tape tel quel.
             </li>
@@ -5039,7 +5073,7 @@ AFFICHER prix</pre>
           </li>
           <li
             data-element="b"
-            data-retour="Regarde le trou B : quel signe range une valeur sous un nom ?"
+            data-retour="Regarde le trou B : quel signe affecte une valeur à un nom ?"
           >
             Le trou B
           </li>
@@ -5088,8 +5122,8 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; ← range la
-              valeur de droite sous le nom de gauche. Au clavier,
+              ≤ veut dire « inférieur ou égal à » ; &lt;, « strictement inférieur à » ; ← affecte
+              (range) la valeur de droite au nom de gauche. Au clavier,
               <span class="mono">&lt;-</span> remplace ←, <span class="mono">&lt;=</span> remplace ≤
               ; <span class="mono">&lt;</span> se tape tel quel.
             </li>
@@ -5151,8 +5185,8 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ← range la valeur de droite sous le nom de gauche ; ≤ veut dire « inférieur ou égal à
-              ».
+              ← affecte (range) la valeur de droite au nom de gauche ; ≤ veut dire « inférieur ou
+              égal à ».
             </li>
           </ul>
         </div>
@@ -5216,8 +5250,8 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ← range la valeur de droite sous le nom de gauche ; ≤ veut dire « inférieur ou égal à
-              » ; * multiplie.
+              ← affecte (range) la valeur de droite au nom de gauche ; ≤ veut dire « inférieur ou
+              égal à » ; * multiplie.
             </li>
           </ul>
         </div>
@@ -5283,7 +5317,7 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ← range la valeur de droite sous le nom de gauche ; &lt; veut dire « strictement
+              ← affecte (range) la valeur de droite au nom de gauche ; &lt; veut dire « strictement
               inférieur à » ; &gt;, « strictement supérieur à ».
             </li>
           </ul>
@@ -5346,7 +5380,7 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              ← range la valeur de droite sous le nom de gauche ; &lt; veut dire « strictement
+              ← affecte (range) la valeur de droite au nom de gauche ; &lt; veut dire « strictement
               inférieur à » ; &gt;, « strictement supérieur à ».
             </li>
           </ul>
@@ -5406,8 +5440,8 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Le signe &lt; veut dire « strictement inférieur à » ; ← range la valeur de droite sous
-              le nom de gauche.
+              Le signe &lt; veut dire « strictement inférieur à » ; ← affecte (range) la valeur de
+              droite au nom de gauche.
             </li>
           </ul>
         </div>
@@ -5467,8 +5501,8 @@ FIN SI
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Le signe &lt; veut dire « strictement inférieur à » ; ← range la valeur de droite sous
-              le nom de gauche.
+              Le signe &lt; veut dire « strictement inférieur à » ; ← affecte (range) la valeur de
+              droite au nom de gauche.
             </li>
           </ul>
         </div>
@@ -5502,13 +5536,16 @@ FIN SI
         class="ex"
         data-widget="sorte"
         data-verifie
-        data-options="syntaxe=Syntaxe|execution=Exécution|logique=Logique"
+        data-options="syntaxe=Aucune ligne exécutée, un message : syntaxe|execution=Des lignes exécutées, puis un message : exécution|logique=Tout exécuté, aucun message, résultat faux : logique"
         data-reponse="a=syntaxe,b=execution,c=logique,d=logique,e=syntaxe,f=execution,g=logique,h=syntaxe"
-        data-aide1="Pour chaque situation, cherche d’abord si le programme a affiché ou fait quelque chose de lui-même."
-        data-aide2="Puis cherche si la situation parle d’un message d’erreur. Les deux observations ensemble donnent la sorte."
+        data-aide1="Première observation : ce qui paraît à l’écran montre-t-il qu’une ligne au moins a été exécutée ?"
+        data-aide2="Seconde observation : l’écran montre-t-il un message d’erreur ? Les deux observations ensemble donnent la sorte."
         data-aide3="Un message qui cite une ligne ne dit pas que les lignes d’avant ont été exécutées : regarde ce qui s’est affiché."
       >
-        <p class="q">Huit programmes ont un bug. De quelle sorte est chaque erreur ?</p>
+        <p class="q">
+          Huit programmes ont un bug. Pour chacun, choisis la ligne qui dit tes deux observations et
+          la sorte d’erreur.
+        </p>
         <ul class="a-apparier a-sorte">
           <li
             data-element="a"
@@ -5517,33 +5554,33 @@ FIN SI
             data-erreur="E4"
             data-erreur-si="execution"
           >
-            1. La ligne 1 d’un programme de caisse doit afficher « Bonjour ». On le lance : «
-            Bonjour » ne paraît pas, un message cite la ligne 14, la dernière.
+            1. La ligne 1 d’un programme de caisse doit afficher « Bonjour ». On le lance : l’écran
+            montre une seule chose, un message qui cite la ligne 14, la dernière.
           </li>
           <li
             data-element="b"
             data-court="Situation 2"
             data-retour="qu’est-ce qui s’est affiché avant le message ?"
           >
-            2. Un programme affiche « Total : », puis s’arrête sur un message qui cite la ligne 6,
-            où il divise par un nombre de personnes égal à 0.
+            2. Un programme affiche « Total : ». Juste dessous, l’écran montre un message qui cite
+            la ligne 6, où il divise par un nombre de personnes égal à 0. Le total ne paraît pas.
           </li>
           <li
             data-element="c"
             data-court="Situation 3"
-            data-retour="le programme s’est-il arrêté avant sa dernière ligne ?"
+            data-retour="la dernière ligne du programme a-t-elle paru, et vois-tu un message ?"
           >
-            3. Un programme de paie va jusqu’à sa dernière ligne, sans aucun message. Il affiche 1
-            500 euros pour une salariée qui devait en toucher 1 800.
+            3. Un programme de paie affiche 1 500 euros pour une salariée qui devait en toucher 1
+            800, puis « Fin du calcul », sa dernière ligne. L’écran ne montre rien d’autre.
           </li>
           <li
             data-element="d"
             data-court="Situation 4"
-            data-retour="le programme a-t-il affiché quelque chose, et s’est-il plaint ?"
+            data-retour="le programme a-t-il affiché quelque chose, et vois-tu un message ?"
           >
             4. On est majeur à partir de 18 ans. Un pseudo-code dit d’afficher « Majeur » si l’âge
             est strictement inférieur à 18, « Mineur » sinon. Son programme, lancé pour 20 ans,
-            affiche « Mineur », sans message.
+            affiche « Mineur », et rien d’autre.
           </li>
           <li
             data-element="e"
@@ -5552,32 +5589,35 @@ FIN SI
             data-erreur="E4"
             data-erreur-si="execution"
           >
-            5. On lance un programme de 30 lignes. Rien ne s’affiche, pas même le titre prévu à la
-            ligne 1 ; un message signale un guillemet jamais fermé à la ligne 22.
+            5. La ligne 1 d’un programme de 30 lignes affiche un titre. On le lance : le titre ne
+            paraît pas, l’écran montre un message qui signale un guillemet jamais fermé à la ligne
+            22.
           </li>
           <li
             data-element="f"
             data-court="Situation 6"
             data-retour="qu’est-ce qui s’est affiché avant le message ?"
           >
-            6. Un programme lit deux nombres, affiche le premier, puis s’arrête sur un message : sa
-            ligne 4 utilise un nom qui n’a jamais reçu de valeur.
+            6. Un programme lit deux nombres et affiche le premier. Juste dessous, l’écran montre un
+            message : sa ligne 4 utilise un nom qui n’a jamais reçu de valeur. Le second nombre ne
+            paraît pas.
           </li>
           <li
             data-element="g"
             data-court="Situation 7"
-            data-retour="le programme s’est-il arrêté avant sa dernière ligne ?"
+            data-retour="la dernière ligne du programme a-t-elle paru, et vois-tu un message ?"
           >
-            7. Un programme de réservation s’exécute jusqu’au bout, sans message. Il affiche «
-            Complet » alors qu’il reste trois places.
+            7. Un programme de réservation affiche « Complet » alors qu’il reste trois places, puis
+            « Au revoir », sa dernière ligne. L’écran ne montre rien d’autre.
           </li>
           <li
             data-element="h"
             data-court="Situation 8"
-            data-retour="combien de lignes ont été exécutées ?"
+            data-retour="une ligne au moins a-t-elle affiché quelque chose ?"
           >
-            8. Un mot-clé est mal orthographié à la ligne 2 d’un programme de cinq lignes. On le
-            lance : aucune des cinq lignes ne s’exécute, un message cite la ligne 2.
+            8. Un programme de cinq lignes doit afficher cinq prénoms, un par ligne. Un mot-clé est
+            mal orthographié à la ligne 2. On le lance : aucun prénom ne paraît, l’écran montre un
+            message qui cite la ligne 2.
           </li>
         </ul>
       </div>
@@ -5587,21 +5627,24 @@ FIN SI
         class="ex"
         data-widget="sorte"
         data-verifie
-        data-options="syntaxe=Syntaxe|execution=Exécution|logique=Logique"
+        data-options="syntaxe=Aucune ligne exécutée, un message : syntaxe|execution=Des lignes exécutées, puis un message : exécution|logique=Tout exécuté, aucun message, résultat faux : logique"
         data-reponse="a=logique,b=syntaxe,c=execution,d=syntaxe,e=logique,f=execution,g=syntaxe,h=logique"
-        data-aide1="Pour chaque situation, cherche d’abord si le programme a affiché ou fait quelque chose de lui-même."
-        data-aide2="Puis cherche si la situation parle d’un message d’erreur. Les deux observations ensemble donnent la sorte."
+        data-aide1="Première observation : ce qui paraît à l’écran montre-t-il qu’une ligne au moins a été exécutée ?"
+        data-aide2="Seconde observation : l’écran montre-t-il un message d’erreur ? Les deux observations ensemble donnent la sorte."
         data-aide3="Un message qui cite une ligne ne dit pas que les lignes d’avant ont été exécutées : regarde ce qui s’est affiché."
       >
-        <p class="q">Huit programmes ont un bug. De quelle sorte est chaque erreur ?</p>
+        <p class="q">
+          Huit programmes ont un bug. Pour chacun, choisis la ligne qui dit tes deux observations et
+          la sorte d’erreur.
+        </p>
         <ul class="a-apparier a-sorte">
           <li
             data-element="a"
             data-court="Situation 1"
-            data-retour="le programme s’est-il arrêté avant sa dernière ligne ?"
+            data-retour="la dernière ligne du programme a-t-elle paru, et vois-tu un message ?"
           >
-            1. Un programme de météo va jusqu’à sa dernière ligne, sans message. Il affiche « Il
-            gèle » pour une température de 25 degrés.
+            1. Un programme de météo affiche « Il gèle » pour une température de 25 degrés, puis «
+            Bonne journée », sa dernière ligne. L’écran ne montre rien d’autre.
           </li>
           <li
             data-element="b"
@@ -5610,41 +5653,43 @@ FIN SI
             data-erreur="E4"
             data-erreur-si="execution"
           >
-            2. La ligne 1 d’un programme doit afficher « Bienvenue ». On le lance : « Bienvenue » ne
-            paraît pas, un message cite la ligne 40, la dernière.
+            2. La ligne 1 d’un programme doit afficher « Bienvenue ». On le lance : l’écran montre
+            une seule chose, un message qui cite la ligne 40, la dernière.
           </li>
           <li
             data-element="c"
             data-court="Situation 3"
             data-retour="qu’est-ce qui s’est affiché avant le message ?"
           >
-            3. Un programme affiche « Moyenne : », puis s’arrête sur un message qui cite la ligne 9,
-            où il divise par un nombre de notes égal à 0.
+            3. Un programme affiche « Moyenne : ». Juste dessous, l’écran montre un message qui cite
+            la ligne 9, où il divise par un nombre de notes égal à 0. La moyenne ne paraît pas.
           </li>
           <li
             data-element="d"
             data-court="Situation 4"
-            data-retour="combien de lignes ont été exécutées ?"
+            data-retour="une ligne au moins a-t-elle affiché quelque chose ?"
           >
-            4. Il manque une parenthèse à la ligne 3 d’un programme de huit lignes. On le lance :
-            aucune des huit lignes ne s’exécute, un message cite la ligne 3.
+            4. Un programme de huit lignes doit afficher huit villes, une par ligne. Il manque une
+            parenthèse à la ligne 3. On le lance : aucune ville ne paraît, l’écran montre un message
+            qui cite la ligne 3.
           </li>
           <li
             data-element="e"
             data-court="Situation 5"
-            data-retour="le programme a-t-il affiché quelque chose, et s’est-il plaint ?"
+            data-retour="le programme a-t-il affiché quelque chose, et vois-tu un message ?"
           >
             5. On est admis à partir de 10 sur 20. Un pseudo-code dit d’afficher « Admis » si la
             note est strictement inférieure à 10, « Refusé » sinon. Son programme, lancé pour 15,
-            affiche « Refusé », sans message.
+            affiche « Refusé », et rien d’autre.
           </li>
           <li
             data-element="f"
             data-court="Situation 6"
             data-retour="qu’est-ce qui s’est affiché avant le message ?"
           >
-            6. Un programme affiche un menu, lit un choix, puis s’arrête sur un message : sa ligne 7
-            utilise un nom qui n’a jamais reçu de valeur.
+            6. Un programme affiche un menu et lit un choix. Juste dessous, l’écran montre un
+            message : sa ligne 7 utilise un nom qui n’a jamais reçu de valeur. Le plat choisi ne
+            paraît pas.
           </li>
           <li
             data-element="g"
@@ -5653,16 +5698,16 @@ FIN SI
             data-erreur="E4"
             data-erreur-si="execution"
           >
-            7. On lance un programme de 50 lignes. Rien ne s’affiche, pas même l’en-tête prévu à la
-            ligne 1 ; un message signale un mot-clé mal écrit à la ligne 35.
+            7. La ligne 1 d’un programme de 50 lignes affiche un en-tête. On le lance : l’en-tête ne
+            paraît pas, l’écran montre un message qui signale un mot-clé mal écrit à la ligne 35.
           </li>
           <li
             data-element="h"
             data-court="Situation 8"
-            data-retour="le programme s’est-il arrêté avant sa dernière ligne ?"
+            data-retour="la dernière ligne du programme a-t-elle paru, et vois-tu un message ?"
           >
-            8. Un programme de stock s’exécute jusqu’au bout, sans message. Il affiche 12 articles
-            alors que le rayon en compte 15.
+            8. Un programme de stock affiche 12 articles alors que le rayon en compte 15, puis «
+            Inventaire fini », sa dernière ligne. L’écran ne montre rien d’autre.
           </li>
         </ul>
       </div>
@@ -5800,8 +5845,8 @@ FIN SI
         data-options="un=En premier|deux=En deuxième|trois=En troisième|quatre=En dernier"
         data-reponse="a=trois,b=un,c=quatre,d=deux"
         data-aide1="Que faut-il avoir sous les yeux avant de pouvoir écrire une instruction ?"
-        data-aide2="Les quatre temps : comprendre, décomposer, écrire, tester. Trouve le temps de chaque geste."
-        data-aide3="Noter les exemples, c’est comprendre ; dérouler dessus, c’est tester."
+        data-aide2="Lequel de ces gestes prépare l’écriture, et lequel la vérifie ?"
+        data-aide3="Les quatre temps : comprendre, décomposer, écrire, tester. Noter les exemples, c’est comprendre ; dérouler dessus, c’est tester."
       >
         <p>
           Une développeuse doit écrire la caisse d’un musée, qui affiche un prix selon l’âge. Voici
@@ -5846,8 +5891,8 @@ FIN SI
         data-options="un=En premier|deux=En deuxième|trois=En troisième|quatre=En dernier"
         data-reponse="a=quatre,b=deux,c=un,d=trois"
         data-aide1="Que faut-il avoir sous les yeux avant de pouvoir écrire une instruction ?"
-        data-aide2="Les quatre temps : comprendre, décomposer, écrire, tester. Trouve le temps de chaque geste."
-        data-aide3="Noter les exemples, c’est comprendre ; dérouler dessus, c’est tester."
+        data-aide2="Lequel de ces gestes prépare l’écriture, et lequel la vérifie ?"
+        data-aide3="Les quatre temps : comprendre, décomposer, écrire, tester. Noter les exemples, c’est comprendre ; dérouler dessus, c’est tester."
       >
         <p>
           Un développeur doit écrire le compteur d’une salle de sport, qui refuse l’entrée quand la
@@ -6003,18 +6048,20 @@ FIN SI
           écritures au clavier (&lt;=, &lt;-) comme les signes (≤, ←) sont acceptées.
         </li>
         <li>
-          Une sorte par ligne (item des huit situations) : une liste par situation, la sorte
-          d’erreur ; les deux observations sont dans l’énoncé de chaque situation et dans son
-          retour. Sur une faute de syntaxe placée loin de la ligne 1, répondre « Exécution » repère
-          E4. Jusqu’à la version 2, l’item demandait deux réponses par situation.
+          Une sorte par ligne (item des huit situations) : une liste par situation, dont chaque
+          choix dit les deux observations et la sorte ensemble (« Aucune ligne exécutée, un message
+          : syntaxe »). L’énoncé d’une situation décrit ce que l’écran montre, sans dire les
+          observations à la place de l’apprenant. Sur une faute de syntaxe placée loin de la ligne
+          1, choisir l’exécution repère E4. Les trois mêmes choix servent à l’écran « Deux
+          observations » et aux trois boutons de l’aisance.
         </li>
         <li>
           L’aisance : douze situations tirées dans une réserve de vingt-quatre, quatre de chaque
-          sorte, dans le désordre ; trois boutons. La situation suivante dit si la précédente était
-          juste et, sinon, renvoie à l’une des deux observations, sans nommer la sorte ; à la fin,
-          la page liste les fautes avec la sorte juste. Une série est réussie avec douze justes sur
-          douze dans le temps du palier (180, puis 150, puis 120 secondes) ; une série comptée par
-          jour.
+          sorte, dans le désordre ; trois boutons, qui disent chacun les deux observations et la
+          sorte. La situation suivante dit si la précédente était juste et, sinon, renvoie à l’une
+          des deux observations, sans nommer la sorte ; à la fin, la page liste les fautes avec la
+          sorte juste. Une série est réussie avec douze justes sur douze dans le temps du palier
+          (180, puis 150, puis 120 secondes) ; une série comptée par jour.
         </li>
       </ul>
       <h3>Ce qui a été exécuté, et ce qui n’a pas été joué</h3>
@@ -6063,21 +6110,29 @@ FIN SI
         </li>
         <li>
           « Structures de contrôle » est donné comme le terme, « briques » comme l’image d’Awa, avec
-          sa limite ; « affecter » est donné à côté de « ranger ». Dans le cours, « bloc » désigne
-          les lignes d’un pseudo-code ; il garde son sens de leçon là où le gabarit et les autres
-          fiches l’emploient ainsi : la carte, « L’idée du bloc », « La suite ».
+          sa limite ; « affecter » est le terme, « ranger » son image : les encadrés et les légendes
+          disent « ← affecte (range) ». Dans le cours, « bloc » désigne les lignes d’un pseudo-code
+          ; il garde son sens de leçon là où le gabarit et les autres fiches l’emploient ainsi : la
+          carte, « L’idée du bloc », « La suite ».
         </li>
         <li>
           Un choix du cours ouvre ses deux coups de pouce après une seule réponse fausse : c’est le
-          comportement du gabarit, que cette fiche ne change pas. Le nombre de séries d’aisance («
-          Il en faut trois ») est écrit dans le texte : le gabarit ne donne à lire que le nombre de
-          situations.
+          comportement du gabarit, que cette fiche ne change pas. Le nombre de séries d’aisance est
+          lu dans le manifeste, comme le nombre de situations. La prédiction de la faute de frappe
+          (ET9) reprend l’essai p2, dont le prétest a montré l’attendu : elle n’est une vraie
+          prédiction que pour qui ne l’a pas retenu.
         </li>
         <li>
           Version 3, après la deuxième manche des épreuves : six écrans coupés, une seule liste pour
           les huit situations, la flèche redonnée à chaque écran qui s’en sert, « affecter »,
           l’énoncé redonné à l’écran où l’apprenant écrit son pseudo-code, cartes et différées sur
           d’autres cas.
+        </li>
+        <li>
+          Version 4, après la troisième manche : les huit situations redemandent les deux
+          observations avec la sorte, « affecter » devient le terme employé, l’énoncé de la piscine
+          est redonné à l’écran où l’apprenant déroule ses exemples, une réponse par carte, « Écrire
+          une ligne » ne garde que les signes qui y servent.
         </li>
       </ul>
     </template>
@@ -6086,14 +6141,14 @@ FIN SI
       {
         "schema": 2,
         "bloc": "B19",
-        "version": 3,
+        "version": 4,
         "type": ["systemes", "conventions"],
         "titre": "Algorithme et programme",
         "titre_court": "Algorithme et programme",
         "objectif": "Tu sais dire ce qu'un problème demande : ce qu'on donne au départ, ce qu'on veut obtenir à la fin. Tu sais lire un algorithme écrit en pseudo-code, le dérouler à la main comme le ferait la machine, et en écrire un court avec la convention du module. Tu sais dire ce qui sépare un algorithme d'un programme. Devant un programme qui ne fait pas ce qu'on attend, tu sais dire de quelle sorte d'erreur il s'agit.",
         "prerequis": ["B02", "B04", "B10", "B11"],
         "pont": 9,
-        "contexte_ia": "Bloc B19 « Algorithme et programme » (DWWM), premier bloc du module « Introduction à la programmation », partie « Du problème au programme ». Type systèmes et conventions : l’apprenant décrit un problème, lit, déroule à la main et écrit un pseudo-code court, distingue algorithme, pseudo-code et programme, et classe une erreur. Rien ne s’exécute dans ce bloc : le Python est seulement montré une fois, à côté du pseudo-code, et aucune question ne porte sur lui. Prérequis : lire une condition (ET, OU, NON, chaîne SI / SINON SI), la fenêtre de commandes, créer un fichier, VS Code.\n\nFil rouge : Awa, développeuse, réécrit la borne de sortie du parking de la gare. Entrée : la durée en minutes. Sortie : le prix. Règle : gratuit jusqu’à 30 minutes comprises, 2 euros jusqu’à 120 minutes comprises, 5 euros au-delà. Puis le paiement : tant que la somme payée est inférieure au prix, la borne lit une pièce et l’ajoute ; elle affiche la monnaie à rendre. L’énigme du bloc : la borne installée fonctionne sans aucun message et fait payer 2 euros pour 30 minutes pile, parce que son pseudo-code disait « SI duree < 30 » au lieu de « ≤ 30 ». Autres cas : la piscine (atelier), les frais de port, une tirelire, la cantine (schéma final : méthode juste, faute d’écriture dans le programme, erreur de syntaxe née à la traduction).\n\nModèle : un problème (entrées, sorties, règle) ; ses exemples chiffrés ; un algorithme ; le pseudo-code ; un programme ; l’exécution ; ce qui s’affiche. Relation centrale : l’algorithme est la méthode, indépendante de tout langage ; le programme en est la traduction stricte pour une machine. Une erreur peut donc venir du texte (syntaxe), d’une instruction impossible (exécution) ou de la méthode elle-même (logique), et seule la troisième ne se signale pas : on la trouve avec des exemples préparés avant d’écrire. Le programme fait ce qui est écrit, pas ce qu’on voulait.\n\nVocabulaire défini dans la fiche : entrée, sortie, règle, exemple chiffré, seuil, valeurs limites (la dernière valeur avant le changement et la première après), algorithme (suite finie d’instructions non ambiguës, lue de haut en bas, qui produit les sorties à partir des entrées), instruction, les quatre qualités (précision, complétude, déterminisme, finitude), pseudo-code, exécuter, affecter (ranger une valeur sous un nom, « prix reçoit 2 »), nom (désigne une valeur gardée en mémoire), séquence, condition, répétition (les trois structures de contrôle, qu’Awa appelle ses briques ; « condition » désigne aussi le test écrit entre SI et ALORS), bloc (les lignes décalées qui dépendent d’un SI ou d’un TANT QUE), branche, tour, dérouler, programme, langage de programmation, syntaxe, message d’erreur, erreur de syntaxe, erreur d’exécution, erreur de logique, bug, les quatre temps (comprendre, décomposer, écrire, tester).\n\nConvention de pseudo-code du module : mots-clés en majuscules (LIRE, AFFICHER, SI … ALORS … SINON … FIN SI, la chaîne SI … SINON SI … SINON … FIN SI avec un seul FIN SI, TANT QUE … FAIRE … FIN TANT QUE) ; ← range une valeur sous un nom, ce qui s’appelle affecter (au clavier <-) ; = compare ; ET, OU, NON, VRAI, FAUX repris du bloc sur la logique ; ≤, ≥, ≠ (au clavier <=, >=, !=), < et > ; + - * / ; AFFICHER suivi d’une seule valeur ; un texte entre guillemets droits ; un nom en minuscules, en un seul mot, sans espace ni accent, deux mots reliés par un tiret bas ; une instruction par ligne ; les lignes d’un bloc décalées. C’est une convention d’équipe : une réponse qui dit la même méthode avec une petite variante d’écriture (≤ ou <=, une flèche ou <-, un retrait différent) reste juste ; ce qui compte est la structure, la bonne comparaison et un seul FIN SI. TANT QUE se lit et se déroule, ne s’écrit pas ; POUR est seulement reconnu comme une répétition.\n\nRègles enseignées. Chaîne à trois cas : les conditions sont essayées de haut en bas, seul le bloc de la première vraie est exécuté, sinon celui du SINON, puis on passe après l’unique FIN SI. SI sans SINON : condition fausse, on passe à la ligne après FIN SI. TANT QUE : la condition est testée avant chaque tour ; vraie, on exécute le bloc puis on remonte ; fausse, on passe après FIN TANT QUE ; ce qui arrête une répétition est sa condition devenue fausse. Dans « paye ← paye + piece », la droite se calcule avec la valeur déjà notée, puis le résultat la remplace. Un bug désigne toute erreur d’un programme, avec ou sans message ; sur le chemin du problème à l’affichage, l’erreur de logique naît quand on écrit la méthode, l’erreur de syntaxe quand on traduit, l’erreur d’exécution se montre quand la machine exécute. Classer une erreur par deux observations, dans l’ordre : une instruction au moins a-t-elle été exécutée ? (non : syntaxe) ; sinon, y a-t-il un message ? (oui : exécution ; non, et résultat faux : logique). Limite dite dans la fiche : si l’instruction impossible est la toute première, rien ne s’affiche avant le message, et c’est le message qui nomme l’erreur ; aucune situation à classer n’est dans ce cas. Tester : un exemple par branche, dont les deux valeurs limites d’un même seuil, trois exemples au minimum ; ce minimum laisse d’autres seuils sans vérification.\n\nLes cinq erreurs critiques. E1 : croire qu’un algorithme est du code, ou qu’algorithme et programme sont la même chose. E2 : croire que l’ordinateur peut lancer du pseudo-code, ou qu’il n’y a qu’une façon juste de l’écrire. E3 : croire qu’un programme sans message d’erreur est juste. E4 : croire que les lignes placées avant une faute de syntaxe ont été exécutées. E5 : écrire les instructions d’abord et chercher les exemples après.\n\nUn algorithme peut avoir ses quatre qualités et être faux : elles ne disent pas qu’il répond au problème. Une réponse Solide dit la relation, pas seulement le mot : pour une erreur, les observations qui la classent et d’où elle vient ; pour un déroulé, les valeurs affichées justes ; pour un pseudo-code écrit, la structure juste et la bonne comparaison. Ne pas exiger le nom d’une erreur de Python, ni « elif », ni l’écriture d’une répétition : c’est hors du bloc.",
+        "contexte_ia": "Bloc B19 « Algorithme et programme » (DWWM), premier bloc du module « Introduction à la programmation », partie « Du problème au programme ». Type systèmes et conventions : l’apprenant décrit un problème, lit, déroule à la main et écrit un pseudo-code court, distingue algorithme, pseudo-code et programme, et classe une erreur. Rien ne s’exécute dans ce bloc : le Python est seulement montré une fois, à côté du pseudo-code, et aucune question ne porte sur lui. Prérequis : lire une condition (ET, OU, NON, chaîne SI / SINON SI), la fenêtre de commandes, créer un fichier, VS Code.\n\nFil rouge : Awa, développeuse, réécrit la borne de sortie du parking de la gare. Entrée : la durée en minutes. Sortie : le prix. Règle : gratuit jusqu’à 30 minutes comprises, 2 euros jusqu’à 120 minutes comprises, 5 euros au-delà. Puis le paiement : tant que la somme payée est inférieure au prix, la borne lit une pièce et l’ajoute ; elle affiche la monnaie à rendre. L’énigme du bloc : la borne installée fonctionne sans aucun message et fait payer 2 euros pour 30 minutes pile, parce que son pseudo-code disait « SI duree < 30 » au lieu de « ≤ 30 ». Autres cas : la piscine (atelier), les frais de port, une tirelire, la cantine (schéma final : méthode juste, faute d’écriture dans le programme, erreur de syntaxe née à la traduction).\n\nModèle : un problème (entrées, sorties, règle) ; ses exemples chiffrés ; un algorithme ; le pseudo-code ; un programme ; l’exécution ; ce qui s’affiche. Relation centrale : l’algorithme est la méthode, indépendante de tout langage ; le programme en est la traduction stricte pour une machine. Une erreur peut donc venir du texte (syntaxe), d’une instruction impossible (exécution) ou de la méthode elle-même (logique), et seule la troisième ne se signale pas : on la trouve avec des exemples préparés avant d’écrire. Le programme fait ce qui est écrit, pas ce qu’on voulait.\n\nVocabulaire défini dans la fiche : entrée, sortie, règle, exemple chiffré, seuil, valeurs limites (la dernière valeur avant le changement et la première après), algorithme (suite finie d’instructions non ambiguës, lue de haut en bas, qui produit les sorties à partir des entrées), instruction, les quatre qualités (précision, complétude, déterminisme, finitude), pseudo-code, exécuter, affecter (ranger une valeur sous un nom, « prix reçoit 2 »), nom (désigne une valeur gardée en mémoire), séquence, condition, répétition (les trois structures de contrôle, qu’Awa appelle ses briques ; « condition » désigne aussi le test écrit entre SI et ALORS), bloc (les lignes décalées qui dépendent d’un SI ou d’un TANT QUE), branche, tour, dérouler, programme, langage de programmation, syntaxe, message d’erreur, erreur de syntaxe, erreur d’exécution, erreur de logique, bug, les quatre temps (comprendre, décomposer, écrire, tester).\n\nConvention de pseudo-code du module : mots-clés en majuscules (LIRE, AFFICHER, SI … ALORS … SINON … FIN SI, la chaîne SI … SINON SI … SINON … FIN SI avec un seul FIN SI, TANT QUE … FAIRE … FIN TANT QUE) ; ← affecte (range) une valeur à un nom, ce qui s’appelle affecter (au clavier <-) ; = compare ; ET, OU, NON, VRAI, FAUX repris du bloc sur la logique ; ≤, ≥, ≠ (au clavier <=, >=, !=), < et > ; + - * / ; AFFICHER suivi d’une seule valeur ; un texte entre guillemets droits ; un nom en minuscules, en un seul mot, sans espace ni accent, deux mots reliés par un tiret bas ; une instruction par ligne ; les lignes d’un bloc décalées. C’est une convention d’équipe : une réponse qui dit la même méthode avec une petite variante d’écriture (≤ ou <=, une flèche ou <-, un retrait différent) reste juste ; ce qui compte est la structure, la bonne comparaison et un seul FIN SI. TANT QUE se lit et se déroule, ne s’écrit pas ; POUR est seulement reconnu comme une répétition.\n\nRègles enseignées. Chaîne à trois cas : les conditions sont essayées de haut en bas, seul le bloc de la première vraie est exécuté, sinon celui du SINON, puis on passe après l’unique FIN SI. SI sans SINON : condition fausse, on passe à la ligne après FIN SI. TANT QUE : la condition est testée avant chaque tour ; vraie, on exécute le bloc puis on remonte ; fausse, on passe après FIN TANT QUE ; ce qui arrête une répétition est sa condition devenue fausse. Dans « paye ← paye + piece », la droite se calcule avec la valeur déjà notée, puis le résultat la remplace. Un bug désigne toute erreur d’un programme, avec ou sans message ; sur le chemin du problème à l’affichage, l’erreur de logique naît quand on écrit la méthode, l’erreur de syntaxe quand on traduit, l’erreur d’exécution se montre quand la machine exécute. Classer une erreur par deux observations, dans l’ordre : une instruction au moins a-t-elle été exécutée ? (non : syntaxe) ; sinon, y a-t-il un message ? (oui : exécution ; non, et résultat faux : logique). Limite dite dans la fiche : si l’instruction impossible est la toute première, rien ne s’affiche avant le message, et c’est le message qui nomme l’erreur ; aucune situation à classer n’est dans ce cas. Tester : un exemple par branche, dont les deux valeurs limites d’un même seuil, trois exemples au minimum ; ce minimum laisse d’autres seuils sans vérification.\n\nLes cinq erreurs critiques. E1 : croire qu’un algorithme est du code, ou qu’algorithme et programme sont la même chose. E2 : croire que l’ordinateur peut lancer du pseudo-code, ou qu’il n’y a qu’une façon juste de l’écrire. E3 : croire qu’un programme sans message d’erreur est juste. E4 : croire que les lignes placées avant une faute de syntaxe ont été exécutées. E5 : écrire les instructions d’abord et chercher les exemples après.\n\nUn algorithme peut avoir ses quatre qualités et être faux : elles ne disent pas qu’il répond au problème. Une réponse Solide dit la relation, pas seulement le mot : pour une erreur, les observations qui la classent et d’où elle vient ; pour un déroulé, les valeurs affichées justes ; pour un pseudo-code écrit, la structure juste et la bonne comparaison. Ne pas exiger le nom d’une erreur de Python, ni « elif », ni l’écriture d’une répétition : c’est hors du bloc.",
         "sources": [
           {
             "id": "S1",
@@ -6273,13 +6328,13 @@ FIN SI
           {
             "id": "B19-R2",
             "erreurs": [],
-            "question": "Chaque numéro ouvre une ligne ; ← range une valeur sous un nom ; < : strictement inférieur à. (1) LIRE note (2) SI note < 10 ALORS (3) points ← 0 (4) SINON SI note < 14 ALORS (5) points ← 1 (6) SINON (7) points ← 3 (8) FIN SI (9) AFFICHER points + 1. Qu’affiche ce pseudo-code pour les notes 9, 10, 13 et 14 ?",
+            "question": "Chaque numéro ouvre une ligne ; ← affecte (range) une valeur à un nom ; < : strictement inférieur à. (1) LIRE note (2) SI note < 10 ALORS (3) points ← 0 (4) SINON SI note < 14 ALORS (5) points ← 1 (6) SINON (7) points ← 3 (8) FIN SI (9) AFFICHER points + 1. Qu’affiche ce pseudo-code pour les notes 9, 10, 13 et 14 ?",
             "attendu": "Pour 9 : 1. Pour 10 : 2. Pour 13 : 2. Pour 14 : 4. Les conditions sont essayées de haut en bas et seul le bloc de la première vraie est exécuté : 9 < 10 est vrai, points vaut 0 ; 10 et 13 échouent à la première condition et passent la seconde, points vaut 1 ; pour 14 aucune n’est vraie, points vaut 3. La dernière ligne affiche points + 1. Les quatre valeurs doivent être justes. Déduit de l’étape « Trois briques »."
           },
           {
             "id": "B19-R3",
             "erreurs": [],
-            "question": "Chaque numéro ouvre une ligne ; ← range une valeur sous un nom ; > : strictement supérieur à. (1) LIRE stock (2) ventes ← 0 (3) TANT QUE stock > 0 FAIRE (4) LIRE vendu (5) stock ← stock - vendu (6) ventes ← ventes + 1 (7) FIN TANT QUE (8) AFFICHER ventes. Quelles lignes forment la répétition, et qu’est-ce qui l’arrête ?",
+            "question": "Chaque numéro ouvre une ligne ; ← affecte (range) une valeur à un nom ; > : strictement supérieur à. (1) LIRE stock (2) ventes ← 0 (3) TANT QUE stock > 0 FAIRE (4) LIRE vendu (5) stock ← stock - vendu (6) ventes ← ventes + 1 (7) FIN TANT QUE (8) AFFICHER ventes. Quelles lignes forment la répétition, et qu’est-ce qui l’arrête ?",
             "attendu": "La répétition va de la ligne 3 à la ligne 7. Ce qui l’arrête : sa condition devenue fausse. Elle est testée avant chaque tour ; quand stock n’est plus strictement supérieur à 0, on passe à la ligne 8. Déduit de l’étape « Trois briques »."
           },
           {
@@ -6297,7 +6352,7 @@ FIN SI
           {
             "id": "B19-R6",
             "erreurs": [],
-            "question": "La convention : mots-clés en majuscules (LIRE, AFFICHER, SI … ALORS, SINON, FIN SI) ; noms en minuscules ; <- range une valeur sous un nom ; < : strictement inférieur à ; >= : supérieur ou égal à. « La place coûte 6 euros pour les moins de 14 ans, 9 euros pour les autres. La caisse lit l’âge et affiche le prix. » Écris le pseudo-code de cette caisse.",
+            "question": "La convention : mots-clés en majuscules (LIRE, AFFICHER, SI … ALORS, SINON, FIN SI) ; noms en minuscules ; <- affecte (range) une valeur à un nom ; < : strictement inférieur à ; >= : supérieur ou égal à. « La place coûte 6 euros pour les moins de 14 ans, 9 euros pour les autres. La caisse lit l’âge et affiche le prix. » Écris le pseudo-code de cette caisse.",
             "attendu": "Un pseudo-code qui lit l’âge, donne 6 au prix quand l’âge est strictement inférieur à 14 et 9 dans l’autre cas, puis affiche le prix, écrit avec la convention redonnée. À 14 ans on paie 9 euros : « age <= 14 » est donc une faute. La flèche ← ou <-, le retrait et l’ordre des deux blocs (avec la comparaison contraire) sont libres. Déduit de l’étape « Le pseudo-code »."
           }
         ],
@@ -6323,7 +6378,7 @@ FIN SI
           {
             "id": "B19-Q4",
             "erreurs": [],
-            "question": "Chaque numéro ouvre une ligne ; ← range une valeur sous un nom ; < : strictement inférieur à. (1) SI age < 12 ALORS (2) tarif ← 4 (3) SINON SI age < 26 ALORS (4) tarif ← 7 (5) SINON (6) tarif ← 10 (7) FIN SI. age vaut déjà 12 : que vaut tarif à la fin ? Explique en suivant la chaîne.",
+            "question": "Chaque numéro ouvre une ligne ; ← affecte (range) une valeur à un nom ; < : strictement inférieur à. (1) SI age < 12 ALORS (2) tarif ← 4 (3) SINON SI age < 26 ALORS (4) tarif ← 7 (5) SINON (6) tarif ← 10 (7) FIN SI. age vaut déjà 12 : que vaut tarif à la fin ? Explique en suivant la chaîne.",
             "attendu": "tarif vaut 7. Les conditions sont essayées de haut en bas : 12 < 12 est faux, 12 < 26 est vrai ; c’est la première condition vraie, seul son bloc est exécuté, puis on passe à la ligne qui suit FIN SI. Déduit de l’étape « Trois briques »."
           },
           {
@@ -6392,8 +6447,8 @@ FIN SI
             "type": "transfert",
             "forme": "choisir_methode",
             "erreurs": [],
-            "consigne": "Deux besoins : (a) une caisse affiche « Gratuit » aux enfants de moins de 6 ans, et rien de plus aux autres ; (b) un digicode redemande le code jusqu’à recevoir le bon. Quelle structure faut-il pour chacun : une séquence, une condition ou une répétition ?",
-            "attendu": "(a) Une condition, un SI sans SINON : l’affichage n’a lieu que pour certains enfants, une seule fois, puis on passe à la suite. (b) Une répétition, TANT QUE : la demande est refaite tant que le code est faux, sans qu’on sache d’avance combien de fois. Les deux structures doivent être justes ; la raison n’est pas exigée. Déduit de l’étape « Trois briques »."
+            "consigne": "Deux besoins : (a) une caisse affiche « Gratuit » aux enfants de moins de 6 ans, et rien de plus aux autres ; (b) un digicode redemande le code jusqu’à recevoir le bon. Pour chacun, dis quelle structure il faut (une séquence, une condition ou une répétition) et ce qui te le fait dire.",
+            "attendu": "(a) Une condition, un SI sans SINON : l’affichage dépend d’un test, il n’a lieu que pour certains enfants, une seule fois, puis on passe à la suite. (b) Une répétition, TANT QUE : la demande est refaite tant que le code est faux, sans qu’on sache d’avance combien de fois. Chaque structure est donnée avec sa raison. Déduit de l’étape « Trois briques »."
           },
           {
             "id": "B19-T2",
@@ -6416,7 +6471,7 @@ FIN SI
             "type": "transfert",
             "forme": "trouver_erreur",
             "erreurs": [],
-            "consigne": "Gratuit jusqu’à 30 minutes comprises, 2 euros jusqu’à 120, 5 au-delà. duree déjà lu. Un numéro par ligne ; ≤ : inférieur ou égal à ; ← range une valeur. (1) SI duree ≤ 120 ALORS (2) prix ← 2 (3) SINON SI duree ≤ 30 ALORS (4) prix ← 0 (5) SINON (6) prix ← 5 (7) FIN SI. Quel exemple révèle la faute ? Quelle sorte d’erreur ?",
+            "consigne": "Parking gratuit jusqu’à 30 minutes comprises, 2 euros jusqu’à 120, 5 au-delà. La durée est déjà lue. ≤ : inférieur ou égal à ; ← affecte (range) une valeur. (1) SI duree ≤ 120 ALORS (2) prix ← 2 (3) SINON SI duree ≤ 30 ALORS (4) prix ← 0 (5) SINON (6) prix ← 5 (7) FIN SI. Quel exemple révèle la faute ? Quelle sorte d’erreur est-ce ?",
             "attendu": "Toute durée jusqu’à 30 minutes, par exemple 30 minutes : attendu 0, alors que prix reçoit 2. Les conditions sont essayées de haut en bas, et 30 ≤ 120 est vraie en premier : le bloc « prix ← 0 » n’est jamais atteint. Le programme traduit va au bout sans message et donne un résultat faux : c’est une erreur de logique, elle vient de la méthode. Un exemple comme 60 ou 121 minutes ne la révèle pas. Déduit de l’étape « Trois sortes d’erreurs »."
           }
         ],
@@ -6497,28 +6552,28 @@ FIN SI
           },
           {
             "id": "B19-K4",
-            "recto": "Une stagiaire donne à son fichier de pseudo-code le nom d’un programme, caisse.py, et le lance : l’ordinateur le refuse sans rien exécuter. Pourquoi, et pour qui ce texte était-il écrit ?",
+            "recto": "Une stagiaire donne à son fichier de pseudo-code le nom d’un programme, caisse.py, et le lance : l’ordinateur le refuse sans rien exécuter. Pour qui ce texte était-il écrit ?",
             "verso": "Le pseudo-code est écrit pour des humains : aucune machine ne l’exécute, quel que soit le nom du fichier. Pour la machine, il faut le traduire en programme, dans un langage et avec sa syntaxe. Déduit de l’étape « Le pseudo-code »."
           },
           {
             "id": "B19-K5",
-            "recto": "Un jeu de dés a une seule règle de score, écrite sur papier. Il est écrit pour un téléphone dans un langage, et pour une console dans un autre. Combien d’algorithmes y a-t-il, et combien de programmes ?",
-            "verso": "Un algorithme, deux programmes. L’algorithme est la méthode ; chaque programme est sa traduction dans un langage, avec la syntaxe stricte de ce langage. Déduit de l’étape « De l’algorithme au programme »."
+            "recto": "Un jeu de dés a une seule règle de score, écrite sur papier. Il est écrit pour un téléphone dans un langage, et pour une console dans un autre. Combien de programmes y a-t-il pour cet algorithme ?",
+            "verso": "Deux programmes, pour un seul algorithme. L’algorithme est la méthode ; chaque programme est sa traduction dans un langage, avec la syntaxe stricte de ce langage. Déduit de l’étape « De l’algorithme au programme »."
           },
           {
             "id": "B19-K6",
-            "recto": "Un pseudo-code lit un âge, choisit un prix selon l’âge, puis redemande des pièces tant que la somme manque. Séquence, condition, répétition : où trouves-tu chacune ?",
-            "verso": "La séquence : lire, puis choisir, puis faire payer, dans l’ordre. La condition (SI) : le prix choisi selon l’âge. La répétition (TANT QUE) : les pièces redemandées. Tout algorithme est fait de ces trois structures. Déduit de l’étape « Trois briques »."
+            "recto": "Un pseudo-code lit une commande, affiche « En stock » ou « Épuisé », puis redemande un code postal tant que celui-ci n’a pas cinq chiffres. Quelle structure porte cette dernière partie ? Dis pourquoi.",
+            "verso": "Une répétition (TANT QUE) : la même demande est refaite tant qu’une condition reste vraie, sans nombre de tours connu d’avance. Le début est une séquence, l’affichage au choix une condition : tout algorithme est fait de ces trois structures. Déduit de l’étape « Trois briques »."
           },
           {
             "id": "B19-K7",
-            "recto": "TANT QUE total < 10 FAIRE … FIN TANT QUE (< : strictement inférieur à). Après un tour, total vaut 12. Que se passe-t-il ensuite, et pourquoi ?",
-            "verso": "On remonte tester la condition : 12 < 10 est faux, on passe à la ligne qui suit FIN TANT QUE. Une répétition s’arrête quand sa condition, testée avant chaque tour, devient fausse. Déduit de l’étape « Trois briques »."
+            "recto": "TANT QUE points < 50 FAIRE … FIN TANT QUE (< : strictement inférieur à). Après un tour, points vaut 55. Que se passe-t-il ensuite, et pourquoi ?",
+            "verso": "On remonte tester la condition : 55 < 50 est faux, on passe à la ligne qui suit FIN TANT QUE. Une répétition s’arrête quand sa condition, testée avant chaque tour, devient fausse. Déduit de l’étape « Trois briques »."
           },
           {
             "id": "B19-K8",
-            "recto": "Un programme affiche « Bonjour », puis un prix de 0 euro au lieu de 4, et se termine sans message. Quelles deux questions poses-tu, dans l’ordre, et que conclus-tu ?",
-            "verso": "Une instruction a-t-elle été exécutée ? Oui, « Bonjour » s’est affiché : ce n’est pas une erreur de syntaxe. Y a-t-il un message ? Non, et le résultat est faux : c’est une erreur de logique, à chercher dans la méthode. Déduit de l’étape « Trois sortes d’erreurs »."
+            "recto": "Un programme affiche « Bonjour », puis un prix de 0 euro au lieu de 4, et se termine sans message. De quelle sorte est l’erreur ? Dis ce que tu as observé.",
+            "verso": "Une erreur de logique. Une instruction a été exécutée, « Bonjour » s’est affiché : ce n’est pas une erreur de syntaxe. Il n’y a aucun message, et le résultat est faux. Elle se cherche dans la méthode. Déduit de l’étape « Trois sortes d’erreurs »."
           },
           {
             "id": "B19-K9",
@@ -6527,7 +6582,7 @@ FIN SI
           },
           {
             "id": "B19-K10",
-            "recto": "Un développeur a noté les entrées, les sorties et trois exemples, a aussitôt tapé son pseudo-code, puis l’a déroulé. Quel temps de la démarche a-t-il sauté, et entre lesquels se place-t-il ?",
+            "recto": "Un développeur a noté les entrées, les sorties et trois exemples, a aussitôt tapé son pseudo-code, puis l’a déroulé. Quel temps de la démarche a-t-il sauté ?",
             "verso": "Décomposer : séparer les données à garder des actions à faire. C’est le deuxième temps, entre comprendre et écrire ; le quatrième est tester. Déduit de l’étape « La démarche »."
           }
         ]
@@ -10370,6 +10425,19 @@ FIN SI
          * messages. Une réponse fausse donne `data-retour` ; elle repère l'erreur critique
          * `data-erreur` si la sorte choisie est `data-erreur-si` (ou si cet attribut manque).
          */
+        // Un appariement du cours dont les choix sont longs (« Deux observations ») : la liste fermée
+        // coupe la ligne choisie, qui est redite en entier dessous.
+        document.addEventListener('change', (e) => {
+          const select = e.target
+          if (!(select instanceof HTMLSelectElement)) return
+          const li = select.closest('.a-apparier > li')
+          if (!li || li.closest('.a-sorte')) return
+          const choisi = select.selectedOptions[0]
+          const long = choisi && select.value && choisi.textContent.length > 28
+          let echo = li.querySelector(':scope > .choisie')
+          if (!echo && long) echo = li.appendChild(el('span', { class: 'discret choisie' }))
+          if (echo) echo.textContent = long ? choisi.textContent : ''
+        })
         TYPES.sorte = function sorte(ex) {
           const d = ex.dataset
           const options = (d.options || '').split('|').map((x) => x.split('='))
@@ -10380,14 +10448,29 @@ FIN SI
             const court = li.dataset.court || texteLigne(li)
             const titre = el('span', { class: 'contenu' })
             titre.append(...li.childNodes)
-            const select = el('select', { 'aria-label': court + ' : choisis la sorte d’erreur' })
+            const select = el('select', {
+              'aria-label': court + ' : choisis tes observations et la sorte d’erreur',
+            })
             select.append(
               el('option', { value: '', text: 'Choisis…' }),
               ...options.map(([cle, lib]) => el('option', { value: cle, text: lib })),
             )
-            select.addEventListener('change', () => li.classList.remove('choisi-faux'))
-            li.replaceChildren(titre, select)
-            return { li, nom, court, select, retour: li.dataset.retour, erreur: li.dataset.erreur }
+            // La liste fermée coupe un long choix : la ligne choisie est redite en entier dessous.
+            const echo = el('span', { class: 'discret choisie' })
+            select.addEventListener('change', () => {
+              li.classList.remove('choisi-faux')
+              echo.textContent = select.value ? libelle(select.value) : ''
+            })
+            li.replaceChildren(titre, select, echo)
+            return {
+              li,
+              nom,
+              court,
+              select,
+              echo,
+              retour: li.dataset.retour,
+              erreur: li.dataset.erreur,
+            }
           })
           const bouton = el('button', { type: 'button', class: 'bouton', text: 'Vérifier' })
           ex.append(el('div', { class: 'saisie' }, bouton))
@@ -10403,6 +10486,7 @@ FIN SI
                   : Object.fromEntries(v.split(',').map((x) => x.split('=')))
               lignes.forEach((L) => {
                 L.select.value = donne[L.nom] ?? ''
+                L.echo.textContent = L.select.value ? libelle(L.select.value) : ''
                 L.li.classList.remove('choisi-faux')
                 L.li.classList.add(etat === 'vu' ? 'montre' : 'choisi-bon')
               })
@@ -10419,7 +10503,7 @@ FIN SI
               return void dire(
                 ex,
                 '',
-                'Choisis une sorte pour chaque situation : il reste ' +
+                'Choisis une ligne pour chaque situation : il reste ' +
                   manque.map((L) => L.court).join(', ') +
                   '.',
               )
@@ -10458,9 +10542,9 @@ FIN SI
             'Relis la situation : y a-t-il un message, et le programme s’est-il arrêté en route ?',
         }
         const SORTES = [
-          ['syntaxe', 'Syntaxe'],
-          ['execution', 'Exécution'],
-          ['logique', 'Logique'],
+          ['syntaxe', 'Syntaxe', 'Aucune ligne exécutée, un message : syntaxe'],
+          ['execution', 'Exécution', 'Des lignes exécutées, puis un message : exécution'],
+          ['logique', 'Logique', 'Tout exécuté, aucun message, résultat faux : logique'],
         ]
         /** La réserve : vingt-quatre situations de vingt mots au plus, huit de chaque sorte. */
         const SITUATIONS = [
@@ -10469,7 +10553,7 @@ FIN SI
             ok: 'syntaxe',
           },
           {
-            t: 'Aucune ligne n’est exécutée. Un message signale une parenthèse manquante à la dernière ligne.',
+            t: 'Rien ne s’affiche, pas même l’accueil de la ligne 1. Un message signale une parenthèse manquante à la dernière ligne.',
             ok: 'syntaxe',
           },
           {
@@ -10489,7 +10573,7 @@ FIN SI
             ok: 'syntaxe',
           },
           {
-            t: 'Une lettre manque dans un mot-clé, à la ligne 5. Aucune des dix lignes n’est exécutée.',
+            t: 'Une lettre manque dans un mot-clé, à la ligne 5. Le titre de la ligne 1 ne paraît pas : seul un message s’affiche.',
             ok: 'syntaxe',
           },
           {
@@ -10533,7 +10617,7 @@ FIN SI
             ok: 'logique',
           },
           {
-            t: 'Aucun message. Toutes les lignes sont exécutées, mais la moyenne affichée est 25 sur 20.',
+            t: 'Aucun message. Le programme affiche sa dernière ligne, mais la moyenne affichée est 25 sur 20.',
             ok: 'logique',
           },
           {
@@ -10541,7 +10625,7 @@ FIN SI
             ok: 'logique',
           },
           {
-            t: 'Tout s’exécute, sans message. Le total affiché oublie le dernier article.',
+            t: 'Le ticket s’affiche jusqu’à « Merci », sans message. Le total oublie le dernier article.',
             ok: 'logique',
           },
           {
@@ -10595,6 +10679,7 @@ FIN SI
         }
         function aisance(n) {
           for (const s of $$('[data-n-aisance]')) s.textContent = String(N_AISANCE)
+          for (const s of $$('[data-n-paliers]')) s.textContent = String(PALIERS.length)
           const locaux = Array.isArray(traces.vitesse)
             ? traces.vitesse.filter((x) => x && typeof x.jour === 'string')
             : []
@@ -10659,7 +10744,7 @@ FIN SI
           const nomDe = (cle) => SORTES.find(([k]) => k === cle)?.[1].toLowerCase() ?? cle
           function poser() {
             const Q = serie[reponses.length]
-            const boutons = SORTES.map(([cle, lib]) => {
+            const boutons = SORTES.map(([cle, , lib]) => {
               const b = el('button', { type: 'button', class: 'bouton secondaire', text: lib })
               b.addEventListener('click', () => choisir(cle))
               return b

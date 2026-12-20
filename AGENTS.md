@@ -158,6 +158,7 @@ B19 est le premier bloc qui montre du pseudo-code. Sa première manche : 12 lign
 - **La preuve du plan se lit mot à mot** (« corriger les fausses en une phrase »), et la limite qu'il donne à un modèle (les deux observations) se dit à l'écran.
 - **Une bibliothèque d'outils recopiée d'une autre fiche se rejoue dans un navigateur avant d'écrire** : celle de B18 avait perdu ses `$$`, et le vérificateur ne le voit pas.
 - **Le nombre d'écrans du plan n'excuse pas deux notions sur un écran.** Si un écran en porte deux, on le coupe et l'on dit le nombre obtenu, pour que le plan soit mis à jour ; chaque moitié reçoit sa question. Une carte ne demande qu'une réponse.
+- **Simplifier une question ne retire pas ce que la preuve du plan fait dire.** PR1-7 réduit à la sorte laissait l'énoncé dire les deux observations à la place de l'apprenant : chaque choix les dit avec la sorte, et l'énoncé décrit seulement ce que l'écran montre. Un choix long se relit en entier sous sa liste fermée.
 
 ## Règles permanentes pour l'IA qui code
 
