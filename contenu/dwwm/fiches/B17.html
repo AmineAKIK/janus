@@ -5936,7 +5936,7 @@
       {
         "schema": 2,
         "bloc": "B17",
-        "version": 3,
+        "version": 4,
         "type": "regles_cas",
         "titre": "Droit d’auteur, licences, mentions légales",
         "titre_court": "Licences et mentions",
@@ -8970,7 +8970,7 @@
       ;(function () {
         'use strict'
         const $ = (s, r = document) => r.querySelector(s)
-        const $ = (s, r = document) => Array.from(r.querySelectorAll(s))
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s))
         /** Les espaces insécables du français, devant : ; ! ? » et après «. */
         const fr = (s) =>
           String(s)
@@ -9393,7 +9393,7 @@
               )
               ex.append(liste)
             }
-            const items = $(':scope > li', liste)
+            const items = $$(':scope > li', liste)
             const boutons = items.map((li) => {
               const b = el('button', { type: 'button' })
               b.append(...li.childNodes)
@@ -9630,14 +9630,14 @@
               continue
             }
             delete enfant.dataset.attente
-            const exercices = enfant.matches('.ex[data-id]') ? [enfant] : $('.ex[data-id]', enfant)
+            const exercices = enfant.matches('.ex[data-id]') ? [enfant] : $$('.ex[data-id]', enfant)
             if (exercices.some((ex) => !fini(ex) || ex.dataset.reprise === 'oui')) attendre = true
           }
         }
 
         function pari(n) {
           const cle = n.dataset.cle || 'pari'
-          const items = $('.options > li', n)
+          const items = $$('.options > li', n)
           const message = el('p', { class: 'retour', 'aria-live': 'polite' })
           n.append(message)
           const choisir = (option, garder) => {
@@ -9739,7 +9739,7 @@
             )
             ex.append(liste)
           }
-          const lignes = $(':scope > li', liste).map((li) => {
+          const lignes = $$(':scope > li', liste).map((li) => {
             const nom = li.dataset.element
             const texte = texteLigne(li)
             const donnee = 'donne' in li.dataset
@@ -9862,7 +9862,7 @@
             ex.append(liste)
           }
           const libelle = (cle) => options.find(([k]) => k === cle)?.[1] ?? cle
-          const lignes = $(':scope > li', liste).map((li) => {
+          const lignes = $$(':scope > li', liste).map((li) => {
             const nom = li.dataset.element
             const texte = texteLigne(li)
             const donnee = 'donne' in li.dataset
@@ -9939,7 +9939,7 @@
         const choixSysteme = []
         function appliquerSysteme() {
           const os = typeof traces.os === 'string' ? traces.os : ''
-          for (const n of $('#contenu [data-os]')) n.hidden = Boolean(os) && n.dataset.os !== os
+          for (const n of $$('#contenu [data-os]')) n.hidden = Boolean(os) && n.dataset.os !== os
           for (const { boutons } of choixSysteme)
             for (const b of boutons)
               b.setAttribute('aria-pressed', String(b.dataset.osChoix === os))
@@ -9983,7 +9983,7 @@
           const schema = $('.schema-bloc', n)
           if (schema) return derouleSchema(n, schema)
           // Un moment garde son balisage : un texte, et parfois un listing de ce que la fenêtre écrit.
-          const pas = $('.pas-donnees > li', n)
+          const pas = $$('.pas-donnees > li', n)
           const cle = n.dataset.id || 'deroule'
           let vus = Math.min(pas.length, Math.max(0, Number(traces[cle]) || 0))
           const liste = el('ol', { class: 'deroule-pas', 'aria-live': 'polite' })
@@ -10035,9 +10035,9 @@
          * dit `data-apres` et laisse paraître la suite.
          */
         function derouleSchema(n, schema) {
-          const parties = $('[data-pas]', schema)
+          const parties = $$('[data-pas]', schema)
           const total = Math.max(0, ...parties.map((p) => Number(p.dataset.pas) || 0))
-          const questions = $('.pas-questions > li', n).map((li) =>
+          const questions = $$('.pas-questions > li', n).map((li) =>
             li.textContent.trim().replace(/\s+/g, ' '),
           )
           const cle = n.dataset.id || 'deroule'
@@ -10163,7 +10163,7 @@
          */
         const montre = {}
         function poserLaVariante() {
-          for (const boite of $('#contenu .item[data-item]')) {
+          for (const boite of $$('#contenu .item[data-item]')) {
             const id = boite.dataset.item
             const variante = $('template[data-variante="' + id + '"]')
             const choix = variante && pratique[id]?.cas === 'variante' ? 'variante' : 'origine'
@@ -10182,17 +10182,17 @@
           pratique = evenement.detail?.pratique ?? {}
           poserLaVariante()
           // Les outils d'abord (le système choisi, le pari), puis les exercices.
-          for (const n of $('#contenu [data-widget]')) {
+          for (const n of $$('#contenu [data-widget]')) {
             if (montes.has(n) || !OUTILS[n.dataset.widget]) continue
             montes.add(n)
             OUTILS[n.dataset.widget](n)
           }
-          for (const n of $('#contenu .ex[data-widget]')) {
+          for (const n of $$('#contenu .ex[data-widget]')) {
             if (montes.has(n) || !TYPES[n.dataset.widget]) continue
             montes.add(n)
             monterEx(n)
           }
-          for (const ecran of $('#contenu .ecran')) devoiler(ecran)
+          for (const ecran of $$('#contenu .ecran')) devoiler(ecran)
         })
       })()
     </script>

@@ -1240,6 +1240,65 @@ describe('vérification des fiches du dépôt', () => {
     })
   })
 
+  describe('chaque script de la page s’analyse', () => {
+    const OUTILS = '<script id="outils-bloc">'
+
+    it('refuse un script qui déclare deux fois le même nom, en nommant la fiche et le script', async () => {
+      await poser(
+        'X00.html',
+        fiche.replace(
+          OUTILS,
+          () =>
+            `${OUTILS}\n const $ = (s) => document.querySelector(s)\n const $ = (s) => Array.from(document.querySelectorAll(s))\n`,
+        ),
+      )
+
+      expect(await verifierLesFiches({ dossierContenu: contenu })).toEqual([
+        'test/fiches/X00.html : <script id="outils-bloc"> ne s’analyse pas (« Identifier \'$\' has already been declared ») : le navigateur ne l’exécute pas du tout, rien de ce qu’il porte ne se monte. Corrige l’erreur de syntaxe.',
+      ])
+    })
+
+    it('nomme par son rang un script sans identifiant', async () => {
+      await poser(
+        'X00.html',
+        fiche.replace('</body>', () => '<script>const = 1</script></body>'),
+      )
+
+      const rang = (fiche.match(/<script\b/g) ?? []).length + 1
+      expect(await verifierLesFiches({ dossierContenu: contenu })).toEqual([
+        expect.stringContaining(
+          `test/fiches/X00.html : le ${String(rang)}e <script> de la page ne s’analyse pas`,
+        ),
+      ])
+    })
+
+    it('accepte les deux déclarations `$` et `$$`, sans exécuter le script', async () => {
+      await poser(
+        'X00.html',
+        fiche.replace(
+          OUTILS,
+          () =>
+            `${OUTILS}\n const $ = (s) => document.querySelector(s)\n const $$ = (s) => Array.from(document.querySelectorAll(s))\n throw new Error('exécuté')\n`,
+        ),
+      )
+
+      expect(await verifierLesFiches({ dossierContenu: contenu })).toEqual([])
+    })
+
+    it('ne lit pas comme du code un script de données ou un script vide', async () => {
+      await poser(
+        'X00.html',
+        fiche.replace(
+          '</body>',
+          () =>
+            '<script type="application/json" id="donnees">{ "a": 1 }</script><script type="text/plain">const = </script><script id="vide">  </script></body>',
+        ),
+      )
+
+      expect(await verifierLesFiches({ dossierContenu: contenu })).toEqual([])
+    })
+  })
+
   describe('les blocs fixes, comparés au gabarit de la formation', () => {
     beforeEach(async () => {
       await mkdir(join(contenu, 'test', 'gabarit'), { recursive: true })
