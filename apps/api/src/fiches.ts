@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
+import { Script } from 'node:vm'
 import { Catalogue, validerAlignement, validerManifeste } from '@janus/contrats'
 import type { Alignement, Manifeste, TypeEtape } from '@janus/contrats'
 import {
@@ -1425,6 +1426,38 @@ function verifierBlocsFixes(
   }
 }
 
+/** Les types de `<script>` que le navigateur exécute comme un script classique ; tout autre type est une donnée (JSON, texte). */
+const TYPES_DE_SCRIPT_EXECUTES = /^(|(text|application)\/(javascript|ecmascript))$/i
+
+/**
+ * Chaque `<script>` que la page exécute doit s'analyser : une seule erreur de syntaxe et le navigateur
+ * jette le script entier, sans rien monter. B11 à B18 ont été livrées avec `const $` déclaré deux fois
+ * dans `outils-bloc` (`$$` écrit `$` par un remplacement de texte) : aucun outil ne se montait, et
+ * rien ne le disait. Le script est seulement analysé, jamais exécuté. Un `type="module"` n'est pas
+ * analysé : le gabarit n'en a pas.
+ */
+function verifierSyntaxeDesScripts(html: string, signaler: (message: string) => void): void {
+  let rang = 0
+  for (const [, attributs = '', source = ''] of html.matchAll(
+    /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+  )) {
+    rang += 1
+    const type = attributDe(`<script${attributs}>`, 'type') ?? ''
+    if (!TYPES_DE_SCRIPT_EXECUTES.test(type.trim()) || source.trim() === '') continue
+    try {
+      new Script(source)
+    } catch (erreur) {
+      if (!(erreur instanceof SyntaxError)) throw erreur
+      const id = attributDe(`<script${attributs}>`, 'id')
+      const nom =
+        id === undefined ? `le ${String(rang)}e <script> de la page` : `<script id="${id}">`
+      signaler(
+        `${nom} ne s’analyse pas (« ${erreur.message} ») : le navigateur ne l’exécute pas du tout, rien de ce qu’il porte ne se monte. Corrige l’erreur de syntaxe.`,
+      )
+    }
+  }
+}
+
 /** Ce que `fiches:assembler --forcer` réécrit dans une fiche : les blocs fixes du gabarit et le pont. */
 const BLOCS_REECRITS_A_L_ASSEMBLAGE: readonly string[] = [...BLOCS_FIXES, 'pont']
 
@@ -1543,6 +1576,7 @@ export async function verifierLesFiches({
         )
       }
       if (fixes !== undefined) verifierBlocsFixes(fiche.html, fixes, signaler)
+      verifierSyntaxeDesScripts(fiche.html, signaler)
       const embarque = pontEmbarque(fiche.html)
       if (embarque === undefined) {
         signaler('le pont de l’appli n’est pas dans la fiche : lance `pnpm fiches:assembler`.')
