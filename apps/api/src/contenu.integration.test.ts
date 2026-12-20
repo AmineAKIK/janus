@@ -32,7 +32,7 @@ describe.skipIf(URL_SERVEUR_TEST === undefined)('import des catalogues au démar
       const premier = await importerLesCatalogues(base, horlogeFausse(), servies)
       const attendu = [
         { formation: 'DWWM', titre: 'Écosystème et outils du développeur', importe: true },
-        { formation: 'DWWM', titre: 'Introduction à la programmation', importe: false },
+        { formation: 'DWWM', titre: 'Introduction à la programmation', importe: true },
       ]
       expect(premier[0]).toMatch(/^Catalogue dwwm : /)
       for (const ligne of premier.slice(1))
