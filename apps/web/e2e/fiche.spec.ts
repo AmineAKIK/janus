@@ -58,12 +58,10 @@ test.describe('fiche de démonstration', () => {
     await expect(question.getByText('Niveau : solide')).toBeVisible()
 
     await page.getByRole('button', { name: 'Explication' }).click()
-    await expect(
-      page.getByText(/Masqué : cette étape s’ouvrira après ta dernière réponse/),
-    ).toBeVisible()
+    await expect(page.getByText(/Masqué : la restitution se fait sans le cours/)).toBeVisible()
     await page.getByRole('button', { name: 'Revenir au cours' }).click()
 
-    await expect(page.getByText('Dès que tu commences, le cours est masqué')).toBeVisible()
+    await expect(page.getByText('La restitution se fait sans le cours')).toBeVisible()
   })
 
   test('garde l’étape après rechargement', async ({ page }) => {
