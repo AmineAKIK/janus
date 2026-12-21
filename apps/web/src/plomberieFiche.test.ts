@@ -904,7 +904,7 @@ describe('la correction simulée, hors de l’appli', () => {
 })
 
 describe('le cours pendant une série', () => {
-  const masque = /Masqué : la restitution se fait sans le cours/
+  const masque = /Masqué : cette étape s’ouvrira après ta dernière réponse/
 
   it('masque aussi le reste de la fiche : la carte, la pratique et le bilan', async () => {
     for (const etape of ['ET1', 'ET3', 'ET6']) {
@@ -968,7 +968,7 @@ describe('le cours pendant une série', () => {
     monter(GABARIT, pont)
 
     expect(
-      await screen.findByText(/Masqué : la restitution se fait sans le cours/),
+      await screen.findByText(/Masqué : cette étape s’ouvrira après ta dernière réponse/),
     ).toBeInTheDocument()
   })
 })

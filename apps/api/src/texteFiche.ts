@@ -595,7 +595,7 @@ function etapeEnTexte(
   if (etape.type === 'atelier')
     return [
       contenu === undefined ? 'Rien à lire dans cette étape.' : enTexte(contenu),
-      'Ton constat. La page ne voit pas ta machine : c’est toi qui dis ce que tu as fait. Coche ce qui est vrai, et rien d’autre.',
+      'Ton constat. Coche ce qui est vrai, et rien d’autre.',
       'Ce que tu as fait :',
       ...(manifeste.atelier?.criteres ?? ['J’ai fait l’atelier en entier.']).map(
         (critere) => `- [ ] ${critere}`,
@@ -616,7 +616,7 @@ function etapeEnTexte(
       ]
     case 'restitution':
       return [
-        'Les questions, une à la fois : plus bas, dans « Ce qu’on te demande », partie Restitution. Elle se fait sans le cours : dès que tu commences, il est masqué jusqu’à ta dernière réponse, comme le reste de la fiche. Tes réponses sont corrigées à la fin de la série, pour qu’une correction ne souffle pas la question suivante.',
+        'Les questions, une à la fois : plus bas, dans « Ce qu’on te demande », partie Restitution. Dès que tu commences, le cours est masqué jusqu’à ta dernière réponse, comme le reste de la fiche. Tes réponses sont corrigées à la fin de la série.',
       ]
     case 'bilan':
       return [
