@@ -300,9 +300,11 @@ export function creerDepotCatalogue(base: Base) {
                   titre: code,
                   ordre: ordreBloc,
                 })
+                // Le code est unique dans toute l'appli : un bloc que le fichier range dans un autre
+                // module y est déplacé, avec ses fiches et ses statuts, au lieu d'être créé en double.
                 .onConflictDoUpdate({
-                  target: [t.blocs.moduleId, t.blocs.code],
-                  set: { partieId: laPartie.id, ordre: ordreBloc },
+                  target: t.blocs.code,
+                  set: { moduleId: ecrit.id, partieId: laPartie.id, ordre: ordreBloc },
                 })
                 .returning({ id: t.blocs.id, cree })
               if (leBloc?.cree === true) compte.blocs += 1

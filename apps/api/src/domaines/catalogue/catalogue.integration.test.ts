@@ -157,6 +157,49 @@ describe.skipIf(URL_SERVEUR_TEST === undefined)('import du catalogue et des fich
       expect(await actives()).toEqual([])
     })
 
+    it('déplace un bloc que le fichier range dans un autre module, sans le recréer', async () => {
+      const ancien = {
+        ...CATALOGUE,
+        modules: [
+          {
+            ...CATALOGUE.modules[0],
+            parties: [
+              { code: 'P1', titre: 'Démarrer', blocs: ['D01', 'D02'] },
+              { code: 'P9', titre: 'Ancien plan', blocs: ['D09'] },
+            ],
+          },
+          CATALOGUE.modules[1],
+        ],
+      }
+      await service.importerCatalogue(ancien)
+      const [avant] = await bases.db.select().from(t.blocs).where(eq(t.blocs.code, 'D09'))
+
+      const compte = await service.importerCatalogue({
+        ...CATALOGUE,
+        modules: [
+          CATALOGUE.modules[0],
+          {
+            ...CATALOGUE.modules[1],
+            importe: true,
+            parties: [{ code: 'P1', titre: 'Suite', blocs: ['D09'] }],
+          },
+        ],
+      })
+      expect(compte.blocs).toBe(0)
+
+      const [apres] = await bases.db.select().from(t.blocs).where(eq(t.blocs.code, 'D09'))
+      const [m2] = await bases.db.select().from(t.modules).where(eq(t.modules.code, 'M2'))
+      const [partie] = await bases.db
+        .select()
+        .from(t.parties)
+        .where(eq(t.parties.id, apres?.partieId ?? ''))
+      expect(apres?.id).toBe(avant?.id)
+      expect(apres?.moduleId).toBe(m2?.id)
+      expect(partie).toMatchObject({ moduleId: m2?.id, code: 'P1' })
+
+      await service.importerCatalogue(CATALOGUE)
+    })
+
     it('refuse un catalogue invalide avec tous ses problèmes', async () => {
       const problemes = await echec(
         service.importerCatalogue({
