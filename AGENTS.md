@@ -147,6 +147,20 @@ B06 a pris 13 h 30 entre le « go » d'Amine et la fusion de sa deuxième PR (#3
 - **Une PR de fiche est entière** : les cinq épreuves, évaluation IA comprise ; le plan mis à jour, y compris l'objectif du bloc suivant quand une notion y part ; une section « À toi de trancher » qui ne contient que des décisions, jamais une étape qu'Amine attend de l'IA. La PR #337 en avait trois, d'où la #338 et une deuxième nuit.
 - **L'auteur joue l'épreuve 1 sur son texte avant de rendre** et corrige les recopiés et les retours qui répondent : la v1 de B06 avait 5 bloquants, 13 lignes contestées, 21 recopiés et 3 décrochages, alors que son cahier de conception listait ces classes de défaut. Une leçon lue ne protège pas ; une leçon jouée, un peu ; une leçon vérifiée par la machine, seule.
 
+### Leçons du B19 : un texte qui n'est pas du français (20 décembre 2026)
+
+B19 est le premier bloc qui montre du pseudo-code. Sa première manche : 12 lignes de grille contestées, 7 réponses recopiées, 20 remarques gênantes, presque toutes de cinq classes que cette page ne nommait pas encore.
+
+- **Une question hors de l'écran porte sa légende.** Une question du manifeste ou l'autre cas d'un exercice n'a pas d'encadré « Pour lire » : elle redonne en quelques mots chaque signe dont elle se sert (`←`, `<`, `>`), et son pseudo-code, affiché en une ligne, se numérote « (1) … (2) … », jamais séparé par des « ; ».
+- **Un mot du gabarit n'est pas un terme du contenu sans le dire.** « Bloc » nommait à la fois la leçon et les lignes d'un SI : l'écran qui définit le terme dit lequel des deux il désigne. De même, l'image d'un personnage (« briques ») ne sert pas de terme dans une question.
+- **Le cas nouveau du schéma final change la panne, pas seulement les mots**, et aucune question de case ne place la faute : la cantine refaisait l'erreur de logique née à la première flèche, que l'écran d'avant venait de corriger.
+- **Une carte ou une affirmation ne reprend ni le cas ni la phrase du cours** : elle demande la même idée sur un cas neuf, sinon la réponse se recopie.
+- **La preuve du plan se lit mot à mot** (« corriger les fausses en une phrase »), et la limite qu'il donne à un modèle (les deux observations) se dit à l'écran.
+- **Une bibliothèque d'outils recopiée d'une autre fiche se rejoue dans un navigateur avant d'écrire** : celle de B18 avait perdu ses `$$`, et le vérificateur ne le voit pas.
+- **Le nombre d'écrans du plan n'excuse pas deux notions sur un écran.** Si un écran en porte deux, on le coupe et l'on dit le nombre obtenu, pour que le plan soit mis à jour ; chaque moitié reçoit sa question. Une carte ne demande qu'une réponse.
+- **Simplifier une question ne retire pas ce que la preuve du plan fait dire.** PR1-7 réduit à la sorte laissait l'énoncé dire les deux observations à la place de l'apprenant : chaque choix les dit avec la sorte, et l'énoncé décrit seulement ce que l'écran montre. Un choix long se relit en entier sous sa liste fermée.
+- **Le titre d'un écran est lu avant sa question.** « Une autre répétition » donnait la réponse de la prédiction qu'il portait : un titre nomme la situation (« Trois lignes du manuel »), pas la notion à trouver. Et une erreur critique sans question de restitution laisse le bloc attendre le rappel : à voir sur le banc avant de livrer.
+
 ## Règles permanentes pour l'IA qui code
 
 Ces règles valent pour toutes les PR. La PR-001 les recopie dans `AGENTS.md` à la racine du dépôt (avec un `CLAUDE.md` qui contient seulement `Lire AGENTS.md.`), pour que n'importe quelle IA les trouve.

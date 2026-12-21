@@ -33,6 +33,18 @@ describe('catalogues de contenu', () => {
     expect(premier.taches_reservees).toHaveLength(6)
   })
 
+  it('DWWM : le module 2 est importé, avec ses 19 blocs B19 à B37 en 5 parties dans l’ordre, sans doublon', () => {
+    const catalogue = Catalogue.parse(lire('dwwm/catalogue.json'))
+    const second = catalogue.modules[1]
+
+    expect(second?.importe).toBe(true)
+    if (second?.importe !== true) return
+    const blocs = second.parties.flatMap((partie) => partie.blocs)
+    expect(blocs).toEqual(Array.from({ length: 19 }, (_, i) => `B${String(i + 19)}`))
+    expect(second.parties.map((partie) => partie.code)).toEqual(['P1', 'P2', 'P3', 'P4', 'P5'])
+    expect(second.taches_reservees).toEqual([])
+  })
+
   it('les fiches du dépôt passent la vérification', async () => {
     expect(await verifierLesFiches({ dossierContenu: racine })).toEqual([])
   }, 30_000)
