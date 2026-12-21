@@ -954,6 +954,27 @@ describe('vérification des fiches du dépôt', () => {
       expect(problemes[0]).toContain('nomme l’onglet')
     })
 
+    it('refuse une phrase qui parle de la note ou de la méthode, et un titre de dispositif', async () => {
+      await poser(
+        'X00.html',
+        avecManifeste(
+          fiche.replace(
+            "<p>À REMPLACER : l'explication du bloc.</p>",
+            '<h3>Ton pari</h3><p>Personne ne te note : réponds comme tu penses.</p>',
+          ),
+          () => undefined,
+        ),
+      )
+
+      const problemes = await verifierLesFiches({ dossierContenu: contenu })
+
+      expect(problemes).toEqual([
+        expect.stringContaining('« Personne ne te note » dans le texte affiché'),
+        expect.stringContaining('« Ton pari » dans le texte affiché'),
+      ])
+      expect(problemes[0]).toContain('pas du sujet')
+    })
+
     it('refuse le vocabulaire de la méthode : « Image : », « Sa limite : », « limites de l’image »', async () => {
       await poser(
         'X00.html',

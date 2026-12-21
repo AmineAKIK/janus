@@ -794,7 +794,7 @@ function verifierRenvoisAuxCours(
 const COULISSES: readonly { motif: RegExp; pourquoi: string }[] = [
   {
     motif: /(?<![\p{L}\p{N}])étapes?\s+\d+/giu,
-    pourquoi: 'les onglets n’ont pas de numéro : nomme l’onglet, par exemple « À l’intuition »',
+    pourquoi: 'les onglets n’ont pas de numéro : nomme l’onglet par son titre',
   },
   {
     // B02 v34 : « Les interrupteurs d'ET5 ne montraient pas… », l'identifiant d'un onglet.
@@ -834,6 +834,20 @@ const COULISSES: readonly { motif: RegExp; pourquoi: string }[] = [
     motif: /(?<![\p{L}\p{N}-]|\bclass\s*=\s*"[^"]*)accroches?(?![\p{L}\p{N}-])/giu,
     pourquoi:
       'c’est un mot de la conception (une classe du gabarit) : dis la situation ou l’histoire',
+  },
+  {
+    // Revue de B01 à B20 (Amine, 21 décembre 2026) : « je veux le produit fini, pas son idée ». Une
+    // phrase qui parle de la note, de la méthode ou de la raison d'être d'un écran n'apprend rien du sujet.
+    motif:
+      /personne ne te note|ne compte pas dans ta note|n[’']est pas noté|rien à retenir|avec ton bon sens|jusqu[’']ici, tu as|tu as vu toutes les pièces|les coups de pouce viennent après/giu,
+    pourquoi:
+      'la phrase parle de l’exercice, pas du sujet : garde la consigne seule (« Réponds, ou choisis « Je ne sais pas ». ») ou retire-la',
+  },
+  {
+    // Même revue : un titre nomme ce dont parle l'écran, pas le dispositif de la méthode.
+    motif: /\b(?:ton|son|le) pari\b|à l[’']intuition|l[’']idée d(?:u|e ce) bloc/giu,
+    pourquoi:
+      'c’est le nom d’un dispositif de la méthode : nomme l’écran par son sujet (« Combien de valeurs avec 8 bits ? »)',
   },
 ]
 
