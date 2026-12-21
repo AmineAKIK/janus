@@ -405,7 +405,7 @@ describe('une série de questions', () => {
 
     expect(screen.queryAllByRole('textbox')).toHaveLength(0)
     expect(
-      screen.getByText(/dès que tu commences, il est masqué jusqu’à ta dernière réponse/),
+      screen.getByText(/Dès que tu commences, le cours est masqué jusqu’à ta dernière réponse/),
     ).toBeInTheDocument()
     fireEvent.click(commencer)
     expect(await screen.findAllByRole('textbox')).toHaveLength(1)
@@ -913,7 +913,7 @@ describe('le cours pendant une série', () => {
       monter(GABARIT, pont)
 
       expect(
-        await screen.findByText(/Cette étape s’ouvrira après ta dernière réponse/),
+        await screen.findByText(/cette étape s’ouvrira après ta dernière réponse/),
       ).toBeInTheDocument()
       // Le bilan nomme les erreurs critiques : il soufflerait des réponses.
       expect(screen.queryAllByRole('checkbox')).toHaveLength(0)
