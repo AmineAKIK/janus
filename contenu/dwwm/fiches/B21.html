@@ -2388,7 +2388,7 @@ print(etal_a, etal_b)</pre>
         <p>
           Tout programme garde des valeurs et les change : un stock, un panier, un score. Suivre un
           programme ligne à ligne, en notant ce que vaut chaque nom, est le geste qui trouve une
-          erreur de logique. Chaque programme du module s’écrira avec des variables.
+          erreur de logique. Chaque programme du module gardera ainsi ses valeurs sous des noms.
         </p>
         <h3>À la fin, tu sauras</h3>
         <ul>
@@ -2424,16 +2424,18 @@ print(etal_a, etal_b)</pre>
           ><span class="boite">print(stock) affiche 29</span>
         </div>
         <p class="discret">
-          Chaque ligne d’affectation suit ce chemin. Sur chaque flèche, quelque chose peut
-          surprendre : une droite qui lit un nom que rien n’a encore créé, une valeur remplacée
-          qu’on croyait encore là.
+          Chaque ligne de ce genre, un nom à gauche du signe, suit ce chemin. Sur chaque flèche,
+          quelque chose peut surprendre : une droite qui lit un nom que rien n’a encore créé, une
+          valeur remplacée qu’on croyait encore là.
         </p>
       </div>
     </template>
 
     <template data-etape="ET3">
       <div data-ecran="Le stock, doublé">
-        <p class="accroche">Réponds, ou choisis « Je ne sais pas ».</p>
+        <p class="accroche">
+          Trois petits programmes, avant la caisse de Lina. Le premier double un stock.
+        </p>
         <div
           class="ex"
           data-widget="choix"
@@ -2510,7 +2512,7 @@ print(etal_a, etal_b)</pre>
           </ul>
         </div>
       </div>
-      <div data-ecran="La recette à l’envers">
+      <div data-ecran="La recette du matin">
         <div
           class="ex"
           data-widget="choix"
@@ -2533,7 +2535,7 @@ print(etal_a, etal_b)</pre>
             >
               0
             </li>
-            <li data-option="erreur">Un message d’erreur, une NameError à la ligne 1.</li>
+            <li data-option="erreur">Un message d’erreur à la ligne 1.</li>
             <li
               data-option="rien"
               data-retour="Un print qui s’exécute peut-il ne rien afficher, sans message ?"
@@ -2610,7 +2612,7 @@ print(etal_a, etal_b)</pre>
           data-id="vendeuse"
           data-reponse="valeur-mot"
           data-aide1="La ligne 14 et la ligne 15 diffèrent d’un seul détail : lequel ?"
-          data-aide2="Dans « Python sur son poste », qu’affichait print d’un texte entre guillemets ?"
+          data-aide2="À la ligne 15, vendeur est entre guillemets : Python y cherche-t-il une valeur ?"
           data-explication="Lina, puis vendeur : sans guillemets, un nom, dont Python affiche la valeur ; entre guillemets, un texte recopié."
           data-variante-enonce='Un collègue tape (1) ville = "Rennes" (2) print("ville") (3) print(ville). Qu’affiche ce programme ?'
           data-variante-reponse="mot-valeur"
@@ -2650,15 +2652,16 @@ vendeur</pre>
           nom ; <span class="mono">"vendeur"</span> est un texte de sept lettres.
         </p>
         <p data-si-essai="p2:faux">
-          Pour <span class="mono">print("produit")</span>, tu avais répondu
+          Pour <span class="mono">produit = "carottes"</span>, puis
+          <span class="mono">print("produit")</span>, tu avais répondu
           <span data-essai-rappel="p2">autre chose</span>. Les deux s’écrivent avec les mêmes
           lettres ; seuls les guillemets décident : avec eux, Python recopie le mot.
         </p>
       </div>
       <div data-ecran="La flèche du pseudo-code">
         <p class="accroche">
-          Avant d’écrire sa caisse en Python, Lina l’avait écrite en pseudo-code, comme dans «
-          Algorithme et programme ».
+          Avant d’écrire sa caisse en Python, Lina l’avait écrite en pseudo-code : des phrases
+          réglées qui décrivent les étapes d’un programme, sans langage précis.
         </p>
         <table
           class="table-lue"
@@ -2723,7 +2726,7 @@ vendeur</pre>
             </li>
             <li
               data-option="interdit"
-              data-retour="Dans « Algorithme et programme », les lignes SI comparaient-elles des valeurs ?"
+              data-retour="Une ligne qui commence par SI donne-t-elle un ordre, ou pose-t-elle une condition ?"
             >
               Rien : en pseudo-code, ce signe n’est pas permis.
             </li>
@@ -2747,20 +2750,12 @@ vendeur</pre>
           ce résultat sous le nom qui est à gauche : <span class="mono">total</span> désigne 24, et
           la ligne 3 affiche 24.
         </p>
-        <p>
-          À gauche, il n’y a qu’un nom : la place où ranger. Un jour, Lina tape
-          <span class="mono">24 = total</span> à la ligne 2. Python refuse le fichier :
-        </p>
-        <pre class="listing">
-  File "/home/lina/m2/b21/caisse.py", line 2
-    24 = total
-    ^^
-SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?</pre>
-        <p>
-          Un nombre n’est pas une place où ranger : c’est une faute d’écriture, trouvée à la lecture
-          du fichier. Et un calcul écrit seul sur une ligne, sans nom à gauche, est calculé puis
-          rangé nulle part.
-        </p>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li><span class="mono">*</span> est le signe « fois ».</li>
+          </ul>
+        </div>
         <div
           class="ex"
           data-widget="saisie"
@@ -2786,6 +2781,73 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             <span class="mono">total = prix * 3</span> (3) <span class="mono">print(total)</span>.
             Écris ce que le terminal affiche.
           </p>
+        </div>
+      </div>
+      <div data-ecran="Un matin pressé">
+        <p class="accroche">
+          Un matin pressé, Lina tape deux lignes de travers. D’abord,
+          <span class="mono">24 = total</span> à la ligne 2. Python refuse le fichier :
+        </p>
+        <pre class="listing">
+  File "/home/lina/m2/b21/caisse.py", line 2
+    24 = total
+    ^^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?</pre>
+        <p>
+          À gauche du signe, il faut un seul nom : celui qui reçoit la valeur. Un nombre n’est pas
+          un nom, il ne peut rien recevoir : c’est une faute d’écriture, trouvée à la lecture du
+          fichier.
+        </p>
+        <p>Puis, dans un autre fichier, elle oublie le nom de gauche :</p>
+        <pre class="listing">
+1  recette = 24
+2  recette + 12
+3  print(recette)</pre>
+        <pre class="listing">24</pre>
+        <p>
+          Aucun message. La ligne 2 calcule 36, mais ne le donne à aucun nom : 36 est perdu, et
+          <span class="mono">recette</span> désigne toujours 24. Un calcul sans nom à gauche ne
+          change aucune variable.
+        </p>
+        <div
+          class="ex"
+          data-widget="choix"
+          data-id="sans-nom"
+          data-reponse="dix"
+          data-aide1="La ligne (2) a-t-elle un nom à gauche d’un signe = ?"
+          data-aide2="Quelle ligne a donné sa valeur à total, et une autre l’a-t-elle changée ?"
+          data-explication="10 : la ligne (2) calcule 20, mais ne le donne à aucun nom ; total désigne toujours 10."
+          data-variante-enonce="Un collègue tape (1) points = 5 (2) points + 3 (3) print(points). Qu’affiche ce programme ?"
+          data-variante-reponse="cinq"
+          data-variante-options="cinq=5|huit=8|erreur=Une SyntaxError à la ligne 2"
+          data-variante-retours="huit=La ligne (2) donne-t-elle sa valeur à un nom ?|erreur=Un calcul seul sur une ligne est-il une faute d’écriture ?"
+          data-variante-aide1="La ligne (2) a-t-elle un nom à gauche d’un signe = ?"
+          data-variante-aide2="Quelle ligne a donné sa valeur à points ?"
+          data-variante-explication="5 : la ligne (2) calcule 8, mais ne le donne à aucun nom."
+        >
+          <div class="cadre pour-lire">
+            <p class="discret">Pour lire :</p>
+            <ul>
+              <li><span class="mono">*</span> est le signe « fois ».</li>
+            </ul>
+          </div>
+          <p>
+            (1) <span class="mono">total = 10</span> (2) <span class="mono">total * 2</span> (3)
+            <span class="mono">print(total)</span>
+          </p>
+          <p class="q">Qu’affiche ce programme ?</p>
+          <ul class="options">
+            <li data-option="dix">10</li>
+            <li data-option="vingt" data-retour="La ligne (2) donne-t-elle sa valeur à un nom ?">
+              20
+            </li>
+            <li
+              data-option="erreur"
+              data-retour="Un calcul seul sur une ligne enfreint-il une règle d’écriture ?"
+            >
+              Une SyntaxError à la ligne 2.
+            </li>
+          </ul>
         </div>
       </div>
       <div data-ecran="Le stock change">
@@ -2914,9 +2976,11 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           remplace. <span class="mono">stock = stock - 1</span> se lit de la même façon.
         </p>
         <p data-si-essai="p1:faux">
-          Pour le stock doublé, tu avais répondu <span data-essai-rappel="p1">autre chose</span>. Lu
-          comme en mathématiques, <span class="mono">stock = stock * 2</span> semble faux. Lu comme
-          un ordre, il se calcule : la droite avec la valeur du moment, puis le rangement.
+          Pour <span class="mono">stock = 10</span>, <span class="mono">stock = stock * 2</span>,
+          <span class="mono">stock = stock - 1</span>, tu avais répondu
+          <span data-essai-rappel="p1">autre chose</span>. Lu comme en mathématiques,
+          <span class="mono">stock = stock * 2</span> semble faux. Lu comme un ordre, il se calcule
+          : la droite avec la valeur du moment, puis le rangement.
         </p>
       </div>
       <div data-ecran="Avant l’ouverture">
@@ -3138,10 +3202,53 @@ NameError: name 'recette' is not defined</pre>
           étals de Lina ont eu le même sort.
         </p>
       </div>
-      <div data-ecran="Une troisième variable">
+      <div data-ecran="Les étals, cette fois">
         <p class="accroche">
-          Pour échanger ses étals, Lina doit garder les pommes quelque part avant de les remplacer.
+          Lina reprend son échange de midi. Cette fois, elle veut voir les poires à gauche et les
+          pommes à droite.
         </p>
+        <pre class="listing">
+1  etal_a = "pommes"
+2  etal_b = "poires"</pre>
+        <div
+          class="ex"
+          data-widget="choix"
+          data-prediction
+          data-id="avant-echange"
+          data-reponse="garder"
+          data-aide1="La ligne etal_a = etal_b efface une valeur : laquelle ?"
+          data-aide2="Après cette ligne, sous quel nom les pommes seraient-elles encore ?"
+          data-explication="Il faut d’abord donner les pommes à un autre nom : etal_a = etal_b les efface, et etal_b en aura besoin."
+          data-variante-enonce="Un collègue veut échanger (1) haut = 4 (2) bas = 9. Que doit faire sa ligne (3), avant haut = bas ?"
+          data-variante-reponse="garder"
+          data-variante-options="garder=Donner 4 à un troisième nom|bas=Écrire bas = haut|rien=Rien : haut = bas puis bas = haut suffisent"
+          data-variante-retours="bas=Après bas = haut, que reste-t-il de 9 ?|rien=Après haut = bas, que reste-t-il de 4 ?"
+          data-variante-erreurs="rien=E3"
+          data-variante-aide1="La ligne haut = bas efface une valeur : laquelle ?"
+          data-variante-aide2="Après cette ligne, sous quel nom 4 serait-il encore ?"
+          data-variante-explication="Donner 4 à un troisième nom : haut = bas l’efface, et bas en aura besoin."
+        >
+          <p class="q">
+            Que doit faire sa ligne 3, avant <span class="mono">etal_a = etal_b</span> ?
+          </p>
+          <ul class="options">
+            <li
+              data-option="rien"
+              data-retour="Après etal_a = etal_b, que reste-t-il des pommes ?"
+              data-erreur="E3"
+            >
+              Rien : <span class="mono">etal_a = etal_b</span> puis
+              <span class="mono">etal_b = etal_a</span> suffisent.
+            </li>
+            <li
+              data-option="inverse"
+              data-retour="Après etal_b = etal_a, que reste-t-il des poires ?"
+            >
+              Écrire d’abord <span class="mono">etal_b = etal_a</span>.
+            </li>
+            <li data-option="garder">Donner les pommes à un troisième nom.</li>
+          </ul>
+        </div>
         <p>
           <strong>Échanger</strong> deux variables demande une troisième : on y garde l’ancienne
           valeur de l’une avant de l’effacer. On la nomme souvent <span class="mono">tmp</span>,
@@ -3179,9 +3286,9 @@ NameError: name 'recette' is not defined</pre>
         </p>
         <pre class="listing">poires pommes</pre>
         <p>
-          La première ligne met les pommes à l’abri dans <span class="mono">tmp</span>. La deuxième
-          peut alors effacer les pommes de <span class="mono">etal_a</span>. La troisième va
-          chercher les pommes dans <span class="mono">tmp</span>.
+          La première ligne fait désigner les pommes aussi par <span class="mono">tmp</span>. La
+          deuxième peut alors donner les poires à <span class="mono">etal_a</span> : les pommes ont
+          encore un nom. La troisième lit les pommes sous <span class="mono">tmp</span>.
         </p>
         <div
           class="ex"
@@ -3191,7 +3298,7 @@ NameError: name 'recette' is not defined</pre>
           data-si-e3="haut = bas|haut=bas"
           data-retour-e3="Après la ligne (4), que désigne bas ? Où sont encore les fraises ?"
           data-clavier="La ligne (5)"
-          data-aide1="Quelle valeur la ligne (3) a-t-elle mise à l’abri, et sous quel nom ?"
+          data-aide1="Quelle valeur la ligne (3) a-t-elle donnée à tmp ?"
           data-aide2="Il reste à donner cette valeur à haut."
           data-explication="haut = tmp : tmp a gardé fraises à la ligne (3), avant que la ligne (4) efface bas."
           data-variante-enonce='(1) gauche = "radis" (2) droite = "choux" (3) tmp = gauche (4) ______ (5) droite = tmp (6) print(gauche, droite) doit afficher choux radis. Écris la ligne (4).'
@@ -3199,9 +3306,9 @@ NameError: name 'recette' is not defined</pre>
           data-variante-si-e3="droite = gauche|droite=gauche"
           data-variante-retour-e3="La ligne (5) donne déjà sa valeur à droite : quel nom reste-t-il à remplir ?"
           data-variante-clavier="La ligne (4)"
-          data-variante-aide1="La ligne (3) a mis radis à l’abri : gauche peut-elle maintenant être effacée ?"
+          data-variante-aide1="La ligne (3) a donné radis à tmp : gauche peut-elle maintenant être effacée ?"
           data-variante-aide2="gauche doit recevoir ce que droite désigne."
-          data-variante-explication="gauche = droite : radis est à l’abri dans tmp, gauche peut recevoir choux."
+          data-variante-explication="gauche = droite : radis est gardé sous tmp, gauche peut recevoir choux."
         >
           <p class="q">
             Le maraîcher corrige : (1) <span class="mono">haut = "melons"</span> (2)
@@ -3241,6 +3348,10 @@ NameError: name 'recette' is not defined</pre>
                 <span class="mono">stock = 30</span>, <span class="mono">recette = 0</span>. Trois
                 variables naissent, une par ligne ; avant sa ligne, chacune a un tiret.
               </p>
+              <p class="anticipe">
+                Ligne 4 : <span class="mono">stock = stock - 1</span>. D’après la ligne du dessus de
+                la table, que vaut sa droite ?
+              </p>
             </li>
             <li>
               <p>
@@ -3248,17 +3359,27 @@ NameError: name 'recette' is not defined</pre>
                 dessus de sa table : stock y vaut 30. La droite vaut 29, qu’elle écrit dans la
                 colonne de stock.
               </p>
+              <p class="anticipe">
+                Ligne 5 : <span class="mono">recette = recette + PRIX_PANIER</span>. Quelles valeurs
+                sa droite lit-elle, et sur quelle ligne de la table ?
+              </p>
             </li>
             <li>
               <p>
                 Ligne 5 : <span class="mono">recette = recette + PRIX_PANIER</span>. Au-dessus,
                 recette vaut 0 et PRIX_PANIER 12 : la droite vaut 12.
               </p>
+              <p class="anticipe">
+                Lignes 6 et 7 : la même vente, une seconde fois. Que vaudront stock et recette ?
+              </p>
             </li>
             <li>
               <p>
                 Lignes 6 et 7 : les mêmes calculs, avec les valeurs du dessus : stock 28, recette
                 24.
+              </p>
+              <p class="anticipe">
+                Lignes 8 et 9 : deux print. Une colonne de la table va-t-elle changer ?
               </p>
             </li>
             <li>
@@ -3385,6 +3506,11 @@ NameError: name 'recette' is not defined</pre>
           data-variante-aide2="Calcule chaque droite avec les valeurs de la ligne du dessus."
           data-variante-explication="a vaut 3, puis 9 ; b vaut 6, puis 6 - 9, soit -3. La dernière ligne affiche 9 -3."
         >
+          <p>
+            Le programme : (1) <span class="mono">x = 4</span> (2)
+            <span class="mono">y = x + 1</span> (3) <span class="mono">x = x * 2</span> (4)
+            <span class="mono">y = y - x</span> (5) <span class="mono">print(x, y)</span>
+          </p>
           <p class="q">
             Remplis la table du programme, ligne par ligne, puis ce qu’affiche sa dernière ligne.
           </p>
@@ -3405,12 +3531,12 @@ NameError: name 'recette' is not defined</pre>
 SyntaxError: invalid decimal literal</pre>
         <p>
           Python impose ses <strong>règles</strong> à un nom de variable : des lettres, des chiffres
-          et le trait bas <span class="mono">_</span>, rien d’autre ; pas de chiffre en première
-          position ; ni espace, ni tiret, ni autre signe. Un nom qui enfreint une règle est une
-          faute d’écriture : une SyntaxError, trouvée à la lecture du fichier.
-          <span class="mono">prix-panier</span> et <span class="mono">prix panier</span> sont
-          refusés de la même façon. Les lettres accentuées comptent comme des lettres :
-          <span class="mono">âge = 34</span> est accepté.
+          et le tiret bas <span class="mono">_</span>, rien d’autre ; pas de chiffre en première
+          position ; ni espace, ni tiret <span class="mono">-</span>, ni autre signe. Un nom qui
+          enfreint une règle est une faute d’écriture : une SyntaxError, trouvée à la lecture du
+          fichier. <span class="mono">prix-panier</span> et
+          <span class="mono">prix panier</span> sont refusés de la même façon. Les lettres
+          accentuées comptent comme des lettres : <span class="mono">âge = 34</span> est accepté.
         </p>
         <div
           class="ex"
@@ -3462,7 +3588,7 @@ SyntaxError: invalid decimal literal</pre>
           data-id="majuscule"
           data-reponse="erreur"
           data-aide1="Les deux noms s’écrivent-ils exactement avec les mêmes caractères ?"
-          data-aide2="Sous Linux, Index.html et index.html étaient-ils le même fichier ?"
+          data-aide2="Compare les deux noms lettre à lettre, en commençant par la première."
           data-explication="Une NameError à la ligne 2 : Stock et stock sont deux noms différents, et Stock n’a jamais été affecté."
           data-variante-enonce="Un collègue tape (1) recette = 24 (2) print(Recette). Qu’affiche le terminal ?"
           data-variante-reponse="erreur"
@@ -3509,8 +3635,7 @@ NameError: name 'Stock' is not defined. Did you mean: 'stock'?</pre>
 SyntaxError: invalid syntax</pre>
         <p>
           Certains mots ont déjà un rôle dans Python : <strong>les mots réservés</strong>. Aucun ne
-          peut servir de nom. Voici leur liste complète, pour Python 3.13 ; elle se consulte, elle
-          ne s’apprend pas par cœur.
+          peut servir de nom. Voici leur liste complète, 35 mots.
         </p>
         <p class="mono">
           False None True and as assert async await break class continue def del elif else except
@@ -3551,7 +3676,8 @@ SyntaxError: invalid syntax</pre>
       <div data-ecran="Une variable nommée print">
         <p class="accroche">
           Un collègue de Lina garde un nombre de tirages sous le nom
-          <span class="mono">print</span>, puis veut saluer ses clients.
+          <span class="mono">print</span>, dans <span class="mono">tirages.py</span>, puis veut
+          saluer ses clients.
         </p>
         <pre class="listing">
 1  print = 5
@@ -3586,7 +3712,7 @@ SyntaxError: invalid syntax</pre>
         </div>
         <pre class="listing">
 Traceback (most recent call last):
-  File "/home/lina/m2/b21/caisse.py", line 2, in &lt;module&gt;
+  File "/home/lina/m2/b21/tirages.py", line 2, in &lt;module&gt;
     print("Bonjour")
     ~~~~~^^^^^^^^^^^
 TypeError: 'int' object is not callable</pre>
@@ -3610,10 +3736,11 @@ TypeError: 'int' object is not callable</pre>
         <p>
           Au-delà des règles, les développeurs Python suivent une <strong>convention</strong> : une
           habitude partagée, que Python ne vérifie pas. Un nom de variable s’écrit en
-          <strong>snake_case</strong> : tout en minuscules, un <span class="mono">_</span> entre les
+          <strong>snake_case</strong> : en minuscules, un <span class="mono">_</span> entre les
           mots, sans accent. Et la même convention d’un bout à l’autre du programme.
-          <span class="mono">prixPanier</span>, avec une majuscule au milieu, s’appelle camelCase :
-          Python l’accepte, mais ce n’est pas sa convention.
+          <span class="mono">PRIX_PANIER</span>, en majuscules, suit une autre convention : celle
+          d’une valeur qui ne change pas. <span class="mono">prixPanier</span>, avec une majuscule
+          au milieu, s’appelle camelCase : Python l’accepte, mais ce n’est pas sa convention.
         </p>
         <div
           class="ex"
@@ -3716,7 +3843,7 @@ TypeError: 'int' object is not callable</pre>
           data-aide1="Laquelle de ces valeurs ne change pas pendant le programme ?"
           data-aide2="Un billet vendu change-t-il la taille de la salle ?"
           data-explication="Le nombre de places de la salle : il ne change pas. Les places vendues et la recette changent à chaque billet."
-          data-variante-enonce="Nadia, qui vend des fleurs au marché, écrit sa caisse. Laquelle de ces valeurs s’écrit en majuscules ?"
+          data-variante-enonce="Une fleuriste du marché écrit sa caisse. Laquelle de ces valeurs s’écrit en majuscules ?"
           data-variante-reponse="bouquet"
           data-variante-options="bouquet=Le prix d’un bouquet, fixé pour toute la saison|vendus=Les bouquets vendus, un de plus à chaque vente|caisse=L’argent dans la caisse, qui monte à chaque vente"
           data-variante-retours="vendus=Cette valeur change-t-elle pendant le programme ?|caisse=Cette valeur reste-t-elle la même du début à la fin ?"
@@ -3750,16 +3877,38 @@ TypeError: 'int' object is not callable</pre>
     <template data-etape="ET10">
       <div data-ecran="Tests réussis">
         <p class="accroche">
-          Pour vérifier sa caisse, échange des étals compris, Lina colle six lignes à la fin de son
-          fichier, sans les modifier.
+          Lina a corrigé son échange de midi avec <span class="mono">tmp</span>. Pour vérifier toute
+          sa caisse, elle colle six lignes à la fin de son fichier, sans les modifier : les lignes
+          22 à 27. Voici son fichier entier.
         </p>
         <pre class="listing">
-assert stock == 48
-assert recette == 24
-assert ancien_stock == 28
-assert etal_a == "poires"
-assert etal_b == "pommes"
-print("Tests réussis")</pre>
+1  PRIX_PANIER = 12
+2  stock = 30
+3  recette = 0
+4  stock = stock - 1
+5  recette = recette + PRIX_PANIER
+6  stock = stock - 1
+7  recette = recette + PRIX_PANIER
+8  print("Stock :", stock)
+9  print("Recette :", recette)
+10 ancien_stock = stock
+11 stock = stock + 20
+12 print(ancien_stock, stock)
+13 vendeur = "Lina"
+14 print(vendeur)
+15 print("vendeur")
+16 etal_a = "pommes"
+17 etal_b = "poires"
+18 tmp = etal_a
+19 etal_a = etal_b
+20 etal_b = tmp
+21 print(etal_a, etal_b)
+22 assert stock == 48
+23 assert recette == 24
+24 assert ancien_stock == 28
+25 assert etal_a == "poires"
+26 assert etal_b == "pommes"
+27 print("Tests réussis")</pre>
         <p>
           C’est <strong>un bloc de tests</strong>. Chaque ligne
           <span class="mono">assert</span> affirme quelque chose :
@@ -3807,8 +3956,10 @@ Tests réussis</pre>
       </div>
       <div data-ecran="Un test qui échoue">
         <p class="accroche">
-          Pour voir, Lina remet son échange raté de midi, celui sans
-          <span class="mono">tmp</span>, et garde le même bloc de tests. Elle relance.
+          Pour voir, Lina remet son échange raté de midi : ses lignes 18 à 20 redeviennent deux
+          lignes, <span class="mono">etal_a = etal_b</span> puis
+          <span class="mono">etal_b = etal_a</span>. Le fichier perd une ligne : le bloc de tests
+          occupe maintenant les lignes 21 à 26. Elle relance.
         </p>
         <pre class="listing">
 Stock : 28
@@ -3917,9 +4068,9 @@ code .</pre>
       <div data-ecran="La caisse du stand de miel">
         <p class="discret">Tu es ici : caisse.py est ouvert, vide, dans VS Code.</p>
         <p>
-          Écris dans <span class="mono">caisse.py</span> la caisse de Samir, au clavier, ligne par
-          ligne. Commence par un commentaire : <span class="mono"># Caisse du stand de miel</span>.
-          Voici ce que doit faire le programme, dans l’ordre.
+          Écris au clavier, dans <span class="mono">caisse.py</span>, la caisse de Samir. Commence
+          par un commentaire, une ligne que Python ignore :
+          <span class="mono"># Caisse du stand de miel</span>. Puis, dans l’ordre :
         </p>
         <ol>
           <li>Garder le prix d’un pot, 9 euros, qui ne change pas de la journée.</li>
@@ -3941,11 +4092,20 @@ code .</pre>
             <span class="mono">etal_b</span>, sur une ligne.
           </li>
         </ol>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              <span class="mono">print("Stock :", stock)</span> affiche par exemple Stock : 28 : le
+              texte, une espace, puis la valeur de stock.
+            </li>
+          </ul>
+        </div>
         <p>
           Les noms <span class="mono">stock</span>, <span class="mono">recette</span>,
           <span class="mono">ancien_stock</span>, <span class="mono">etal_a</span> et
-          <span class="mono">etal_b</span> sont imposés : le bloc de tests les lira. Le nom de la
-          constante du prix est à toi. Enregistre, sans lancer.
+          <span class="mono">etal_b</span> sont imposés ; celui de la constante est à toi.
+          Enregistre, sans lancer.
         </p>
         <details class="apres-essai">
           <summary>J’ai essayé seul, et je suis bloqué</summary>
@@ -3955,8 +4115,10 @@ code .</pre>
             <details data-cran="2">
               <summary>Une piste détaillée</summary>
               <p>
-                Reprends la caisse de Lina : sa constante, ses ventes en deux lignes, sa copie avant
-                la livraison. Pour l’échange, il te faut une troisième variable.
+                Le prix d’un pot dans une constante, en majuscules. Une vente :
+                <span class="mono">stock = stock - 1</span>, puis la recette plus la constante. La
+                copie : <span class="mono">ancien_stock = stock</span>, avant d’ajouter la
+                livraison. Pour l’échange, il te faut une troisième variable.
               </p>
               <details data-cran="3">
                 <summary>Une partie de la solution</summary>
@@ -4007,7 +4169,9 @@ code .</pre>
         </details>
       </div>
       <div data-ecran="Lancer, puis tester">
-        <p class="discret">Tu es ici : ta sortie prédite est gardée dans la page.</p>
+        <p class="discret">
+          Tu es ici : ta sortie est prédite ; caisse.py n’a pas encore été lancé.
+        </p>
         <p>
           Dans le terminal intégré, tape <span class="mono">python3 caisse.py</span>. Compare ce qui
           s’affiche à ta note, ligne par ligne. Si une ligne diffère, retrouve dans ta table la
@@ -4049,13 +4213,20 @@ print("Tests réussis")</pre>
       </div>
       <div data-ecran="Un échange raté, exprès">
         <p class="discret">Tu es ici : ton terminal affiche Tests réussis.</p>
-        <p>
-          Dans ton échange, efface la ligne qui garde une valeur dans
-          <span class="mono">tmp</span>, puis remplace <span class="mono">tmp</span> par
-          <span class="mono">etal_a</span> dans la ligne qui reste. Enregistre, relance. Note sur
-          ton papier le numéro de ligne que donne le message, et la variable qu’y lit le test.
-          Remets enfin ton échange, et relance jusqu’à revoir Tests réussis.
-        </p>
+        <p>Casse ton échange, exprès, pour lire le message du bloc de tests :</p>
+        <ol>
+          <li>
+            Remplace les trois lignes de ton échange par ces deux-là :
+            <span class="mono">etal_a = etal_b</span>, puis
+            <span class="mono">etal_b = etal_a</span>.
+          </li>
+          <li>Enregistre, relance.</li>
+          <li>
+            Note sur ton papier le numéro de ligne que donne le message, et la variable qu’y lit le
+            test.
+          </li>
+          <li>Remets ton échange en trois lignes, et relance jusqu’à revoir Tests réussis.</li>
+        </ol>
         <details class="apres-essai">
           <summary>J’ai essayé seul, et je suis bloqué</summary>
           <details data-cran="1">
@@ -4096,10 +4267,9 @@ print("Tests réussis")</pre>
         </ul>
       </div>
       <p class="discret">
-        Trace <span data-n-aisance>dix</span> programmes tirés au hasard, un à la fois. Le programme
-        suivant te dit si tu as eu juste au précédent ; à la fin, tu vois tes fautes. Réussis
+        Trace <span data-n-aisance>dix</span> programmes tirés au hasard, un à la fois. Réussis
         <span data-n-paliers>trois</span> séries, chacune un jour différent, toutes tes réponses
-        justes dans le temps affiché : tu peux passer à la suite et revenir un autre jour.
+        justes dans le temps affiché.
       </p>
       <div class="outil" data-widget="aisance"></div>
     </template>
@@ -4107,10 +4277,14 @@ print("Tests réussis")</pre>
     <template data-etape="ET14">
       <div data-ecran="Pommes et poires">
         <p class="accroche">
-          Retour à midi, devant les deux étals de Lina. Elle avait écrit
-          <span class="mono">etal_a = etal_b</span>, puis <span class="mono">etal_b = etal_a</span>,
-          avec les pommes à gauche et les poires à droite.
+          Retour à midi, devant les deux étals de Lina, et les cinq lignes qu’elle avait écrites.
         </p>
+        <pre class="listing">
+etal_a = "pommes"
+etal_b = "poires"
+etal_a = etal_b
+etal_b = etal_a
+print(etal_a, etal_b)</pre>
         <div
           class="ex"
           data-widget="choix"
@@ -4143,37 +4317,39 @@ print("Tests réussis")</pre>
           La première ligne a calculé sa droite, les poires, et les a rangées sous
           <span class="mono">etal_a</span> : les pommes n’existaient plus nulle part. La seconde a
           copié dans <span class="mono">etal_b</span> ce que désignait alors
-          <span class="mono">etal_a</span>. Il manquait la troisième variable, qui met les pommes à
-          l’abri.
+          <span class="mono">etal_a</span>. Il manquait la troisième variable, qui garde les pommes
+          sous un autre nom.
         </p>
       </div>
       <div data-ecran="Le stand de Nadia">
         <p class="accroche">
-          Nadia, qui vend des fleurs deux allées plus loin, écrit sa première caisse dans
-          <span class="mono">stand.py</span>. Elle l’enregistre et la lance.
+          Nadia vend des fleurs deux allées plus loin. Le matin, elle a 12 roses et 8 tulipes ; elle
+          compte toutes ses fleurs, puis vend 5 roses. Elle écrit <span class="mono">stand.py</span>
+          et le lance.
         </p>
         <pre class="listing">
-1  print("Stand de Nadia")
-2  ventes = ventes + 1
-3  print("Ventes :", ventes)</pre>
-        <p class="discret">Écris le chemin de la ligne 2 avec tes mots.</p>
+1  roses = 12
+2  fleurs = roses + 8
+3  roses = roses - 5
+4  print("Fleurs :", fleurs)</pre>
         <div
           class="ex"
           data-widget="schema"
           data-id="f1"
-          data-cas="Le programme de Nadia est lu en entier : aucune faute d’écriture. L’exécution commence en haut : la ligne 1 affiche Stand de Nadia. À la ligne 2, ventes = ventes + 1, Python doit d’abord calculer la droite, ventes + 1, et donc lire ventes. Aucune ligne plus haut n’a affecté ventes : le nom n’existe pas, il ne vaut pas 0. C’est là que tout s’arrête : la droite ne peut pas être calculée, rien n’est rangé, la ligne 3 ne s’exécute pas. Le terminal montre Stand de Nadia, puis une NameError, ligne 2. La panne est au calcul de la droite, avant tout rangement."
+          data-cas="À la ligne 2, Python calcule d’abord la droite, roses + 8, avec la valeur du moment : roses vaut 12, la droite vaut 20. Puis il range 20 sous le nom de gauche, fleurs, qui naît à cette ligne. La droite a été calculée une seule fois : fleurs désigne 20, sans lien avec roses. La ligne 3 range 7 sous roses seulement ; fleurs garde 20. La ligne 4 lit fleurs et affiche Fleurs : 20. Penser que fleurs suit roses et vaut 15 est une erreur."
         >
-          <p class="q">
-            Remplis le chemin de la ligne 2, dans l’ordre. La première boîte est donnée ; chaque
-            autre case a sa question.
-          </p>
+          <p class="q">Écris, case par case, le chemin de la ligne 2 jusqu’au terminal.</p>
           <ol class="depart" hidden>
-            <li class="boite" data-pose>La ligne 2, ventes = ventes + 1</li>
-            <li class="fleche">Que fait Python en premier, avec cette ligne ?</li>
-            <li class="boite">Ce qu’il cherche, et ce qu’il trouve</li>
-            <li class="fleche">Que devient alors la ligne ?</li>
-            <li class="boite">Ce qui est rangé, et ce qui s’exécute ensuite</li>
-            <li class="fleche">Et au terminal ?</li>
+            <li class="boite" data-pose>
+              Le matin, 12 roses ; la ligne 2 compte toutes les fleurs
+            </li>
+            <li class="fleche">Que fait Python en premier, avec la ligne 2 ?</li>
+            <li class="boite">Ce qu’il obtient</li>
+            <li class="fleche">Où va ce résultat ?</li>
+            <li class="boite">Ce que désigne fleurs après la ligne 2</li>
+            <li class="fleche">Que fait la ligne 3, et à quel nom ?</li>
+            <li class="boite">Ce que désigne fleurs après la ligne 3</li>
+            <li class="fleche">Que lit la ligne 4 ?</li>
             <li class="boite" data-pose data-champ="Que montre le terminal ?">
               Ce que montre le terminal
             </li>
@@ -4181,29 +4357,20 @@ print("Tests réussis")</pre>
           <div class="modele" hidden>
             <div
               class="chaine"
-              data-lecture="Le chemin de la ligne 2 de Nadia. La ligne 2, ventes = ventes + 1. Python calcule d’abord la droite : il doit lire ventes. Aucune ligne plus haut n’a affecté ventes : le nom n’existe pas. La panne est ici. La droite ne se calcule pas. Rien n’est rangé, la ligne 3 ne s’exécute pas. Le terminal montre Stand de Nadia, puis une NameError, ligne 2."
+              data-lecture="Le chemin de la ligne 2 de Nadia. La ligne 2, quand roses vaut 12. Python calcule la droite avec la valeur du moment : 12 + 8. La valeur obtenue, 20. Elle est rangée sous le nom de gauche. fleurs désigne 20, sans lien avec roses. La ligne 3 ne change que roses, qui passe à 7. fleurs désigne toujours 20. La ligne 4 lit fleurs. Le terminal affiche Fleurs : 20."
             >
-              <span class="boite">La ligne 2, ventes = ventes + 1</span
-              ><span class="fleche">Python calcule d’abord la droite : il doit lire ventes</span
-              ><span class="boite"
-                >Aucune ligne plus haut n’a affecté ventes : le nom n’existe pas, la panne est
-                ici</span
-              ><span class="fleche">la droite ne se calcule pas</span
-              ><span class="boite">Rien n’est rangé ; la ligne 3 ne s’exécute pas</span
-              ><span class="fleche">l’exécution s’arrête</span
-              ><span class="boite">Stand de Nadia, puis une NameError, ligne 2</span>
+              <span class="boite">La ligne 2, quand roses vaut 12</span
+              ><span class="fleche"
+                >Python calcule la droite, avec la valeur du moment : 12 + 8</span
+              ><span class="boite">La valeur obtenue : 20</span
+              ><span class="fleche">rangée sous le nom de gauche</span
+              ><span class="boite">fleurs désigne 20, sans lien avec roses</span
+              ><span class="fleche">la ligne 3 ne change que roses, qui passe à 7</span
+              ><span class="boite">fleurs désigne toujours 20</span
+              ><span class="fleche">la ligne 4 lit fleurs</span
+              ><span class="boite">Fleurs : 20</span>
             </div>
-            <pre class="listing">
-Stand de Nadia
-Traceback (most recent call last):
-  File "/home/nadia/marche/stand.py", line 2, in &lt;module&gt;
-    ventes = ventes + 1
-             ^^^^^^
-NameError: name 'ventes' is not defined</pre>
-            <p class="discret">
-              Avec <span class="mono">ventes = 0</span> au-dessus, la droite se serait calculée : 0
-              + 1, rangé sous ventes, et la ligne 3 aurait affiché Ventes : 1.
-            </p>
+            <pre class="listing">Fleurs : 20</pre>
           </div>
         </div>
       </div>
@@ -4271,6 +4438,14 @@ NameError: name 'ventes' is not defined</pre>
           Le samedi suivant, Lina part avec 20 petits paniers, à 7 euros. Elle vend les deux
           premiers.
         </p>
+        <p>
+          Le programme : (1) <span class="mono">stock = 20</span> (2)
+          <span class="mono">recette = 0</span> (3) <span class="mono">stock = stock - 1</span> (4)
+          <span class="mono">recette = recette + 7</span> (5)
+          <span class="mono">stock = stock - 1</span> (6)
+          <span class="mono">recette = recette + 7</span> (7)
+          <span class="mono">print(stock, recette)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4296,6 +4471,15 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>Un collègue compte ses paniers et ses ventes de la matinée.</p>
+        <p>
+          Le programme : (1) <span class="mono">paniers = 12</span> (2)
+          <span class="mono">vendus = 0</span> (3)
+          <span class="mono">paniers = paniers - 1</span> (4)
+          <span class="mono">vendus = vendus + 1</span> (5)
+          <span class="mono">paniers = paniers - 1</span> (6)
+          <span class="mono">vendus = vendus + 1</span> (7)
+          <span class="mono">print(paniers, vendus)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4314,7 +4498,7 @@ NameError: name 'ventes' is not defined</pre>
         data-aide1="Chaque ligne range une valeur sous un seul nom : lequel, à chaque ligne ?"
         data-aide2="La ligne (2) range sous stock_matin ce que stock désigne à ce moment-là."
         data-aide3="Aucune ligne après la ligne (2) n’a stock_matin à gauche du signe."
-        data-justifier="Une collègue dit : « Après stock_matin = stock, les deux noms désignent la même chose : quand le stock baisse, stock_matin baisse aussi. » Explique pourquoi elle se trompe."
+        data-justifier="Une collègue écrit (1) prix = 3 (2) prix_matin = prix (3) prix = prix + 2. Elle dit : « prix_matin suit prix : il vaut 5 aussi. » Explique pourquoi elle se trompe."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -4323,6 +4507,13 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>Lina note son stock du matin, puis vend deux fois dans la matinée.</p>
+        <p>
+          Le programme : (1) <span class="mono">stock = 40</span> (2)
+          <span class="mono">stock_matin = stock</span> (3)
+          <span class="mono">stock = stock - 3</span> (4)
+          <span class="mono">stock = stock - 5</span> (5)
+          <span class="mono">print(stock_matin, stock)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4340,7 +4531,7 @@ NameError: name 'ventes' is not defined</pre>
         data-aide1="Chaque ligne range une valeur sous un seul nom : lequel, à chaque ligne ?"
         data-aide2="La ligne (2) range sous recette_midi ce que recette désigne à ce moment-là."
         data-aide3="Aucune ligne après la ligne (2) n’a recette_midi à gauche du signe."
-        data-justifier="Un collègue dit : « recette_midi = recette relie les deux noms : chaque vente de l’après-midi augmente aussi recette_midi. » Explique pourquoi il se trompe."
+        data-justifier="Un collègue écrit (1) points = 10 (2) points_hier = points (3) points = points - 4. Il dit : « points_hier suit points : il vaut 6 aussi. » Explique pourquoi il se trompe."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -4349,6 +4540,13 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>À midi, Lina note sa recette, puis vend deux paniers l’après-midi.</p>
+        <p>
+          Le programme : (1) <span class="mono">recette = 36</span> (2)
+          <span class="mono">recette_midi = recette</span> (3)
+          <span class="mono">recette = recette + 12</span> (4)
+          <span class="mono">recette = recette + 12</span> (5)
+          <span class="mono">print(recette_midi, recette)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4378,6 +4576,13 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>Un maraîcher veut échanger ses étals de gauche et de droite. Il écrit ce programme.</p>
+        <p>
+          Le programme : (1) <span class="mono">gauche = "salades"</span> (2)
+          <span class="mono">droite = "tomates"</span> (3)
+          <span class="mono">gauche = droite</span> (4)
+          <span class="mono">droite = gauche</span> (5)
+          <span class="mono">print(gauche, droite)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4403,6 +4608,13 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>Une collègue veut échanger le contenu de ses deux caisses. Elle écrit ce programme.</p>
+        <p>
+          Le programme : (1) <span class="mono">caisse_1 = 50</span> (2)
+          <span class="mono">caisse_2 = 80</span> (3)
+          <span class="mono">caisse_2 = caisse_1</span> (4)
+          <span class="mono">caisse_1 = caisse_2</span> (5)
+          <span class="mono">print(caisse_1, caisse_2)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4429,6 +4641,12 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>Le maraîcher corrige son échange avec une troisième variable.</p>
+        <p>
+          Le programme : (1) <span class="mono">gauche = "salades"</span> (2)
+          <span class="mono">droite = "tomates"</span> (3)
+          <span class="mono">tmp = gauche</span> (4) <span class="mono">gauche = droite</span> (5)
+          <span class="mono">droite = tmp</span> (6) <span class="mono">print(gauche, droite)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4451,6 +4669,13 @@ NameError: name 'ventes' is not defined</pre>
           </ul>
         </div>
         <p>La collègue corrige l’échange de ses caisses avec une troisième variable.</p>
+        <p>
+          Le programme : (1) <span class="mono">caisse_1 = 50</span> (2)
+          <span class="mono">caisse_2 = 80</span> (3) <span class="mono">tmp = caisse_2</span> (4)
+          <span class="mono">caisse_2 = caisse_1</span> (5)
+          <span class="mono">caisse_1 = tmp</span> (6)
+          <span class="mono">print(caisse_1, caisse_2)</span>
+        </p>
         <p class="q">Trace son programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
       </div>
     </template>
@@ -4460,22 +4685,24 @@ NameError: name 'ventes' is not defined</pre>
         class="ex"
         data-widget="saisie"
         data-verifie
-        data-accepte="etal_b = tmp|etal_b=tmp|etal_b =tmp|etal_b= tmp"
-        data-si-e3="etal_b = etal_a|etal_b=etal_a"
-        data-retour-e3="Après la ligne (4), que désigne etal_a ? Où sont encore les navets ?"
-        data-clavier="La ligne (5)"
-        data-aide1="Quelle valeur la ligne (3) a-t-elle mise à l’abri, et sous quel nom ?"
-        data-aide2="Il reste à donner cette valeur à etal_b."
-        data-aide3="La ligne (5) a etal_b à gauche du signe."
-        data-justifier="Un collègue propose de se passer de tmp et d’écrire seulement etal_a = etal_b, puis etal_b = etal_a. Explique ce qu’afficherait alors print(etal_a, etal_b), et pourquoi."
+        data-accepte="tmp = vitrine|tmp=vitrine|tmp =vitrine|tmp= vitrine"
+        data-si-e3="tmp = comptoir|tmp=comptoir"
+        data-retour-e3="La ligne (4) range une valeur sous vitrine : laquelle des deux valeurs va-t-elle effacer ?"
+        data-clavier="La ligne (3)"
+        data-aide1="La ligne (4) range une valeur sous vitrine : quelle valeur va disparaître ?"
+        data-aide2="C’est cette valeur-là qu’il faut donner à tmp, avant la ligne (4)."
+        data-aide3="La ligne (3) a tmp à gauche du signe."
+        data-justifier="Quand vitrine désigne tartes et comptoir pains, un collègue se passe de tmp et écrit seulement vitrine = comptoir, puis comptoir = vitrine. Qu’affiche alors print(vitrine, comptoir), et pourquoi ?"
       >
         <p>
-          Lina échange ses étals d’hiver : (1) <span class="mono">etal_a = "navets"</span> (2)
-          <span class="mono">etal_b = "courges"</span> (3)
-          <span class="mono">tmp = etal_a</span> (4) <span class="mono">etal_a = etal_b</span> (5)
-          ______ (6) <span class="mono">print(etal_a, etal_b)</span>.
+          Une boulangère échange sa vitrine et son comptoir : (1)
+          <span class="mono">vitrine = "tartes"</span> (2)
+          <span class="mono">comptoir = "pains"</span> (3) ______ (4)
+          <span class="mono">vitrine = comptoir</span> (5)
+          <span class="mono">comptoir = tmp</span> (6)
+          <span class="mono">print(vitrine, comptoir)</span>.
         </p>
-        <p class="q">La ligne (6) doit afficher courges navets. Écris la ligne (5).</p>
+        <p class="q">La ligne (6) doit afficher pains tartes. Écris la ligne (3).</p>
       </div>
     </template>
     <template data-variante="PR1-5">
@@ -4483,21 +4710,23 @@ NameError: name 'ventes' is not defined</pre>
         class="ex"
         data-widget="saisie"
         data-verifie
-        data-accepte="tmp = haut|tmp=haut|tmp =haut|tmp= haut"
-        data-si-e3="tmp = bas|tmp=bas"
-        data-retour-e3="Laquelle des deux valeurs la ligne (4) va-t-elle effacer ?"
-        data-clavier="La ligne (3)"
-        data-aide1="La ligne (4) range une valeur sous haut : quelle valeur va disparaître ?"
-        data-aide2="C’est cette valeur-là qu’il faut mettre à l’abri, avant la ligne (4)."
-        data-aide3="La ligne (3) a tmp à gauche du signe."
-        data-justifier="Pourquoi la ligne qui remplit tmp doit-elle venir avant haut = bas, et pas juste après ? Explique ce qu’afficherait le programme dans ce second cas."
+        data-accepte="rayon_1 = tmp|rayon_1=tmp|rayon_1 =tmp|rayon_1= tmp"
+        data-si-e3="rayon_1 = rayon_2|rayon_1=rayon_2"
+        data-retour-e3="Après la ligne (4), que désigne rayon_2 ? Sous quel nom 40 est-il encore ?"
+        data-clavier="La ligne (5)"
+        data-aide1="Quelle valeur la ligne (3) a-t-elle donnée à tmp ?"
+        data-aide2="Il reste à donner cette valeur à rayon_1."
+        data-aide3="La ligne (5) a rayon_1 à gauche du signe."
+        data-justifier="Avec rayon_1 = 15 et rayon_2 = 40, pourquoi tmp = rayon_2 doit-elle venir avant rayon_2 = rayon_1, et pas juste après ? Qu’afficherait print(rayon_1, rayon_2) dans ce second cas ?"
       >
         <p>
-          Un collègue échange deux nombres : (1) <span class="mono">haut = 4</span> (2)
-          <span class="mono">bas = 9</span> (3) ______ (4) <span class="mono">haut = bas</span> (5)
-          <span class="mono">bas = tmp</span> (6) <span class="mono">print(haut, bas)</span>.
+          Un épicier échange le contenu de deux rayons : (1)
+          <span class="mono">rayon_1 = 15</span> (2) <span class="mono">rayon_2 = 40</span> (3)
+          <span class="mono">tmp = rayon_2</span> (4)
+          <span class="mono">rayon_2 = rayon_1</span> (5) ______ (6)
+          <span class="mono">print(rayon_1, rayon_2)</span>.
         </p>
-        <p class="q">La ligne (6) doit afficher 9 4. Écris la ligne (3).</p>
+        <p class="q">La ligne (6) doit afficher 40 15. Écris la ligne (5).</p>
       </div>
     </template>
 
@@ -4516,8 +4745,8 @@ NameError: name 'ventes' is not defined</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Chaque numéro ouvre une ligne du fichier ; <span class="mono">print</span> sépare ses
-              arguments par une espace.
+              Chaque numéro ouvre une ligne du fichier ; <span class="mono">print</span> affiche,
+              séparés par une espace, les éléments que des virgules séparent entre ses parenthèses.
             </li>
           </ul>
         </div>
@@ -4538,7 +4767,7 @@ NameError: name 'ventes' is not defined</pre>
           <li data-element="b" data-retour="prix est-il entre guillemets ?">Ligne (4)</li>
           <li
             data-element="c"
-            data-retour="Lequel des deux arguments est un nom, et lequel un texte ?"
+            data-retour="Des deux éléments entre les parenthèses, lequel est un nom, et lequel un texte ?"
             data-erreur="E4"
           >
             Ligne (5)
@@ -4561,8 +4790,8 @@ NameError: name 'ventes' is not defined</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Chaque numéro ouvre une ligne du fichier ; <span class="mono">print</span> sépare ses
-              arguments par une espace.
+              Chaque numéro ouvre une ligne du fichier ; <span class="mono">print</span> affiche,
+              séparés par une espace, les éléments que des virgules séparent entre ses parenthèses.
             </li>
           </ul>
         </div>
@@ -4578,7 +4807,7 @@ NameError: name 'ventes' is not defined</pre>
           </li>
           <li
             data-element="b"
-            data-retour="Lequel des deux arguments est un nom, et lequel un texte ?"
+            data-retour="Des deux éléments entre les parenthèses, lequel est un nom, et lequel un texte ?"
           >
             Ligne (4)
           </li>
@@ -4676,11 +4905,11 @@ NameError: name 'ventes' is not defined</pre>
         data-options="conforme=Accepté et conforme|chiffre=Refusé : commence par un chiffre|signe=Refusé : espace ou signe interdit|reserve=Refusé : mot réservé|majuscule=Accepté, hors convention : majuscule|accent=Accepté, hors convention : accent|outil=Accepté, mais nom d’un outil de Python"
         data-reponse="a=conforme,b=conforme,c=chiffre,d=chiffre,e=signe,f=signe,g=reserve,h=reserve,i=majuscule,j=majuscule,k=accent,l=outil"
         data-aide1="Pour chaque nom, regarde d’abord les règles de Python (premier caractère, signes, liste des mots réservés), puis la convention."
-        data-aide2="Refusé : un chiffre en tête, une espace ou un signe, ou un mot de la liste, lettre pour lettre. Accepté hors convention : une majuscule ou un accent."
+        data-aide2="Refusé : un chiffre en tête, une espace ou un signe, ou un mot de la liste, lettre pour lettre. Accepté hors convention : une majuscule, un accent, ou le nom d’un outil de Python."
         data-aide3="Deux noms sont conformes, six sont refusés, quatre sont acceptés sans être conformes."
       >
         <div class="cadre pour-lire">
-          <p class="discret">Pour lire, les mots réservés de Python 3.13 :</p>
+          <p class="discret">Pour lire, les mots réservés de Python :</p>
           <p class="mono">
             False None True and as assert async await break class continue def del elif else except
             finally for from global if import in is lambda nonlocal not or pass raise return try
@@ -4705,10 +4934,10 @@ NameError: name 'ventes' is not defined</pre>
           </li>
           <li
             data-element="c"
-            data-court="2e_etal"
+            data-court="2e_rayon"
             data-retour="Par quel caractère ce nom commence-t-il ?"
           >
-            <span class="mono">2e_etal</span>
+            <span class="mono">2e_rayon</span>
           </li>
           <li
             data-element="d"
@@ -4785,11 +5014,11 @@ NameError: name 'ventes' is not defined</pre>
         data-options="conforme=Accepté et conforme|chiffre=Refusé : commence par un chiffre|signe=Refusé : espace ou signe interdit|reserve=Refusé : mot réservé|majuscule=Accepté, hors convention : majuscule|accent=Accepté, hors convention : accent|outil=Accepté, mais nom d’un outil de Python"
         data-reponse="a=conforme,b=conforme,c=chiffre,d=chiffre,e=signe,f=signe,g=reserve,h=reserve,i=majuscule,j=majuscule,k=accent,l=outil"
         data-aide1="Pour chaque nom, regarde d’abord les règles de Python (premier caractère, signes, liste des mots réservés), puis la convention."
-        data-aide2="Refusé : un chiffre en tête, une espace ou un signe, ou un mot de la liste, lettre pour lettre. Accepté hors convention : une majuscule ou un accent."
+        data-aide2="Refusé : un chiffre en tête, une espace ou un signe, ou un mot de la liste, lettre pour lettre. Accepté hors convention : une majuscule, un accent, ou le nom d’un outil de Python."
         data-aide3="Deux noms sont conformes, six sont refusés, quatre sont acceptés sans être conformes."
       >
         <div class="cadre pour-lire">
-          <p class="discret">Pour lire, les mots réservés de Python 3.13 :</p>
+          <p class="discret">Pour lire, les mots réservés de Python :</p>
           <p class="mono">
             False None True and as assert async await break class continue def del elif else except
             finally for from global if import in is lambda nonlocal not or pass raise return try
@@ -4888,81 +5117,12 @@ NameError: name 'ventes' is not defined</pre>
         data-widget="suite"
         data-verifie
         data-clavier="texte"
-        data-reponse="a=recette,b=stock,c=PRIX_PANIER,d=ventes_du_jour,e=ancien_stock"
-        data-accepte-a="recette|recette_du_jour|recette_jour"
-        data-accepte-b="stock|stock_paniers"
-        data-accepte-c="PRIX_PANIER"
-        data-accepte-d="ventes_du_jour|ventes_jour|ventes|nb_ventes|nombre_ventes|nombre_de_ventes"
-        data-accepte-e="ancien_stock|stock_avant|stock_avant_livraison|stock_avant_la_livraison"
-        data-retour-casse="La convention écrit-elle ce nom avec ces majuscules-là ?"
-        data-aide1="Pour chaque ligne, lis le commentaire : il dit ce que la variable contient."
-        data-aide2="snake_case pour une variable : minuscules, _ entre les mots, sans accent. Une valeur qui ne change pas s’écrit en majuscules."
-        data-aide3="Un seul des cinq noms s’écrit en majuscules."
-      >
-        <div class="cadre pour-lire">
-          <p class="discret">Pour lire :</p>
-          <ul>
-            <li>
-              Chaque numéro ouvre une ligne du fichier ; après <span class="mono">#</span>, un
-              commentaire.
-            </li>
-          </ul>
-        </div>
-        <p>
-          Le vieux programme de caisse : (1)
-          <span class="mono">r = 0 # la recette du jour</span> (2)
-          <span class="mono">Stock = 30 # le stock de paniers</span> (3)
-          <span class="mono">prixPanier = 12 # le prix d’un panier, le même toute la journée</span>
-          (4) <span class="mono">ventes-du-jour = 0 # les ventes du jour</span> (5)
-          <span class="mono">x2 = Stock # le stock noté avant la livraison</span>.
-        </p>
-        <p class="q">Écris, pour chaque ligne, le nouveau nom que Lina donne à la variable.</p>
-        <ul class="a-saisir">
-          <li
-            data-element="a"
-            data-retour="Que contient la variable, d’après le commentaire ? Ton nom le dit-il ?"
-          >
-            Ligne (1), à la place de <span class="mono">r</span>
-          </li>
-          <li
-            data-element="b"
-            data-retour="Que dit la convention de la première lettre d’un nom de variable ?"
-          >
-            Ligne (2), à la place de <span class="mono">Stock</span>
-          </li>
-          <li
-            data-element="c"
-            data-retour="Cette valeur change-t-elle dans la journée ? Comment s’écrit alors son nom ?"
-          >
-            Ligne (3), à la place de <span class="mono">prixPanier</span>
-          </li>
-          <li
-            data-element="d"
-            data-retour="Quel caractère sépare les mots d’un nom en snake_case ?"
-          >
-            Ligne (4), à la place de <span class="mono">ventes-du-jour</span>
-          </li>
-          <li
-            data-element="e"
-            data-retour="Que contient la variable, d’après le commentaire ? Ton nom le dit-il, en snake_case ?"
-          >
-            Ligne (5), à la place de <span class="mono">x2</span>
-          </li>
-        </ul>
-      </div>
-    </template>
-    <template data-variante="PR1-9">
-      <div
-        class="ex"
-        data-widget="suite"
-        data-verifie
-        data-clavier="texte"
         data-reponse="a=total_ventes,b=caisse,c=PRIX_SAC,d=nb_clients,e=caisse_midi"
-        data-accepte-a="total_ventes|total_des_ventes|total"
-        data-accepte-b="caisse|argent_caisse"
-        data-accepte-c="PRIX_SAC"
-        data-accepte-d="nb_clients|nombre_clients|nombre_de_clients|clients"
-        data-accepte-e="caisse_midi|caisse_a_midi|caisse_de_midi|ancienne_caisse"
+        data-accepte-a="total_ventes|total_des_ventes|ventes_total|total"
+        data-accepte-b="caisse|argent_caisse|argent_en_caisse|argent|caisse_argent"
+        data-accepte-c="PRIX_SAC|PRIX_D_UN_SAC|PRIX_UN_SAC|PRIX_DU_SAC|PRIX_PAR_SAC|PRIX"
+        data-accepte-d="nb_clients|nombre_clients|nombre_de_clients|clients|nb_de_clients"
+        data-accepte-e="caisse_midi|caisse_a_midi|caisse_de_midi|caisse_notee_midi|caisse_avant|ancienne_caisse"
         data-retour-casse="La convention écrit-elle ce nom avec ces majuscules-là ?"
         data-aide1="Pour chaque ligne, lis le commentaire : il dit ce que la variable contient."
         data-aide2="snake_case pour une variable : minuscules, _ entre les mots, sans accent. Une valeur qui ne change pas s’écrit en majuscules."
@@ -4973,12 +5133,13 @@ NameError: name 'ventes' is not defined</pre>
           <ul>
             <li>
               Chaque numéro ouvre une ligne du fichier ; après <span class="mono">#</span>, un
-              commentaire.
+              commentaire : une note pour le lecteur, que Python ignore.
             </li>
           </ul>
         </div>
         <p>
-          Le programme d’un collègue : (1) <span class="mono">t = 0 # le total des ventes</span> (2)
+          Le programme d’un collègue, au marché : (1)
+          <span class="mono">t = 0 # le total des ventes</span> (2)
           <span class="mono">Caisse = 50 # l’argent dans la caisse</span> (3)
           <span class="mono">prixSac = 2 # le prix d’un sac, le même toute la journée</span> (4)
           <span class="mono">nb-clients = 0 # le nombre de clients</span> (5)
@@ -5019,6 +5180,76 @@ NameError: name 'ventes' is not defined</pre>
         </ul>
       </div>
     </template>
+    <template data-variante="PR1-9">
+      <div
+        class="ex"
+        data-widget="suite"
+        data-verifie
+        data-clavier="texte"
+        data-reponse="a=pains_vendus,b=pains,c=PRIX_BAGUETTE,d=nb_croissants,e=pains_midi"
+        data-accepte-a="pains_vendus|nb_pains_vendus|nombre_pains_vendus|vendus|pains_vendu"
+        data-accepte-b="pains|nb_pains|pains_sortis|pains_du_four|fournee|pains_fournee"
+        data-accepte-c="PRIX_BAGUETTE|PRIX_D_UNE_BAGUETTE|PRIX_UNE_BAGUETTE|PRIX_DE_LA_BAGUETTE|PRIX_PAR_BAGUETTE|PRIX"
+        data-accepte-d="nb_croissants|nombre_croissants|nombre_de_croissants|croissants|croissants_vendus|nb_croissants_vendus"
+        data-accepte-e="pains_midi|pains_a_midi|pains_de_midi|pains_avant_midi|pains_notes_midi|anciens_pains"
+        data-retour-casse="La convention écrit-elle ce nom avec ces majuscules-là ?"
+        data-aide1="Pour chaque ligne, lis le commentaire : il dit ce que la variable contient."
+        data-aide2="snake_case pour une variable : minuscules, _ entre les mots, sans accent. Une valeur qui ne change pas s’écrit en majuscules."
+        data-aide3="Un seul des cinq noms s’écrit en majuscules."
+      >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Chaque numéro ouvre une ligne du fichier ; après <span class="mono">#</span>, un
+              commentaire : une note pour le lecteur, que Python ignore.
+            </li>
+          </ul>
+        </div>
+        <p>
+          Le programme d’une boulangère : (1) <span class="mono">v = 0 # les pains vendus</span> (2)
+          <span class="mono">Pains = 60 # les pains sortis du four</span> (3)
+          <span class="mono"
+            >prixBaguette = 1 # le prix d’une baguette, le même toute la journée</span
+          >
+          (4) <span class="mono">nb-croissants = 0 # le nombre de croissants vendus</span> (5)
+          <span class="mono">z = Pains # les pains notés avant midi</span>.
+        </p>
+        <p class="q">Écris, pour chaque ligne, le nouveau nom que tu donnes à la variable.</p>
+        <ul class="a-saisir">
+          <li
+            data-element="a"
+            data-retour="Que contient la variable, d’après le commentaire ? Ton nom le dit-il ?"
+          >
+            Ligne (1), à la place de <span class="mono">v</span>
+          </li>
+          <li
+            data-element="b"
+            data-retour="Que dit la convention de la première lettre d’un nom de variable ?"
+          >
+            Ligne (2), à la place de <span class="mono">Pains</span>
+          </li>
+          <li
+            data-element="c"
+            data-retour="Cette valeur change-t-elle dans la journée ? Comment s’écrit alors son nom ?"
+          >
+            Ligne (3), à la place de <span class="mono">prixBaguette</span>
+          </li>
+          <li
+            data-element="d"
+            data-retour="Quel caractère sépare les mots d’un nom en snake_case ?"
+          >
+            Ligne (4), à la place de <span class="mono">nb-croissants</span>
+          </li>
+          <li
+            data-element="e"
+            data-retour="Que contient la variable, d’après le commentaire ? Ton nom le dit-il, en snake_case ?"
+          >
+            Ligne (5), à la place de <span class="mono">z</span>
+          </li>
+        </ul>
+      </div>
+    </template>
 
     <template data-item="PR1-10">
       <div
@@ -5031,6 +5262,14 @@ NameError: name 'ventes' is not defined</pre>
         data-aide2="Puis lis, dans le programme, la ligne citée : qu’a-t-elle de fautif ?"
         data-aide3="Un des deux messages est une SyntaxError, l’autre une NameError."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Le type d’un message : le mot qui ouvre sa dernière ligne, avant les deux-points.
+            </li>
+          </ul>
+        </div>
         <p>
           Programme A, <span class="mono">caisse.py</span> : (1)
           <span class="mono">stock = 30</span> (2) <span class="mono">stock = stock - 1</span> (3)
@@ -5044,13 +5283,13 @@ Traceback (most recent call last):
               ^^^^^^^
 NameError: name 'recette' is not defined</pre>
         <p>
-          Programme B, <span class="mono">etals.py</span> : (1)
-          <span class="mono">etal_1 = "pommes"</span> (2)
-          <span class="mono">2e_etal = "poires"</span> (3) <span class="mono">print(etal_1)</span>
+          Programme B, <span class="mono">premiere.py</span> : (1)
+          <span class="mono">prix = 12</span> (2) <span class="mono">1re_vente = prix</span> (3)
+          <span class="mono">print(1re_vente)</span>
         </p>
         <pre class="listing">
-  File "/home/lina/m2/b21/etals.py", line 2
-    2e_etal = "poires"
+  File "/home/lina/m2/b21/premiere.py", line 2
+    1re_vente = prix
     ^
 SyntaxError: invalid decimal literal</pre>
         <p class="q">
@@ -5091,6 +5330,9 @@ SyntaxError: invalid decimal literal</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li><span class="mono">*</span> est le signe « fois ».</li>
+            <li>
+              Le type d’un message : le mot qui ouvre sa dernière ligne, avant les deux-points.
+            </li>
           </ul>
         </div>
         <p>
@@ -5149,26 +5391,34 @@ SyntaxError: invalid decimal literal</pre>
         data-aide2="Puis lis, dans le programme, la ligne citée : qu’a-t-elle de fautif ?"
         data-aide3="Un des deux messages est une SyntaxError, l’autre une NameError."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Le type d’un message : le mot qui ouvre sa dernière ligne, avant les deux-points.
+            </li>
+          </ul>
+        </div>
         <p>
-          Programme C, <span class="mono">stock.py</span> : (1)
-          <span class="mono">stock = 30</span> (2) <span class="mono">stock = stock - 2</span> (3)
-          <span class="mono">print(Stock)</span>
+          Programme C, <span class="mono">ventes.py</span> : (1)
+          <span class="mono">ventes = 4</span> (2) <span class="mono">ventes = ventes + 1</span> (3)
+          <span class="mono">print(Ventes)</span>
         </p>
         <pre class="listing">
 Traceback (most recent call last):
-  File "/home/lina/m2/b21/stock.py", line 3, in &lt;module&gt;
-    print(Stock)
-          ^^^^^
-NameError: name 'Stock' is not defined. Did you mean: 'stock'?</pre>
+  File "/home/lina/m2/b21/ventes.py", line 3, in &lt;module&gt;
+    print(Ventes)
+          ^^^^^^
+NameError: name 'Ventes' is not defined. Did you mean: 'ventes'?</pre>
         <p>
-          Programme D, <span class="mono">prix.py</span> : (1)
-          <span class="mono">stock = 28</span> (2) <span class="mono">30 = stock</span> (3)
-          <span class="mono">print(stock)</span>
+          Programme D, <span class="mono">paniers.py</span> : (1)
+          <span class="mono">paniers = 6</span> (2) <span class="mono">5 = paniers</span> (3)
+          <span class="mono">print(paniers)</span>
         </p>
         <pre class="listing">
-  File "/home/lina/m2/b21/prix.py", line 2
-    30 = stock
-    ^^
+  File "/home/lina/m2/b21/paniers.py", line 2
+    5 = paniers
+    ^
 SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?</pre>
         <p class="q">
           Pour chaque programme, écris la ligne en cause, puis choisis le type et la cause.
@@ -5204,16 +5454,24 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
         data-aide2="Puis lis, dans le programme, la ligne citée : qu’a-t-elle de fautif ?"
         data-aide3="Un des deux messages est une SyntaxError, l’autre une NameError."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Le type d’un message : le mot qui ouvre sa dernière ligne, avant les deux-points.
+            </li>
+          </ul>
+        </div>
         <p>
-          Programme C, <span class="mono">recette.py</span> : (1)
-          <span class="mono">recette = 24</span> (2) <span class="mono">print(Recette)</span>
+          Programme C, <span class="mono">caisse.py</span> : (1)
+          <span class="mono">caisse = 50</span> (2) <span class="mono">print(Caisse)</span>
         </p>
         <pre class="listing">
 Traceback (most recent call last):
-  File "/home/lina/m2/b21/recette.py", line 2, in &lt;module&gt;
-    print(Recette)
-          ^^^^^^^
-NameError: name 'Recette' is not defined. Did you mean: 'recette'?</pre>
+  File "/home/lina/m2/b21/caisse.py", line 2, in &lt;module&gt;
+    print(Caisse)
+          ^^^^^^
+NameError: name 'Caisse' is not defined. Did you mean: 'caisse'?</pre>
         <p>
           Programme D, <span class="mono">ventes.py</span> : (1)
           <span class="mono">vendus = 3</span> (2) <span class="mono">vendus = vendus + 1</span> (3)
@@ -5314,10 +5572,10 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
         data-widget="sorte"
         data-verifie
         data-options="reussi=Il affiche Tests réussis|l6=Il s’arrête à la ligne 6|l7=Il s’arrête à la ligne 7|l8=Il s’arrête à la ligne 8"
-        data-reponse="a=reussi,b=l8"
+        data-reponse="a=reussi,b=l7"
         data-aide1="Trace chaque programme jusqu’à la ligne 5 : que valent caisse, caisse_midi et ventes ?"
         data-aide2="Puis lis chaque assert : l’affirmation est-elle vraie avec ces valeurs ? La première fausse arrête tout."
-        data-aide3="Les deux programmes ne diffèrent qu’à la ligne 5."
+        data-aide3="Les deux programmes ne diffèrent que par l’ordre des lignes 3 et 4."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5338,9 +5596,9 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
         <p>
           Programme b : (1) <span class="mono">caisse = 50</span> (2)
           <span class="mono">ventes = 0</span> (3)
-          <span class="mono">caisse_midi = caisse</span> (4)
-          <span class="mono">caisse = caisse + 20</span> (5)
-          <span class="mono">ventes = ventes + 1</span>
+          <span class="mono">caisse = caisse + 20</span> (4)
+          <span class="mono">caisse_midi = caisse</span> (5)
+          <span class="mono">ventes = ventes + 2</span>
         </p>
         <p>À la fin de chacun, le même bloc de tests, des lignes 6 à 9 :</p>
         <pre class="listing">
@@ -5362,7 +5620,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           <li
             data-element="b"
             data-court="Programme b"
-            data-retour="Que vaut ventes après la ligne (5) ? Laquelle des affirmations est fausse ?"
+            data-retour="Quand la ligne (4) copie caisse, que vaut caisse ? Et que demande la ligne 7 ?"
           >
             Programme b
           </li>
@@ -5419,7 +5677,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
         "objectif": "Tu sais garder une valeur sous un nom, la relire et la remplacer. Tu sais suivre un programme ligne à ligne en notant ce que vaut chaque variable, et dire ce qu'il affiche. Tu sais échanger le contenu de deux variables. Tu sais choisir un nom que Python accepte et qu'un collègue comprend.",
         "prerequis": ["B19", "B20", "B09"],
         "pont": 9,
-        "contexte_ia": "Bloc B21 « Variables et affectation » (DWWM), premier bloc de la partie « Les données et les calculs » du module « Introduction à la programmation ». Type systèmes et conventions : l’apprenant garde une valeur sous un nom, la relit et la remplace ; il suit un programme ligne à ligne dans une table des variables et dit ce qu’il affiche ; il échange le contenu de deux variables ; il choisit un nom que Python accepte et qu’un collègue comprend. Prérequis : le bloc « Algorithme et programme » (pseudo-code, flèche ←, dérouler à la main), le bloc « Python sur son poste » (fichier .py lancé par python3, print à plusieurs arguments, texte entre guillemets contre nombre, + - * entre entiers, exécution de haut en bas, lire un message par sa ligne et son type, SyntaxError trouvée à la lecture, NameError en exécutant), et la casse qui compte dans les noms sous Linux.\n\nFil rouge : Lina, développeuse, tient le samedi le stand de paniers de légumes de sa famille et écrit la caisse dans caisse.py : PRIX_PANIER = 12 ; stock = 30 ; recette = 0 ; deux ventes (stock = stock - 1 ; recette = recette + PRIX_PANIER) ; print(\"Stock :\", stock) affiche Stock : 28 ; print(\"Recette :\", recette) affiche Recette : 24 ; ancien_stock = stock ; stock = stock + 20 ; print(ancien_stock, stock) affiche 28 48 ; vendeur = \"Lina\" ; print(vendeur) affiche Lina ; print(\"vendeur\") affiche vendeur. L’énigme : pour échanger les produits de deux étals (etal_a sur les pommes, etal_b sur les poires), Lina écrit etal_a = etal_b puis etal_b = etal_a ; Python affiche poires poires. Atelier : la caisse du stand de miel de Samir (pot à 9 euros, 40 pots, trois ventes, livraison de 15, étals miel et bougies), avec son bloc de tests. Schéma final : le stand de Nadia, ventes = ventes + 1 en ligne 2 sans affectation plus haut.\n\nModèle : une variable est un nom qui désigne une valeur en mémoire pendant l’exécution. Une affectation se fait en deux temps : Python calcule d’abord la droite du signe = avec les valeurs du moment, puis range le résultat sous le seul nom de gauche ; l’ancienne valeur disparaît. = est un ordre, pas une égalité ; en pseudo-code il s’écrit ←, et = y compare. Un nom n’existe qu’après la ligne qui l’affecte : le lire avant, même à droite d’une affectation, donne une NameError ; une variable jamais affectée ne vaut pas 0. b = a copie la valeur du moment, les noms ne sont pas liés. Échanger demande une troisième variable (tmp = a ; a = b ; b = tmp). La table des variables : une colonne par variable, une ligne par instruction, un tiret tant qu’une variable n’existe pas, ce qui est affiché à part. Un nom sans guillemets est lu ; entre guillemets, c’est un texte recopié. Un nombre à gauche du signe est une SyntaxError, un calcul sans nom à gauche est rangé nulle part.\n\nNommage : règles de Python (lettres, chiffres et _, pas de chiffre en tête, ni espace ni tiret, pas de mot réservé : la liste est redonnée, elle ne se récite pas ; sinon SyntaxError) ; les lettres accentuées sont acceptées ; la casse compte (Stock n’est pas stock). print n’est pas un mot réservé : print = 5 est accepté, puis print(\"Bonjour\") échoue (le type TypeError est seulement vu, jamais demandé) ; on ne nomme pas une variable comme un outil. Convention : snake_case, sans accent, la même partout ; camelCase accepté mais hors convention ; un nom dit ce qu’il contient ; une constante en majuscules (PRIX_PANIER), que Python n’empêche pas de réaffecter. Le bloc de tests, collé sans modification : assert x == v affirme « x vaut v » ; toutes vraies, la dernière ligne affiche Tests réussis ; une fausse arrête le programme sur AssertionError, la ligne de l’affirmation fausse suit line, les affichages d’avant restent.\n\nLes cinq erreurs critiques. E1 : croire que x = x + 1 est impossible, ou que = veut dire est égal à. E2 : croire qu’après b = a, changer a change b. E3 : croire qu’on échange avec a = b puis b = a. E4 : confondre le nom vendeur et le texte \"vendeur\". E5 : croire qu’une variable jamais affectée vaut 0, ou qu’on peut la lire avant la ligne qui la crée.\n\nUne réponse Solide dit la relation, pas seulement la valeur : la droite calculée avec les valeurs du moment, puis rangée ; la copie qui ne suit pas ; la valeur effacée par la première ligne d’un échange raté ; la ligne qui n’existe pas encore. Pour une sortie, chaque valeur exacte. Hors du bloc, à ne pas exiger : les types et input(), += et -=, le sens de ==, écrire un assert, l’alias d’une liste, a, b = b, a, les déclarations d’autres langages, les variables globales, le détail de TypeError.",
+        "contexte_ia": "Bloc B21 « Variables et affectation » (DWWM), premier bloc de la partie « Les données et les calculs » du module « Introduction à la programmation ». Type systèmes et conventions : l’apprenant garde une valeur sous un nom, la relit et la remplace ; il suit un programme ligne à ligne dans une table des variables et dit ce qu’il affiche ; il échange le contenu de deux variables ; il choisit un nom que Python accepte et qu’un collègue comprend. Prérequis : le bloc « Algorithme et programme » (pseudo-code, flèche ←, dérouler à la main), le bloc « Python sur son poste » (fichier .py lancé par python3, print à plusieurs arguments, texte entre guillemets contre nombre, + - * entre entiers, exécution de haut en bas, lire un message par sa ligne et son type, SyntaxError trouvée à la lecture, NameError en exécutant), et la casse qui compte dans les noms sous Linux.\n\nFil rouge : Lina, développeuse, tient le samedi le stand de paniers de légumes de sa famille et écrit la caisse dans caisse.py : PRIX_PANIER = 12 ; stock = 30 ; recette = 0 ; deux ventes (stock = stock - 1 ; recette = recette + PRIX_PANIER) ; print(\"Stock :\", stock) affiche Stock : 28 ; print(\"Recette :\", recette) affiche Recette : 24 ; ancien_stock = stock ; stock = stock + 20 ; print(ancien_stock, stock) affiche 28 48 ; vendeur = \"Lina\" ; print(vendeur) affiche Lina ; print(\"vendeur\") affiche vendeur. L’énigme : pour échanger les produits de deux étals (etal_a sur les pommes, etal_b sur les poires), Lina écrit etal_a = etal_b puis etal_b = etal_a ; Python affiche poires poires. Atelier : la caisse du stand de miel de Samir (pot à 9 euros, 40 pots, trois ventes, livraison de 15, étals miel et bougies), avec son bloc de tests. Schéma final : le stand de Nadia (roses = 12 ; fleurs = roses + 8 ; roses = roses - 5 ; print(\"Fleurs :\", fleurs) affiche Fleurs : 20 : la droite calculée une fois, fleurs ne suit pas roses).\n\nModèle : une variable est un nom qui désigne une valeur en mémoire pendant l’exécution. Une affectation se fait en deux temps : Python calcule d’abord la droite du signe = avec les valeurs du moment, puis range le résultat sous le seul nom de gauche ; l’ancienne valeur disparaît. = est un ordre, pas une égalité ; en pseudo-code il s’écrit ←, et = y compare. Un nom n’existe qu’après la ligne qui l’affecte : le lire avant, même à droite d’une affectation, donne une NameError ; une variable jamais affectée ne vaut pas 0. b = a copie la valeur du moment, les noms ne sont pas liés. Échanger demande une troisième variable (tmp = a ; a = b ; b = tmp). La table des variables : une colonne par variable, une ligne par instruction, un tiret tant qu’une variable n’existe pas, ce qui est affiché à part. Un nom sans guillemets est lu ; entre guillemets, c’est un texte recopié. Un nombre à gauche du signe est une SyntaxError, un calcul sans nom à gauche ne change aucune variable.\n\nNommage : règles de Python (lettres, chiffres et _, pas de chiffre en tête, ni espace ni tiret, pas de mot réservé : la liste est redonnée, elle ne se récite pas ; sinon SyntaxError) ; les lettres accentuées sont acceptées ; la casse compte (Stock n’est pas stock). print n’est pas un mot réservé : print = 5 est accepté, puis print(\"Bonjour\") échoue (le type TypeError est seulement vu, jamais demandé) ; on ne nomme pas une variable comme un outil. Convention : snake_case, sans accent, la même partout ; camelCase accepté mais hors convention ; un nom dit ce qu’il contient ; une constante en majuscules (PRIX_PANIER), que Python n’empêche pas de réaffecter. Le bloc de tests, collé sans modification : assert x == v affirme « x vaut v » ; toutes vraies, la dernière ligne affiche Tests réussis ; une fausse arrête le programme sur AssertionError, la ligne de l’affirmation fausse suit line, les affichages d’avant restent.\n\nLes cinq erreurs critiques. E1 : croire que x = x + 1 est impossible, ou que = veut dire est égal à. E2 : croire qu’après b = a, changer a change b. E3 : croire qu’on échange avec a = b puis b = a. E4 : confondre le nom vendeur et le texte \"vendeur\". E5 : croire qu’une variable jamais affectée vaut 0, ou qu’on peut la lire avant la ligne qui la crée.\n\nUne réponse Solide dit la relation, pas seulement la valeur : la droite calculée avec les valeurs du moment, puis rangée ; la copie qui ne suit pas ; la valeur effacée par la première ligne d’un échange raté ; la ligne qui n’existe pas encore. Pour une sortie, chaque valeur exacte. Hors du bloc, à ne pas exiger : les types et input(), += et -=, le sens de ==, écrire un assert, l’alias d’une liste, a, b = b, a, les déclarations d’autres langages, les variables globales, le détail de TypeError.",
         "sources": [
           {
             "id": "S1",
@@ -5564,29 +5822,29 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "id": "PR1-2",
             "item": "PR1-2",
             "erreurs": ["E2"],
-            "question": "Une collègue dit : « Après stock_matin = stock, les deux noms désignent la même chose : quand le stock baisse, stock_matin baisse aussi. » Explique pourquoi elle se trompe.",
-            "attendu": "La ligne stock_matin = stock calcule sa droite une seule fois : elle lit la valeur que stock désigne à ce moment, et la range sous stock_matin. Les deux noms ne sont pas liés. Les lignes suivantes rangent une valeur sous stock seulement : stock_matin garde la valeur copiée. Déduit de l’étape « Copier, échanger »."
+            "question": "Une collègue écrit (1) prix = 3 (2) prix_matin = prix (3) prix = prix + 2. Elle dit : « prix_matin suit prix : il vaut 5 aussi. » Explique pourquoi elle se trompe.",
+            "attendu": "prix_matin vaut 3. La ligne (2) calcule sa droite une seule fois : elle lit la valeur que prix désigne à ce moment, 3, et la range sous prix_matin. Les deux noms ne sont pas liés : la ligne (3) range 5 sous prix seulement. Déduit de l’étape « Copier, échanger »."
           },
           {
             "id": "PR1-2:variante",
             "item": "PR1-2",
             "erreurs": ["E2"],
-            "question": "Un collègue dit : « recette_midi = recette relie les deux noms : chaque vente de l’après-midi augmente aussi recette_midi. » Explique pourquoi il se trompe.",
-            "attendu": "La ligne recette_midi = recette copie la valeur que recette désigne à midi : sa droite est calculée une fois, puis rangée sous recette_midi. Les noms ne sont pas liés : chaque vente de l’après-midi range une nouvelle valeur sous recette seulement, et recette_midi garde la recette de midi. Déduit de l’étape « Copier, échanger »."
+            "question": "Un collègue écrit (1) points = 10 (2) points_hier = points (3) points = points - 4. Il dit : « points_hier suit points : il vaut 6 aussi. » Explique pourquoi il se trompe.",
+            "attendu": "points_hier vaut 10. La ligne (2) copie la valeur que points désigne à cet instant, 10 : sa droite est calculée une fois. Les noms ne sont pas liés : la ligne (3) range 6 sous points seulement. Déduit de l’étape « Copier, échanger »."
           },
           {
             "id": "PR1-5",
             "item": "PR1-5",
             "erreurs": ["E3"],
-            "question": "Un collègue propose de se passer de tmp et d’écrire seulement etal_a = etal_b, puis etal_b = etal_a. Explique ce qu’afficherait alors print(etal_a, etal_b), et pourquoi.",
-            "attendu": "courges courges. La première ligne range courges sous etal_a : l’ancienne valeur, navets, n’existe plus nulle part. La seconde copie dans etal_b ce que etal_a désigne à cet instant, courges. Sans troisième variable pour garder navets avant de l’effacer, l’échange est impossible. Déduit de l’étape « Copier, échanger »."
+            "question": "Quand vitrine désigne tartes et comptoir pains, un collègue se passe de tmp et écrit seulement vitrine = comptoir, puis comptoir = vitrine. Qu’affiche alors print(vitrine, comptoir), et pourquoi ?",
+            "attendu": "pains pains. La première ligne range pains sous vitrine : l’ancienne valeur, tartes, n’existe plus nulle part. La seconde copie dans comptoir ce que vitrine désigne à cet instant, pains. Sans troisième variable pour garder tartes avant de l’effacer, l’échange est impossible. Déduit de l’étape « Copier, échanger »."
           },
           {
             "id": "PR1-5:variante",
             "item": "PR1-5",
             "erreurs": ["E3"],
-            "question": "Pourquoi la ligne qui remplit tmp doit-elle venir avant haut = bas, et pas juste après ? Explique ce qu’afficherait le programme dans ce second cas.",
-            "attendu": "tmp doit garder l’ancienne valeur de haut, 4, avant que haut = bas l’efface. Placée juste après, la ligne tmp = haut lirait la valeur du moment, 9 : 4 n’existerait plus nulle part, bas = tmp rangerait 9, et le programme afficherait 9 9. Déduit de l’étape « Copier, échanger »."
+            "question": "Avec rayon_1 = 15 et rayon_2 = 40, pourquoi tmp = rayon_2 doit-elle venir avant rayon_2 = rayon_1, et pas juste après ? Qu’afficherait print(rayon_1, rayon_2) dans ce second cas ?",
+            "attendu": "tmp doit garder l’ancienne valeur de rayon_2, 40, avant que rayon_2 = rayon_1 l’efface. Placée juste après, tmp = rayon_2 lirait la valeur du moment, 15 : 40 n’existerait plus nulle part, rayon_1 = tmp rangerait 15, et le programme afficherait 15 15. Déduit de l’étape « Copier, échanger »."
           }
         ],
         "restitution": [
@@ -5599,8 +5857,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           {
             "id": "B21-R2",
             "erreurs": ["E2"],
-            "question": "(1) prix = 5 (2) prix_hier = prix (3) prix = 6 (4) print(prix_hier, prix). Qu’affiche ce programme ? Dis pourquoi prix_hier ne suit pas prix.",
-            "attendu": "5 6. La ligne (2) copie dans prix_hier la valeur que prix désigne à cet instant, 5 : sa droite est calculée une fois. Les deux noms ne sont pas liés ; la ligne (3) range 6 sous prix seulement. Déduit de l’étape « Copier, échanger »."
+            "question": "(1) note = 14 (2) note_avant = note (3) note = 17 (4) print(note_avant, note). Qu’affiche ce programme, et pourquoi note_avant vaut-il ce qu’il affiche ?",
+            "attendu": "14 17. La ligne (2) copie dans note_avant la valeur que note désigne à cet instant, 14 : sa droite est calculée une fois. Les deux noms ne sont pas liés ; la ligne (3) range 17 sous note seulement. Déduit de l’étape « Copier, échanger »."
           },
           {
             "id": "B21-R3",
@@ -5611,8 +5869,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           {
             "id": "B21-R4",
             "erreurs": ["E4"],
-            "question": "(1) ville = \"Nantes\" (2) print(\"ville\") (3) print(ville). Qu’affiche chaque print, et qu’est-ce qui fait la différence ?",
-            "attendu": "ville, puis Nantes. Entre guillemets, un texte, recopié tel quel ; sans guillemets, un nom, dont Python affiche la valeur. Déduit de l’étape « Un nom pour une valeur »."
+            "question": "(1) fruit = \"kiwi\" (2) print(fruit) (3) print(\"fruit\"). Qu’affiche chaque print, et qu’est-ce qui fait la différence ?",
+            "attendu": "kiwi, puis fruit. Sans guillemets, un nom, dont Python affiche la valeur ; entre guillemets, un texte, recopié tel quel. Déduit de l’étape « Un nom pour une valeur »."
           },
           {
             "id": "B21-R5",
@@ -5623,28 +5881,28 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           {
             "id": "B21-R6",
             "erreurs": [],
-            "question": "Trace (1) a = 3 (2) b = a + 2 (3) a = b * 2 (4) b = b - a (5) print(a, b), où * est le signe « fois ». Que vaut chaque variable après chaque ligne, et qu’affiche la ligne (5) ?",
-            "attendu": "Après (1) : a 3, b n’existe pas. Après (2) : a 3, b 5. Après (3) : a 10, b 5. Après (4) : a 10, b -5. La ligne (5) affiche 10 -5. Chaque droite est calculée avec les valeurs de la ligne d’avant, puis rangée sous le seul nom de gauche. Déduit de l’étape « Suivre un programme »."
+            "question": "Trace (1) a = 3 (2) b = a + 4 (3) a = b * 2 (4) b = a - 10 (5) print(a, b), où * est le signe « fois ». Que vaut b après la ligne (2), et qu’affiche la ligne (5) ?",
+            "attendu": "Après la ligne (2), b vaut 7. La ligne (3) range 14 sous a ; la ligne (4) calcule 14 - 10 et range 4 sous b. La ligne (5) affiche 14 4. Chaque droite est calculée avec les valeurs de la ligne d’avant, puis rangée sous le seul nom de gauche. Déduit de l’étape « Suivre un programme »."
           }
         ],
         "rappel": [
           {
             "id": "B21-Q1",
-            "erreurs": [],
-            "question": "Qu’est-ce qu’une variable ? Et que fait la ligne recette = 0 quand recette n’existe pas encore ?",
-            "attendu": "Un nom qui désigne une valeur gardée en mémoire pendant que le programme tourne. Cette affectation crée la variable recette et lui donne la valeur 0 ; rien d’autre n’est à déclarer. Déduit de l’étape « Un nom pour une valeur »."
+            "erreurs": ["E5"],
+            "question": "(1) remise = 5 (2) print(remise). Juste avant la ligne (1), que vaut remise ? Et que fait la ligne (1) ?",
+            "attendu": "Avant la ligne (1), remise n’existe pas : elle ne vaut pas 0. La ligne (1) est une affectation : elle crée la variable remise, un nom qui désigne la valeur 5 en mémoire pendant que le programme tourne ; rien d’autre n’est à déclarer. Déduit de l’étape « Un nom pour une valeur »."
           },
           {
             "id": "B21-Q2",
             "erreurs": ["E1"],
-            "question": "En pseudo-code, Lina écrit stock ← stock - 1, puis SI stock = 0 ALORS AFFICHER « Fini ». Que fait chacun des deux signes, ← et = ?",
-            "attendu": "← range une valeur sous un nom : la nouvelle valeur de stock est l’ancienne moins 1 ; en Python, ce signe s’écrit =. Dans la ligne SI, = compare : il demande si stock vaut 0, sans rien changer. Déduit de l’étape « Un nom pour une valeur »."
+            "question": "Un pseudo-code dit SI taux = 10 ALORS AFFICHER « Taux maximal ». Un collègue traduit cette condition en Python par taux = 10. Que fait le = dans chacune des deux écritures ?",
+            "attendu": "En pseudo-code, = compare : la ligne demande si taux vaut 10, sans rien changer. En Python, taux = 10 est un ordre : il range 10 sous taux, et l’ancienne valeur disparaît. La traduction du collègue change donc taux au lieu de le comparer. Déduit de l’étape « Un nom pour une valeur »."
           },
           {
             "id": "B21-Q3",
             "erreurs": [],
-            "question": "(1) prix = 12 (2) prix = 14 (3) print(prix). Qu’affiche ce programme, et que reste-t-il de la valeur 12 ?",
-            "attendu": "14. La ligne (2) réaffecte prix : le nom désigne désormais 14, et 12 n’existe plus nulle part. Déduit de l’étape « Calculer, puis ranger »."
+            "question": "(1) score = 8 (2) score = 3 (3) print(score). Qu’affiche ce programme, et que reste-t-il de la valeur 8 ?",
+            "attendu": "3. La ligne (2) réaffecte score : le nom désigne désormais 3, et 8 n’existe plus nulle part. Déduit de l’étape « Calculer, puis ranger »."
           },
           {
             "id": "B21-Q4",
@@ -5673,8 +5931,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           {
             "id": "B21-Q8",
             "erreurs": [],
-            "question": "Lina écrit PRIX_PANIER = 12 en haut de sa caisse. Que disent ces majuscules ? Python l’empêche-t-il de réaffecter PRIX_PANIER plus bas ?",
-            "attendu": "Une constante : une valeur qui ne doit pas changer pendant le programme ; par convention, son nom est en majuscules. Python ne l’empêche pas : une réaffectation plus bas passerait sans message. Les majuscules sont un engagement entre développeurs. Déduit de l’étape « Des noms qui se lisent »."
+            "question": "Une caisse commence par MAX_PANIERS = 40. Plus bas, un collègue écrit MAX_PANIERS = 45. Python affiche-t-il un message ? Que disaient les majuscules ?",
+            "attendu": "Aucun message : Python accepte la réaffectation. Les majuscules disent, par convention, que MAX_PANIERS est une constante, une valeur qui ne doit pas changer pendant le programme : un engagement entre développeurs, que le collègue n’a pas tenu. Déduit de l’étape « Des noms qui se lisent »."
           },
           {
             "id": "B21-Q9",
@@ -5745,16 +6003,11 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "id": "B21-X3",
             "type": "tache",
             "erreurs": [],
-            "consigne": "Écris en Python la ligne de pseudo-code recette ← recette + 12.",
-            "attendu": "recette = recette + 12 : la flèche du pseudo-code s’écrit = en Python, et le nom qui reçoit la valeur reste à gauche. Déduit de l’étape « Un nom pour une valeur ».",
+            "consigne": "Écris en Python la ligne de pseudo-code total ← prix * 3, où * est le signe « fois ».",
+            "attendu": "total = prix * 3 : la flèche du pseudo-code s’écrit = en Python, et le nom qui reçoit la valeur reste à gauche. Déduit de l’étape « Un nom pour une valeur ».",
             "verification": {
               "mode": "exacte",
-              "reponses": [
-                "recette = recette + 12",
-                "recette=recette+12",
-                "recette = recette+12",
-                "recette=recette + 12"
-              ]
+              "reponses": ["total = prix * 3", "total=prix*3", "total = prix*3", "total=prix * 3"]
             }
           },
           {
@@ -5778,8 +6031,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "type": "transfert",
             "forme": "hors_champ",
             "erreurs": [],
-            "consigne": "Dans un programme JavaScript, une collègue lit let stock = 30;. Que peux-tu en dire avec ce que tu sais, et que ne peux-tu pas encore dire ?",
-            "attendu": "On y reconnaît une affectation : le nom stock, à gauche du signe, reçoit la valeur 30. Le mot let et le point-virgule appartiennent à JavaScript : je ne sais pas encore à quoi ils servent ; en Python, on n’annonce pas une variable. Déduit de l’étape « Un nom pour une valeur »."
+            "consigne": "(1) stock = 30 (2) del stock (3) print(stock). Tu n’as jamais vu del. Que peux-tu dire de la ligne (3) avec ce que tu sais, et que ne peux-tu pas encore dire ?",
+            "attendu": "La ligne (3) lit stock : si un nom n’existe pas au moment où on le lit, Python s’arrête sur une NameError à cette ligne ; s’il existe encore, elle affiche 30. del est dans la liste des mots réservés, mais je ne sais pas ce qu’il fait : je ne peux pas dire, sans le lancer, laquelle des deux sorties s’affiche. Déduit de l’étape « Calculer, puis ranger »."
           },
           {
             "id": "B21-T4",
@@ -5862,8 +6115,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           },
           {
             "id": "B21-K3",
-            "recto": "Combien de variables faut-il pour échanger le contenu de deux variables ?",
-            "verso": "Trois : la troisième garde l’ancienne valeur de l’une avant qu’elle soit effacée. Déduit de l’étape « Copier, échanger »."
+            "recto": "(1) a = \"x\" (2) b = \"y\". Pour échanger a et b, quelle ligne écris-tu juste avant a = b ?",
+            "verso": "tmp = a : la troisième variable garde l’ancienne valeur de a avant que a = b l’efface. Déduit de l’étape « Copier, échanger »."
           },
           {
             "id": "B21-K4",
@@ -5887,8 +6140,8 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
           },
           {
             "id": "B21-K8",
-            "recto": "Comment s’écrit en pseudo-code la ligne Python stock = 30 ?",
-            "verso": "stock ← 30 : la flèche range ; en pseudo-code, = compare. Déduit de l’étape « Un nom pour une valeur »."
+            "recto": "En pseudo-code, ventes vaut 3, puis vient la ligne SI ventes = 0 ALORS. Que vaut ventes après cette ligne ?",
+            "verso": "3 : en pseudo-code, = compare, il ne range rien ; seule la flèche ← range une valeur. Déduit de l’étape « Un nom pour une valeur »."
           },
           {
             "id": "B21-K9",
@@ -5927,7 +6180,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "notion": "L’affectation crée la variable si elle n’existe pas, sans type déclaré",
             "montree": ["ET4"],
             "pratiquee": ["PR1", "AT1"],
-            "questions": ["B21-Q1", "B21-T3"]
+            "questions": ["B21-Q1"]
           },
           {
             "id": "N3",
@@ -5969,7 +6222,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "notion": "Lire un nom avant la ligne qui l’affecte donne une NameError, même à droite d’une affectation",
             "montree": ["ET5"],
             "pratiquee": ["PR1"],
-            "questions": ["B21-R5", "B21-C5", "B21-K5"]
+            "questions": ["B21-R5", "B21-C5", "B21-K5", "B21-T3", "B21-Q1"]
           },
           {
             "id": "N9",
@@ -6054,7 +6307,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "id": "L1",
             "de": "N4",
             "vers": "N7",
-            "type": "sequence",
+            "type": "cause",
             "montree": "ET5",
             "questions": ["B21-R1", "B21-C1", "B21-X1"]
           },
@@ -6118,7 +6371,7 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
             "id": "L9",
             "de": "N19",
             "vers": "N11",
-            "type": "condition",
+            "type": "sequence",
             "montree": "ET10",
             "questions": ["B21-Q9", "B21-K10"]
           },
@@ -9461,8 +9714,11 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
                 ? 'Voir le premier moment'
                 : 'Voir le moment suivant (' + (vus + 1) + ' sur ' + pas.length + ')'
             // Avant chaque moment, une question fait anticiper le suivant, sans note (règle F01).
+            // Un moment qui porte sa propre question (`.anticipe`) n'a pas besoin de la question commune.
             if (vus > 0 && vus < pas.length)
-              mot.textContent = 'Que se passe-t-il ensuite, à ton avis ? Pense-le, puis vérifie.'
+              mot.textContent = $('.anticipe', pas[vus - 1])
+                ? 'Pense ta réponse, puis vérifie.'
+                : 'Que se passe-t-il ensuite, à ton avis ? Pense-le, puis vérifie.'
             if (vus >= pas.length) {
               n.dataset.fini = 'oui'
               n.classList.add('ok')
