@@ -1837,7 +1837,9 @@
         line-height: 1.25rem;
         font-variant-ligatures: none;
         font-variant-numeric: tabular-nums;
-        white-space: pre;
+        /* Un message de Python se lit en entier sur un téléphone : la ligne File et son numéro restent visibles. */
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
 
       /* Relever une information dans une sortie : une ligne = un bouton. */
@@ -2515,12 +2517,12 @@ Bonjour</pre>
           data-aide1="Lina a-t-elle donné un nom de fichier à l’interpréteur interactif ?"
           data-aide2="Après exit(), qu’est-ce que Python a écrit sur le disque ?"
           data-explication="Rien : l’interpréteur interactif exécute chaque ligne tout de suite et n’écrit aucun fichier. Pour garder un programme, il faut l’écrire dans un fichier."
-          data-variante-enonce="Une collègue essaie trois lignes après >>>, puis ferme le terminal. Elle en ouvre un nouveau et tape python3. Que trouve-t-elle après la nouvelle invite >>> ?"
+          data-variante-enonce="Une collègue essaie trois lignes après &gt;&gt;&gt;, puis ferme le terminal. Elle en ouvre un nouveau et tape python3. Que trouve-t-elle après la nouvelle invite &gt;&gt;&gt; ?"
           data-variante-reponse="vide"
           data-variante-options="vide=Une invite vide : ses trois lignes n’ont été gardées nulle part|lignes=Ses trois lignes, prêtes à être relancées|propose=Un message qui propose de les enregistrer"
           data-variante-retours="lignes=Ces trois lignes ont-elles été écrites dans un fichier ?|propose=L’interpréteur interactif écrit-il quelque chose sur le disque ?"
           data-variante-aide1="Ses trois lignes ont-elles été écrites dans un fichier ?"
-          data-variante-aide2="Une ligne tapée après >>> est exécutée tout de suite. Que devient-elle ensuite ?"
+          data-variante-aide2="Une ligne tapée après &gt;&gt;&gt; est exécutée tout de suite. Que devient-elle ensuite ?"
           data-variante-explication="Une invite vide : l’interpréteur interactif n’a rien gardé de ses trois lignes."
         >
           <p class="q">
@@ -2578,16 +2580,16 @@ Bonjour</pre>
           data-options="shell=Le shell|inter=L’interpréteur interactif|fichier=Personne tout de suite : python3, plus tard"
           data-reponse="a=shell,b=inter,c=fichier,d=shell"
           data-aide1="Pour chaque ligne, regarde ce qui est écrit juste avant : une invite, ou un fichier ouvert ?"
-          data-aide2="Une invite qui finit par $ ou par % est celle du shell ; >>> est celle de l’interpréteur interactif."
-          data-explication="ls après $ : le shell. 4 * 5 après >>> : l’interpréteur interactif. La ligne de l’éditeur : personne avant que python3 lise le fichier. python3 --version après % : le shell, celui du Mac."
+          data-aide2="Une invite qui finit par $ ou par % est celle du shell ; &gt;&gt;&gt; est celle de l’interpréteur interactif."
+          data-explication="ls après $ : le shell. 4 * 5 après &gt;&gt;&gt; : l’interpréteur interactif. La ligne de l’éditeur : personne avant que python3 lise le fichier. python3 --version après % : le shell, celui du Mac."
           data-variante-enonce="Pour chaque ligne, dis qui la lira."
           data-variante-options="shell=Le shell|inter=L’interpréteur interactif|fichier=Personne tout de suite : python3, plus tard"
           data-variante-reponse="a=inter,b=shell,c=fichier,d=inter"
-          data-variante-elements='a~Après >>> : exit()|b~Après lina@poste:~$ : cd m2/b20|c~Dans l’éditeur, à la ligne 1 de menu.py : print("Menu")|d~Après >>> : print("Bonjour")'
+          data-variante-elements='a~Après &gt;&gt;&gt; : exit()|b~Après lina@poste:~$ : cd m2/b20|c~Dans l’éditeur, à la ligne 1 de menu.py : print("Menu")|d~Après &gt;&gt;&gt; : print("Bonjour")'
           data-variante-retours="a=Quelle invite précède cette ligne ?|b=Par quoi finit cette invite ?|c=Le texte de l’éditeur est-il exécuté pendant qu’on le tape ?|d=Quelle invite précède cette ligne ?"
           data-variante-aide1="Pour chaque ligne, regarde ce qui est écrit juste avant : une invite, ou un fichier ouvert ?"
-          data-variante-aide2="Une invite qui finit par $ ou par % est celle du shell ; >>> est celle de l’interpréteur interactif."
-          data-variante-explication='exit() et print("Bonjour") après >>> : l’interpréteur interactif. cd après $ : le shell. La ligne de menu.py : personne avant que python3 lise le fichier.'
+          data-variante-aide2="Une invite qui finit par $ ou par % est celle du shell ; &gt;&gt;&gt; est celle de l’interpréteur interactif."
+          data-variante-explication='exit() et print("Bonjour") après &gt;&gt;&gt; : l’interpréteur interactif. cd après $ : le shell. La ligne de menu.py : personne avant que python3 lise le fichier.'
         >
           <p class="q">Pour chaque ligne que Lina va taper, dis qui la lira.</p>
           <ul class="a-apparier">
@@ -2595,7 +2597,7 @@ Bonjour</pre>
               Après <span class="mono">lina@poste:~/m2/b20$</span> :
               <span class="mono">ls</span>
             </li>
-            <li data-element="b" data-retour="Que dit l’invite >>> ?" data-erreur="E2">
+            <li data-element="b" data-retour="Que dit l’invite &gt;&gt;&gt; ?" data-erreur="E2">
               Après <span class="mono">&gt;&gt;&gt;</span> : <span class="mono">4 * 5</span>
             </li>
             <li
@@ -2631,14 +2633,14 @@ Bonjour</pre>
           data-aide1="Par quoi finit l’invite de Lina ?"
           data-aide2="Le shell ne comprend que ses commandes. 2 en est-il une ?"
           data-explication="Un refus du shell : après $, c’est lui qui lit la ligne, et il cherche une commande nommée 2."
-          data-variante-enonce="Une collègue est dans l’interpréteur interactif : sa fenêtre montre >>>. Elle tape cd m2/b20, puis Entrée. Que se passe-t-il ?"
+          data-variante-enonce="Une collègue est dans l’interpréteur interactif : sa fenêtre montre &gt;&gt;&gt;. Elle tape cd m2/b20, puis Entrée. Que se passe-t-il ?"
           data-variante-reponse="python"
           data-variante-options="python=Un message de Python : cette ligne n’est pas du Python|cd=Elle change de dossier, comme dans le terminal|rien=Rien : la ligne attend la suivante"
-          data-variante-retours="cd=Après >>>, qui lit la ligne : le shell, ou l’interpréteur interactif ?|rien=Une ligne suivie d’Entrée après >>> est-elle lue tout de suite ?"
+          data-variante-retours="cd=Après &gt;&gt;&gt;, qui lit la ligne : le shell, ou l’interpréteur interactif ?|rien=Une ligne suivie d’Entrée après &gt;&gt;&gt; est-elle lue tout de suite ?"
           data-variante-erreurs="cd=E2"
           data-variante-aide1="Quelle invite précède la ligne ?"
           data-variante-aide2="L’interpréteur interactif ne comprend que le Python. cd en fait-il partie ?"
-          data-variante-explication="Un message de Python : après >>>, c’est l’interpréteur interactif qui lit, et cd n’est pas du Python. Il faut d’abord sortir par exit()."
+          data-variante-explication="Un message de Python : après &gt;&gt;&gt;, c’est l’interpréteur interactif qui lit, et cd n’est pas du Python. Il faut d’abord sortir par exit()."
         >
           <p class="q">Que se passe-t-il ?</p>
           <ul class="options">
@@ -2788,7 +2790,7 @@ SyntaxError: invalid syntax</pre>
             </li>
             <li
               data-option="rien"
-              data-retour="Le terminal intégré a-t-il une invite de shell, ou >>> ?"
+              data-retour="Le terminal intégré a-t-il une invite de shell, ou &gt;&gt;&gt; ?"
             >
               Un refus : le terminal intégré ne comprend que le Python
             </li>
@@ -2859,7 +2861,7 @@ python3: can't open file '/home/ines/ticket.py': [Errno 2] No such file or direc
           Inès tape <span class="mono">cd m2/b20</span>, relance, et son ticket s’affiche.
         </p>
       </div>
-      <div data-ecran="Le point sur l’onglet">
+      <div data-ecran="Merci et à bientôt">
         <p class="accroche">
           Lina change la dernière ligne de <span class="mono">ticket.py</span> :
           <span class="mono">Merci et bonne route</span> devient
@@ -3951,8 +3953,8 @@ Merci et bonne route</pre>
     <template data-etape="ET11">
       <p class="accroche">
         Devant un message, Lina ne le lit plus en entier : ses yeux vont au numéro après
-        <span class="mono">line</span>, puis au mot qui ouvre la dernière ligne. Répété, ce geste
-        devient une aisance : il vient sans chercher. À toi.
+        <span class="mono">line</span>, puis au mot qui ouvre la dernière ligne. À force, ce geste
+        vient sans chercher. À toi.
       </p>
       <p>
         <strong>Ce que tu vois</strong> : un message de Python, tel que le terminal l’a affiché.
@@ -4022,9 +4024,9 @@ Merci et bonne route</pre>
       </div>
       <div data-ecran="Le schéma, pour la cafétéria">
         <p class="accroche">
-          Un autre cas, pour refaire le chemin sans Lina. Mehdi écrit le menu de la cafétéria de la
-          gare dans <span class="mono">menu.py</span>, l’enregistre et le lance. Le terminal ne
-          montre aucune ligne du menu, seulement un message.
+          À la cafétéria de la gare, Mehdi écrit le menu dans <span class="mono">menu.py</span>,
+          l’enregistre et le lance. Le terminal ne montre aucune ligne du menu, seulement un
+          message.
         </p>
         <pre class="listing">
 1  # Menu de la cafétéria
@@ -4130,8 +4132,8 @@ SyntaxError: '(' was never closed</pre>
         data-colonnes="shell=Après $, le shell|inter=Après &gt;&gt;&gt;|fichier=Dans ticket.py"
         data-reponse="a=shell,b=shell,c=inter,d=fichier,e=shell,f=inter,g=fichier,h=inter"
         data-aide1="Pour chaque besoin, demande-toi : est-ce une commande du shell, une ligne de Python à essayer une fois, ou une ligne à garder ?"
-        data-aide2="Ce qui doit revenir à chaque lancement du ticket va dans le fichier ; ce qu’on essaie une fois, sans le garder, va après >>> ; cd, python3 et ses options vont au shell."
-        data-aide3="Trois besoins vont au shell, trois après >>>, deux dans le fichier."
+        data-aide2="Ce qui doit revenir à chaque lancement du ticket va dans le fichier ; ce qu’on essaie une fois, sans le garder, va après &gt;&gt;&gt; ; cd, python3 et ses options vont au shell."
+        data-aide3="Trois besoins vont au shell, trois après &gt;&gt;&gt;, deux dans le fichier."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -4208,8 +4210,8 @@ SyntaxError: '(' was never closed</pre>
         data-colonnes="shell=Après $, le shell|inter=Après &gt;&gt;&gt;|fichier=Dans menu.py"
         data-reponse="a=inter,b=shell,c=fichier,d=shell,e=inter,f=fichier,g=shell,h=inter"
         data-aide1="Pour chaque besoin, demande-toi : est-ce une commande du shell, une ligne de Python à essayer une fois, ou une ligne à garder ?"
-        data-aide2="Ce qui doit revenir à chaque lancement du menu va dans le fichier ; ce qu’on essaie une fois va après >>> ; cd, ls et python3 vont au shell."
-        data-aide3="Trois besoins vont au shell, trois après >>>, deux dans le fichier."
+        data-aide2="Ce qui doit revenir à chaque lancement du menu va dans le fichier ; ce qu’on essaie une fois va après &gt;&gt;&gt; ; cd, ls et python3 vont au shell."
+        data-aide3="Trois besoins vont au shell, trois après &gt;&gt;&gt;, deux dans le fichier."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5427,8 +5429,8 @@ python3: can't open file '/home/lina/menu.py': [Errno 2] No such file or directo
           {
             "id": "B20-R2",
             "erreurs": ["E2"],
-            "question": "Un collègue tape python3 ticket.py après l’invite >>>, et reçoit une SyntaxError. Il en conclut que ticket.py est mal écrit. Qu’en penses-tu, et que doit-il faire ?",
-            "attendu": "ticket.py n’y est pour rien : après >>>, c’est l’interpréteur interactif qui lit la ligne, et il ne comprend que le Python ; python3 ticket.py est une commande du shell. Il doit sortir par exit() (ou Ctrl+D), puis taper python3 ticket.py à l’invite du shell, qui finit par $ ou par %. Déduit de l’étape « Qui lit ta ligne »."
+            "question": "Un collègue tape pwd après l’invite >>>, et reçoit un message de Python. Il en conclut que pwd ne marche pas sur sa machine. Qu’en penses-tu, et que doit-il faire ?",
+            "attendu": "pwd marche : il a été tapé au mauvais endroit. Après >>>, c’est l’interpréteur interactif qui lit la ligne, et il ne comprend que le Python ; pwd est une commande du shell. Il doit sortir par exit() (ou Ctrl+D), puis taper pwd à l’invite du shell, qui finit par $ ou par %. Déduit de l’étape « Qui lit ta ligne »."
           },
           {
             "id": "B20-R3",
