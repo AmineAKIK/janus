@@ -161,6 +161,17 @@ B19 est le premier bloc qui montre du pseudo-code. Sa première manche : 12 lign
 - **Simplifier une question ne retire pas ce que la preuve du plan fait dire.** PR1-7 réduit à la sorte laissait l'énoncé dire les deux observations à la place de l'apprenant : chaque choix les dit avec la sorte, et l'énoncé décrit seulement ce que l'écran montre. Un choix long se relit en entier sous sa liste fermée.
 - **Le titre d'un écran est lu avant sa question.** « Une autre répétition » donnait la réponse de la prédiction qu'il portait : un titre nomme la situation (« Trois lignes du manuel »), pas la notion à trouver. Et une erreur critique sans question de restitution laisse le bloc attendre le rappel : à voir sur le banc avant de livrer.
 
+### Leçons du B20 : un tour complet, puis seulement ce qui a changé (21 décembre 2026)
+
+B19 avait pris seize relectures complètes en quatre manches. B20 en a pris quatre, suivies de deux relectures ciblées : 25 points bloquants à la première manche, 2 à la deuxième, 0 à la troisième.
+
+- **Les manches après la première ne relisent que ce qui a changé.** L'auteur rend la liste des écrans, items et questions modifiés ; chaque relecteur de la première manche est repris avec cette liste, confirme que ses remarques sont levées et relit seulement ces éléments. Un relecteur neuf sur toute la fiche ne revient que si la correction a touché plus de la moitié des écrans.
+- **La ligne du plan n'est pas recontrôlée** quand le plan du module l'a déjà été.
+- **La fiche est le produit fini, pas son idée.** Aucune phrase écrite par la fiche ne parle de la fiche, de la note, de la méthode ou de la raison d'un écran (« tu n'as rien à retenir ici », « personne ne te note », « essaie d'abord seul, les coups de pouce viennent après », « à retenir », « l'idée du bloc »). Chaque écran parle du sujet et de la situation, et dit quoi faire. Le relecteur compte ces phrases comme bloquantes. Les libellés fixes du gabarit de la même classe sont à revoir à part.
+- **Les prénoms sont maghrébins ou français** (Lina, Yanis, Inès, Karim, Sofia, Mehdi, Camille, Hugo) : demande d'Amine.
+- **Changer un mot dans une fiche fusionnée, c'est une nouvelle version et un passage de Prettier** : un prénom remplacé sans `prettier --write` a fait échouer la CI de `main` et retenu la mise en ligne.
+- **Une affirmation sur un outil se vérifie avant d'en faire une carte** : VS Code colore le Python sans l'extension.
+
 ## Règles permanentes pour l'IA qui code
 
 Ces règles valent pour toutes les PR. La PR-001 les recopie dans `AGENTS.md` à la racine du dépôt (avec un `CLAUDE.md` qui contient seulement `Lire AGENTS.md.`), pour que n'importe quelle IA les trouve.
