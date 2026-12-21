@@ -45,9 +45,9 @@ function codeDuBloc(html: string): string | undefined {
 
 /**
  * Remplit une base neuve comme la graine de la démo : la formation et ses 20 blocs, une fiche par
- * bloc, et le compte `amine`. Puis importe les fiches du dépôt (`contenu/<formation>/fiches/`) dont
- * le bloc est dans la graine : leur version, plus haute, devient celle que l'appli sert, et les
- * parcours de la CI jouent les vraies fiches, pas la fiche de démonstration. Sans effet si le compte
+ * bloc, et le compte `amine`. Puis importe les fiches du dépôt (`contenu/<formation>/fiches/`) : pour un
+ * bloc de la graine, leur version, plus haute, devient celle que l'appli sert ; un bloc hors de la
+ * graine est rangé dans un module de plus. Les parcours de la CI jouent ainsi les vraies fiches. Sans effet si le compte
  * existe déjà.
  */
 export async function planterLaGraine(base: Base, horloge: Horloge, dossierFiches: string) {
@@ -65,21 +65,38 @@ export async function planterLaGraine(base: Base, horloge: Horloge, dossierFiche
     creeLe: maintenant,
   })
   const importation = monterImportation(base, horloge, dossierFiches)
-  await importation.importerCatalogue(catalogueGraine())
+  const formations = (await readdir(DOSSIER_CONTENU, { withFileTypes: true }))
+    .filter((entree) => entree.isDirectory())
+    .map((entree) => entree.name)
+    .sort()
+  const fichesDuDepot: { code: string; html: string }[] = []
+  for (const formation of formations) {
+    for (const fiche of await lireLesFiches(DOSSIER_CONTENU, formation)) {
+      const code = codeDuBloc(fiche.html)
+      if (code !== undefined) fichesDuDepot.push({ code, html: fiche.html })
+    }
+  }
+  // Une fiche du dépôt dont le bloc n'est pas dans la graine (le module 2 et les suivants) est rangée
+  // dans un module de plus, pour que les parcours de la CI la jouent comme les autres.
+  const codes = new Set(PLAN_GRAINE.map(({ code }) => code))
+  const horsGraine = fichesDuDepot.map(({ code }) => code).filter((code) => !codes.has(code))
+  const catalogue = catalogueGraine()
+  if (horsGraine.length > 0) {
+    catalogue.modules.push({
+      code: 'M5',
+      titre: 'Blocs du dépôt hors de la graine',
+      description: 'Les fiches du dépôt dont le bloc n’est pas dans la graine de la démo.',
+      ordre: 5,
+      importe: true,
+      taches_reservees: [],
+      parties: [{ code: 'P1', titre: 'Blocs du dépôt', blocs: horsGraine }],
+    })
+  }
+  await importation.importerCatalogue(catalogue)
   const modele = await readFile(FICHE_MODELE, 'utf8')
   const pont = await readFile(PONT, 'utf8')
   for (const { code } of PLAN_GRAINE) {
     await importation.importerFiche(ficheDuBloc(modele, MANIFESTES_GRAINE[code], pont))
   }
-  const codes = new Set(PLAN_GRAINE.map(({ code }) => code))
-  const formations = (await readdir(DOSSIER_CONTENU, { withFileTypes: true }))
-    .filter((entree) => entree.isDirectory())
-    .map((entree) => entree.name)
-    .sort()
-  for (const formation of formations) {
-    for (const fiche of await lireLesFiches(DOSSIER_CONTENU, formation)) {
-      const code = codeDuBloc(fiche.html)
-      if (code !== undefined && codes.has(code)) await importation.importerFiche(fiche.html)
-    }
-  }
+  for (const fiche of fichesDuDepot) await importation.importerFiche(fiche.html)
 }
