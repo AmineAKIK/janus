@@ -389,11 +389,14 @@ export function useHoteFiche(
         const resultat = filtrerMessage(evenement, { fenetreFiche: fenetre, bloc, version })
         if (resultat.accepte && resultat.message.type === 'etat.sauver') traiter(resultat.message)
       }
-      // La fenêtre est gardée : le minuteur peut survivre à la page (les tests démontent `window`).
+      // La fenêtre est gardée : le minuteur peut survivre à la page. Les tests démontent `window`,
+      // qui perd alors ses méthodes : il n'y a plus rien à retirer (la CI de `main` en est tombée).
       const hote = window
       hote.addEventListener('message', dernierEtat)
       setTimeout(() => {
-        hote.removeEventListener('message', dernierEtat)
+        if (typeof hote.removeEventListener === 'function') {
+          hote.removeEventListener('message', dernierEtat)
+        }
       }, DELAI_DERNIER_ETAT_MS)
     }
   }, [appliquerStatut, boite, envoyerInit, iframe, vers])
