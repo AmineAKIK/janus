@@ -2321,8 +2321,9 @@ Coureurs du club B : 3</pre>
       <div data-ecran="Une saisie, vue d’en haut">
         <h3>L’âge de Lina</h3>
         <p>
-          Voici, vu d’en haut, le chemin de ce que Lina a tapé à la ligne 2 de son programme,
-          jusqu’au 35 de la dernière ligne.
+          Voici, vu d’en haut, le chemin de ce que Lina a tapé à la ligne
+          <span class="mono">age = int(input("Âge : "))</span>, jusqu’au 35 qu’affiche
+          <span class="mono">print(age + 1)</span>.
         </p>
         <div
           class="chaine"
@@ -2519,9 +2520,7 @@ Coureurs du club B : 3</pre>
         </div>
       </div>
       <div data-ecran="L’âge des coureurs">
-        <p class="accroche">
-          Le club compte 48 coureurs inscrits. Lina a 34 ans. Son dossard porte le numéro 12.
-        </p>
+        <p class="accroche">Le club compte 48 coureurs inscrits. Lina a 34 ans.</p>
         <pre class="listing">
 &gt;&gt;&gt; type(48)
 &lt;class 'int'&gt;</pre>
@@ -2579,14 +2578,14 @@ Coureurs du club B : 3</pre>
           data-prediction
           data-id="virgule"
           data-reponse="deux"
-          data-aide1="En Python, à quoi sert la virgule entre les parenthèses de print ?"
+          data-aide1="Dans t = 52,5, la virgule sert-elle, en Python, à écrire des décimales ?"
           data-aide2="Python lit-il 52,5 comme un seul nombre, ou comme deux valeurs ?"
           data-explication="(52, 5) : la virgule sépare deux valeurs, 52 et 5 ; ce n’est pas un nombre à virgule."
           data-variante-enonce="Lina tape &gt;&gt;&gt; d = 10,5 puis &gt;&gt;&gt; print(d). Qu’affiche l’interpréteur ?"
           data-variante-reponse="deux"
           data-variante-options="point=10.5|virgule=10,5|deux=(10, 5)"
           data-variante-retours="point=Lina a-t-elle écrit un point ?|virgule=La virgule est-elle le signe décimal de Python ?"
-          data-variante-aide1="En Python, à quoi sert une virgule entre deux valeurs ?"
+          data-variante-aide1="Dans d = 10,5, la virgule sert-elle, en Python, à écrire des décimales ?"
           data-variante-aide2="Python lit-il 10,5 comme un seul nombre ?"
           data-variante-explication="(10, 5) : la virgule sépare deux valeurs ; un nombre à virgule s’écrit avec un point."
         >
@@ -2633,7 +2632,7 @@ Coureurs du club B : 3</pre>
           data-id="type-guillemets"
           data-reponse="str"
           data-aide1="Qu’est-ce qui entoure le 34 ?"
-          data-aide2="Quel type Python a-t-il donné au nom Lina, écrit entre guillemets ?"
+          data-aide2="Plus tôt, Lina a demandé le type de son nom, écrit entre guillemets, et l’interpréteur a montré &lt;class 'str'&gt;. Le 34 est-il écrit de la même façon ?"
           data-explication="&lt;class 'str'&gt; : entre guillemets, c’est un texte, même fait de chiffres."
           data-variante-enonce='Lina tape &gt;&gt;&gt; type("52.5"). Que montre l’interpréteur ?'
           data-variante-reponse="str"
@@ -2704,7 +2703,7 @@ Coureurs du club B : 3</pre>
           data-variante-options="str=&lt;class 'str'&gt;|bool=&lt;class 'bool'&gt;|erreur=Une NameError à la ligne 1"
           data-variante-retours="bool=Qu’est-ce qui entoure False, à la ligne (1) ?|erreur=Entre guillemets, Python cherche-t-il un nom ?"
           data-variante-aide1="Qu’est-ce qui entoure False ?"
-          data-variante-aide2="Entre guillemets, c’est un texte, quels que soient ses caractères."
+          data-variante-aide2="Entre guillemets, quelle sorte de valeur, quels que soient ses caractères ?"
           data-variante-explication="&lt;class 'str'&gt; : entre guillemets, &quot;False&quot; est une chaîne de cinq caractères."
         >
           <p class="q">
@@ -2727,6 +2726,10 @@ Traceback (most recent call last):
     certificat = true
                  ^^^^
 NameError: name 'true' is not defined. Did you mean: 'True'?</pre>
+        <p class="discret">
+          Le type de ce message est NameError : sans majuscule, Python prend true pour un nom que
+          rien n’a défini.
+        </p>
       </div>
       <div data-ecran="Le temps d’arrivée">
         <p class="accroche">
@@ -2770,9 +2773,12 @@ NameError: name 'true' is not defined. Did you mean: 'True'?</pre>
           <span class="mono">None</span> est la valeur qui dit « pas encore de valeur ». Son type
           est <span class="mono">NoneType</span>. Ce n’est ni 0, ni une chaîne vide : le temps
           d’arrivée de Lina n’est pas zéro minute, il n’existe pas encore. Calculer avec
-          <span class="mono">None</span> arrête le programme :
+          <span class="mono">None</span> arrête le programme. Lina ajoute une troisième ligne et
+          relance :
         </p>
+        <pre class="listing">3  print(arrivee + 5)</pre>
         <pre class="listing">
+None
 Traceback (most recent call last):
   File "/home/lina/m2/b22/arrivee.py", line 3, in &lt;module&gt;
     print(arrivee + 5)
@@ -2801,7 +2807,8 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           On n’additionne pas deux codes postaux, et en nombre,
           <span class="mono">06</span> perdrait son zéro :
           <span class="mono">"06 12 34 56 78"</span>
-          garde tout, espaces compris.
+          garde tout, espaces compris. Le dossard, lui, Lina le range en int : l’organisation
+          distribue les dossards en comptant, du premier inscrit au dernier, sans zéro de tête.
         </p>
         <div
           class="ex"
@@ -2875,7 +2882,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           data-variante-retours="str=Quelle valeur v désigne-t-il après la ligne (2) ?|erreur=Qu’est-ce qui interdirait de ranger un nombre sous un nom qui désignait un texte ?"
           data-variante-erreurs="str=E4|erreur=E4"
           data-variante-aide1="Après la ligne (2), quelle valeur v désigne-t-il ?"
-          data-variante-aide2="type() donne le type de la valeur du moment."
+          data-variante-aide2="type() affiche le type de quoi : du nom, ou de la valeur qu’il désigne ?"
           data-variante-explication="&lt;class 'int'&gt; : après la ligne (2), v désigne 10, un int."
         >
           <p class="q">Qu’affiche ce programme ?</p>
@@ -2908,9 +2915,8 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           <strong>typage dynamique</strong>.
         </p>
         <p>
-          D’autres langages, comme Java ou C, ont un <strong>typage statique</strong> : le type
-          s’écrit avec la variable, <span class="mono">int dossard = 34;</span>, et ne change plus.
-          Y ranger un texte est refusé avant même de lancer le programme.
+          D’autres langages, comme Java ou C, ont au contraire un <strong>typage statique</strong> :
+          le type s’écrit avec la variable, et ne change plus.
         </p>
         <p data-si-essai="p2:faux">
           Pour <span class="mono">dossard = 34</span> puis
@@ -2952,7 +2958,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           data-variante-options="tape=Le texte Gap|message=Le texte Ville : Gap|rien=Rien : input() ne fait qu’afficher"
           data-variante-retours="message=input() rend-il le message qu’il a affiché ?|rien=Que range la ligne sous le nom de gauche ?"
           data-variante-aide1="input() rend-il le message qu’il a affiché ?"
-          data-variante-aide2="input() rend ce qui a été tapé."
+          data-variante-aide2="Après Entrée, que rend input() : ce qu’il a affiché, ou ce qui a été tapé ?"
           data-variante-explication="Le texte Gap : input() rend la saisie, sans le message."
         >
           <p class="q">
@@ -2997,7 +3003,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           data-variante-retours="float=Que rend input(), quoi que l’utilisateur tape ?|int=Que rend input(), quoi que l’utilisateur tape ?"
           data-variante-erreurs="float=E1|int=E1"
           data-variante-aide1="Que rend input() ?"
-          data-variante-aide2="Une saisie est une suite de caractères."
+          data-variante-aide2="Ce qui a été tapé est une suite de caractères : de quel type ?"
           data-variante-explication="&lt;class 'str'&gt; : input() rend toujours une chaîne, même 52.5."
         >
           <p class="q">Qu’affiche la ligne 2 ?</p>
@@ -3058,7 +3064,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
           data-variante-options="repete=ababab|erreur=Un message d’erreur|six=ab3"
           data-variante-retours="erreur=Un texte et un nombre entier vont-ils ensemble autour de * ?|six=Le 3 est-il un texte à coller ?"
           data-variante-aide1="ab est entre guillemets, un texte : que fait * d’un texte ?"
-          data-variante-aide2="Un texte fois un entier est répété."
+          data-variante-aide2="Qu’a donné le texte 7 fois l’entier 2, juste avant ?"
           data-variante-explication="ababab : le texte est répété trois fois."
         >
           <p class="q">Qu’affiche l’interpréteur ?</p>
@@ -3098,6 +3104,10 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre>
         </ul>
         <p>Lina relance son programme des deux clubs, tape 5 puis 3 :</p>
         <pre class="listing">
+1  club_a = input("Coureurs du club A : ")
+2  club_b = input("Coureurs du club B : ")
+3  print(club_a + club_b)</pre>
+        <pre class="listing">
 Coureurs du club A : 5
 Coureurs du club B : 3
 53</pre>
@@ -3130,7 +3140,7 @@ TypeError: can only concatenate str (not "int") to str</pre>
           <strong>TypeError</strong> : l’opération n’existe pas pour ces deux types. Python ne
           devine pas : il ne transforme jamais tout seul une chaîne en nombre, ni un nombre en
           chaîne. La ligne en cause est la ligne 2, que le message recopie ; le texte anglais qui
-          suit le type change d’une version de Python à l’autre, on n’en retient que le type.
+          suit le type change d’une version de Python à l’autre ; le type, lui, reste le même.
         </p>
         <p>
           La règle vaut pour <span class="mono">+</span>. <span class="mono">print</span>, lui,
@@ -3151,7 +3161,7 @@ TypeError: can only concatenate str (not "int") to str</pre>
           data-variante-options="colle=Temps : 52.5|typeerror=Une TypeError|rien=Temps :"
           data-variante-retours="colle=Python change-t-il tout seul 52.5 en texte ?|rien=Python ignore-t-il une partie de ce qu’on lui donne ?"
           data-variante-aide1="Quel est le type de chacune des deux valeurs ?"
-          data-variante-aide2="Python ne change jamais tout seul un nombre en texte."
+          data-variante-aide2="Python change-t-il tout seul le type d’une des deux valeurs ?"
           data-variante-explication="Une TypeError : une chaîne et un float, + n’existe pas entre les deux."
         >
           <p class="q">
@@ -3222,7 +3232,7 @@ TypeError: can only concatenate str (not "int") to str</pre>
           data-retour-e2="Après la ligne (2), quel est le type de n ? Et celui de m ?"
           data-clavier="Ce que le terminal affiche"
           data-aide1="La ligne (2) change-t-elle n, ou range-t-elle une nouvelle valeur sous m ?"
-          data-aide2="n + n colle deux chaînes ; m + m additionne deux entiers."
+          data-aide2="À la ligne (3), de quel type est n ? Et m ? Que fait + avec chacun ?"
           data-explication='88 16 : n reste la chaîne "8", que + colle ; m est l’entier 8, que + additionne.'
           data-variante-enonce='Un bénévole tape (1) p = "4" (2) q = int(p) (3) print(p * 3, q * 3), où * est le signe de la multiplication et où print sépare ses valeurs par une espace. Écris ce que le terminal affiche.'
           data-variante-accepte="444 12"
@@ -3230,7 +3240,7 @@ TypeError: can only concatenate str (not "int") to str</pre>
           data-variante-retour-e2="Après la ligne (2), quel est le type de p ? Et celui de q ?"
           data-variante-clavier="Ce que le terminal affiche"
           data-variante-aide1="La ligne (2) change-t-elle p ?"
-          data-variante-aide2="p * 3 répète une chaîne ; q * 3 multiplie un entier."
+          data-variante-aide2="À la ligne (3), de quel type est p ? Et q ? Que fait * avec chacun ?"
           data-variante-explication='444 12 : p reste la chaîne "4", répétée ; q est l’entier 4, multiplié.'
         >
           <p class="q">
@@ -3279,7 +3289,7 @@ Coureurs du club B : 3
           data-variante-options="str=&lt;class 'str'&gt;|float=&lt;class 'float'&gt;|int=&lt;class 'int'&gt;"
           data-variante-retours="float=float(km) a-t-il rangé sa valeur sous km ?|int=Quelle ligne a rangé une valeur sous km ?"
           data-variante-aide1="Quelle ligne a rangé une valeur sous km ?"
-          data-variante-aide2="Une conversion rend une nouvelle valeur ; elle ne change pas la variable."
+          data-variante-aide2="La conversion range-t-elle sa nouvelle valeur sous la variable d’origine ?"
           data-variante-explication="&lt;class 'str'&gt; : km désigne toujours la chaîne de la saisie."
         >
           <p class="q">
@@ -3386,7 +3396,7 @@ Coureurs du club B : 3
           data-variante-retours="brut=Que rend input() seul ?|float=Un entier correspond à quel type Python ?"
           data-variante-erreurs="brut=E1"
           data-variante-aide1="Un entier correspond à quel type Python ?"
-          data-variante-aide2="input() seul rend une chaîne."
+          data-variante-aide2="input() seul rend quel type ?"
           data-variante-explication='inscrits = int(input("Inscrits : ")) : un entier est un int, et la saisie se convertit.'
         >
           <p class="q">
@@ -3439,32 +3449,32 @@ ValueError: invalid literal for int() with base 10: '34 ans'</pre>
         <div
           class="ex"
           data-widget="choix"
-          data-id="int-decimal"
+          data-id="int-lettre"
           data-reponse="valueerror"
-          data-aide1="Un entier s’écrit-il avec un point ?"
-          data-aide2="int() lit-il un texte qui n’a pas la forme d’un entier ?"
-          data-explication='Une ValueError : "2.5" n’a pas la forme d’un entier ; int() ne coupe pas un texte.'
-          data-variante-enonce='Lina tape &gt;&gt;&gt; int("7.0"). Qu’affiche l’interpréteur ?'
+          data-aide1="A34 a-t-il la forme d’un entier ?"
+          data-aide2="Devant 34 ans, int() a-t-il gardé les chiffres ?"
+          data-explication='Une ValueError : "A34" n’a pas la forme d’un entier ; int() ne garde pas les chiffres.'
+          data-variante-enonce='Lina tape &gt;&gt;&gt; int("environ 40"). Qu’affiche l’interpréteur ?'
           data-variante-reponse="valueerror"
-          data-variante-options="sept=7|valueerror=Une ValueError|float=7.0"
-          data-variante-retours='sept=Le texte "7.0" a-t-il la forme d’un entier ?|float=int() rend-il un float ?'
-          data-variante-erreurs="sept=E3"
-          data-variante-aide1="Un entier s’écrit-il avec un point ?"
-          data-variante-aide2="int() ne lit que la forme d’un entier."
-          data-variante-explication='Une ValueError : "7.0" a un point, ce n’est pas la forme d’un entier.'
+          data-variante-options="quarante=40|valueerror=Une ValueError|texte=environ 40"
+          data-variante-retours="quarante=Le texte a-t-il la forme d’un entier ? int() sait-il ignorer des lettres ?|texte=int() rend-il un texte ?"
+          data-variante-erreurs="quarante=E3"
+          data-variante-aide1="environ 40 a-t-il la forme d’un entier ?"
+          data-variante-aide2="Devant 34 ans, int() a-t-il gardé les chiffres ?"
+          data-variante-explication='Une ValueError : "environ 40" n’a pas la forme d’un entier.'
         >
           <p class="q">
-            Lina tape <span class="mono">&gt;&gt;&gt; int("2.5")</span>. Qu’affiche l’interpréteur ?
+            Lina tape <span class="mono">&gt;&gt;&gt; int("A34")</span>. Qu’affiche l’interpréteur ?
           </p>
           <ul class="options">
             <li
-              data-option="deux"
-              data-retour='Le texte "2.5" a-t-il la forme d’un entier ? Qui choisirait de couper ?'
+              data-option="chiffres"
+              data-retour="Le texte a-t-il la forme d’un entier ? int() sait-il ignorer une lettre ?"
               data-erreur="E3"
             >
-              2
+              34
             </li>
-            <li data-option="float" data-retour="int() rend-il un float ?">2.5</li>
+            <li data-option="texte" data-retour="int() rend-il un texte ?">A34</li>
             <li data-option="valueerror">Une ValueError</li>
           </ul>
         </div>
@@ -3510,17 +3520,17 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-options="int=Rend un int|float=Rend un float|valeur=ValueError"
           data-reponse="a=int,b=valeur,c=valeur,d=float"
           data-aide1="Pour chaque texte : a-t-il la forme d’un nombre, pour la conversion demandée ?"
-          data-aide2="Une chaîne vide a-t-elle la forme d’un nombre ? Et une virgule, pour float() ?"
-          data-explication='"12" se lit comme un entier ; la chaîne vide et la virgule donnent une ValueError ; "10.5" se lit comme un float.'
+          data-aide2="Combien de points a un nombre à virgule ? Et un entier ?"
+          data-explication='"12" se lit comme un entier, "8" comme un float ; deux points, ou un point pour un entier, donnent une ValueError.'
           data-variante-enonce="Pour chaque conversion, choisis ce qu’elle donne."
           data-variante-options="int=Rend un int|float=Rend un float|valeur=ValueError"
           data-variante-reponse="a=valeur,b=float,c=int,d=valeur"
-          data-variante-elements='a~float("")|b~float("4.75")|c~int("30")|d~int("trente")'
-          data-variante-retours="a=Une chaîne vide a-t-elle la forme d’un nombre ?|b=4.75 est-il écrit avec un point ?|c=30 a-t-il la forme d’un entier ?|d=Des lettres ont-elles la forme d’un entier ?"
-          data-variante-erreurs="d=E3"
+          data-variante-elements='a~float("deux")|b~float("4.75")|c~int("30")|d~int("3,0")'
+          data-variante-retours="a=Des lettres ont-elles la forme d’un nombre ?|b=4.75 est-il écrit avec un point ?|c=30 a-t-il la forme d’un entier ?|d=Une virgule a-t-elle sa place dans un entier ?"
+          data-variante-erreurs="a=E3"
           data-variante-aide1="Pour chaque texte : a-t-il la forme d’un nombre ?"
-          data-variante-aide2="Des lettres ou rien : ValueError."
-          data-variante-explication='La chaîne vide et des lettres donnent une ValueError ; "4.75" donne un float, "30" un int.'
+          data-variante-aide2="Des lettres, ou une virgule, ont-elles leur place dans un nombre ?"
+          data-variante-explication='Des lettres et une virgule donnent une ValueError ; "4.75" donne un float, "30" un int.'
         >
           <p class="q">Pour chaque conversion, choisis ce qu’elle donne.</p>
           <ul class="a-sorte">
@@ -3533,26 +3543,26 @@ ValueError: could not convert string to float: '52,5'</pre>
             </li>
             <li
               data-element="b"
-              data-court='int("")'
-              data-retour="Une chaîne vide a-t-elle la forme d’un nombre ?"
+              data-court='float("10.5.1")'
+              data-retour="Un nombre à virgule a-t-il deux points ?"
               data-erreur="E3"
-              data-erreur-si="int"
+              data-erreur-si="float"
             >
-              <span class="mono">int("")</span>
+              <span class="mono">float("10.5.1")</span>
             </li>
             <li
               data-element="c"
-              data-court='float("10,5")'
-              data-retour="float() lit-il une virgule ?"
+              data-court='int("3.0")'
+              data-retour="Un entier s’écrit-il avec un point ?"
             >
-              <span class="mono">float("10,5")</span>
+              <span class="mono">int("3.0")</span>
             </li>
             <li
               data-element="d"
-              data-court='float("10.5")'
-              data-retour="10.5 est-il écrit avec un point ?"
+              data-court='float("8")'
+              data-retour="float() lit-il un texte fait de chiffres, sans point ?"
             >
-              <span class="mono">float("10.5")</span>
+              <span class="mono">float("8")</span>
             </li>
           </ul>
         </div>
@@ -3585,7 +3595,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-retour-valeur="La valeur donnée à int() est-elle un texte, ou un float ?"
           data-clavier="Ce que le terminal affiche"
           data-aide1="Que fait int() de la partie après le point ?"
-          data-aide2="int() coupe, il n’arrondit pas."
+          data-aide2="Quand Lina a tapé int(52.9), qu’a-t-elle obtenu ?"
           data-explication="7 : int() coupe la partie décimale de 7.8, sans arrondir."
           data-variante-enonce='Un bénévole tape (1) t = float("4.9") (2) print(int(t)). Écris ce que le terminal affiche.'
           data-variante-accepte="4"
@@ -3593,7 +3603,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-variante-retour-arrondi="int() arrondit-il, ou coupe-t-il ?"
           data-variante-clavier="Ce que le terminal affiche"
           data-variante-aide1="Que désigne t après la ligne (1) ?"
-          data-variante-aide2="int() coupe la partie décimale."
+          data-variante-aide2="Quand Lina a tapé int(52.9), qu’a-t-elle obtenu ?"
           data-variante-explication="4 : t vaut 4.9, et int() en coupe la partie décimale."
         >
           <p class="q">
@@ -3604,8 +3614,8 @@ ValueError: could not convert string to float: '52,5'</pre>
       </div>
       <div data-ecran="Deux messages">
         <p class="accroche">
-          Lina compare les deux messages qui ont arrêté son programme ce matin : celui du dossard
-          collé au texte, et celui de l’âge tapé <span class="mono">34 ans</span>.
+          Lina compare les deux messages de ce matin : celui du dossard collé au texte, et celui de
+          l’âge tapé <span class="mono">34 ans</span>.
         </p>
         <table
           class="table-lue"
@@ -3689,7 +3699,7 @@ ValueError: could not convert string to float: '52,5'</pre>
       <div data-ecran="Une demi-minute de plus">
         <p class="accroche">
           Le jour de la course, une pénalité d’une demi-minute s’ajoute au temps d’un coureur qui a
-          coupé un virage. Lina essaie avec un âge, puis avec un temps.
+          coupé un virage. Lina essaie d’abord deux petits nombres, puis un temps.
         </p>
         <pre class="listing">
 &gt;&gt;&gt; 1 + 2.0
@@ -3700,11 +3710,13 @@ ValueError: could not convert string to float: '52,5'</pre>
 53.0</pre>
         <p>
           Entre un int et un float, Python convertit tout seul l’int, et le résultat est un float :
-          <span class="mono">1 + 2.0</span> donne <span class="mono">3.0</span>, avec son point.
-          Entre deux floats, le résultat est un float aussi ; entre deux int, avec
+          <span class="mono">1 + 2.0</span> donne <span class="mono">3.0</span>, avec son point. Il
+          n’y a rien à deviner : un entier devient un float sans rien perdre, 1 devient 1.0. Entre
+          deux floats, le résultat est un float aussi ; entre deux int, avec
           <span class="mono">+</span>, <span class="mono">-</span> ou <span class="mono">*</span>,
           c’est un int. C’est la seule conversion que Python fasse tout seul : entre une chaîne et
-          un nombre, il n’en fait aucune.
+          un nombre, il n’en fait aucune, car <span class="mono">"5" + 3</span> pourrait aussi bien
+          vouloir dire 8 que 53.
         </p>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -3721,7 +3733,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-retour-entier="1.0 est-il un int ? Quel type a le résultat d’un int et d’un float ?"
           data-clavier="Ce que le terminal affiche"
           data-aide1="Quel est le type de 1.0 ?"
-          data-aide2="Un int avec un float donne un float, qui s’affiche avec un point."
+          data-aide2="Quand Lina a tapé 1 + 2.0, quel type avait le résultat ?"
           data-explication="4.0 : 4 est un int, 1.0 un float ; le résultat est un float."
           data-variante-enonce="Un bénévole tape (1) d = 10 (2) d = d + 0.0 (3) print(d). Écris ce que le terminal affiche."
           data-variante-accepte="10.0"
@@ -3729,7 +3741,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-variante-retour-entier="0.0 est-il un int ? Quel type a le résultat ?"
           data-variante-clavier="Ce que le terminal affiche"
           data-variante-aide1="Quel est le type de 0.0 ?"
-          data-variante-aide2="Un int avec un float donne un float."
+          data-variante-aide2="Quand Lina a tapé 1 + 2.0, quel type avait le résultat ?"
           data-variante-explication="10.0 : un int plus un float donne un float."
         >
           <p class="q">
@@ -3760,7 +3772,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-variante-retours="exact=Un float est-il rangé exactement ?|erreur=Additionner deux floats est-il impossible ?"
           data-variante-erreurs="exact=E5"
           data-variante-aide1="Un float est-il rangé exactement ?"
-          data-variante-aide2="Python affiche la valeur rangée, au plus près."
+          data-variante-aide2="Python affiche-t-il la valeur qu’il a rangée, ou celle qu’on attendait ?"
           data-variante-explication="0.7999999999999999 : 0.1 et 0.7 sont rangés au plus près."
         >
           <p class="q">Qu’affiche l’interpréteur ?</p>
@@ -3830,7 +3842,7 @@ ValueError: could not convert string to float: '52,5'</pre>
           data-variante-options="valeur=Temps : 52.5|accolades=Temps : {temps}|erreur=Un message d’erreur"
           data-variante-retours="valeur=Y a-t-il un f devant le guillemet ?|erreur=Une chaîne ordinaire peut-elle contenir des accolades ?"
           data-variante-aide1="Y a-t-il un f devant le guillemet ?"
-          data-variante-aide2="Sans le f, les accolades sont recopiées."
+          data-variante-aide2="Dans une chaîne ordinaire, les accolades sont-elles des caractères comme les autres ?"
           data-variante-explication="Temps : {temps} : sans le f, la chaîne est recopiée telle quelle."
         >
           <p class="q">
@@ -3851,6 +3863,10 @@ ValueError: could not convert string to float: '52,5'</pre>
             </li>
           </ul>
         </div>
+        <p>
+          Sans le <span class="mono">f</span>, la chaîne est ordinaire : les accolades et le nom
+          qu’elles entourent sont recopiés tels quels.
+        </p>
       </div>
       <div data-ecran="Trois façons d’écrire la phrase">
         <p class="accroche">
@@ -3893,14 +3909,14 @@ Lina a 34 ans</pre>
           data-id="dossard-colle"
           data-reponse="fstring"
           data-aide1="Où chaque écriture met-elle des espaces ?"
-          data-aide2="Les virgules de print ajoutent une espace ; + entre une chaîne et un int est refusé."
+          data-aide2="Laquelle des trois écritures met une espace là où tu ne l’as pas écrite ?"
           data-explication='print(f"Dossard n°{dossard}") : la f-string ne met d’espace que là où on l’écrit, et accepte l’int.'
           data-variante-enonce="temps vaut 52.5. Quelle ligne affiche exactement Temps : 52.5min, sans espace avant min ?"
           data-variante-reponse="fstring"
           data-variante-options='virgules=print("Temps :", temps, "min")|concat=print("Temps : " + temps + "min")|fstring=print(f"Temps : {temps}min")'
           data-variante-retours="virgules=Que met print entre deux valeurs séparées par une virgule ?|concat=+ accepte-t-il une chaîne et un float ?"
           data-variante-aide1="Où chaque écriture met-elle des espaces ?"
-          data-variante-aide2="+ entre une chaîne et un float est refusé."
+          data-variante-aide2="Laquelle des trois écritures met une espace là où tu ne l’as pas écrite ?"
           data-variante-explication='print(f"Temps : {temps}min") : la f-string accepte le float et ne met d’espace que là où on l’écrit.'
         >
           <p class="q">
@@ -4136,7 +4152,8 @@ x = input("Un nombre : ")
 type(x)</pre>
         <p>
           À la ligne <span class="mono">x = input(...)</span>, tape 12 puis Entrée. Compare chaque
-          réponse à ton papier. Note le type de l’erreur des lignes 6 et 7, et le type de
+          réponse à ton papier. Note le type de l’erreur des lignes
+          <span class="mono">int("abc")</span> et <span class="mono">"3" + 4</span>, et le type de
           <span class="mono">x</span>. Pour sortir de l’interpréteur, tape
           <span class="mono">exit()</span>.
         </p>
@@ -4363,7 +4380,6 @@ print("Tests réussis")</pre>
         <p class="discret">Pour lire :</p>
         <ul>
           <li><span class="mono">*</span> est le signe de la multiplication.</li>
-          <li>Entre deux floats, le résultat est un float.</li>
         </ul>
       </div>
       <p class="discret">
@@ -4422,6 +4438,12 @@ Coureurs du club B : 3</pre>
           Inès prépare les ravitaillements : trois postes sur le parcours. Elle écrit
           <span class="mono">ravito.py</span>, le lance, et tape 2 bouteilles par coureur.
         </p>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li><span class="mono">*</span> est le signe de la multiplication.</li>
+          </ul>
+        </div>
         <pre class="listing">
 1  bouteilles = input("Bouteilles par coureur : ")
 2  print(bouteilles * 3)</pre>
@@ -4436,7 +4458,7 @@ Coureurs du club B : 3</pre>
             <li class="boite" data-pose>Inès tape 2, puis Entrée</li>
             <li class="fleche">Que fait input() de ce qu’Inès a tapé ?</li>
             <li class="boite">Ce que désigne bouteilles</li>
-            <li class="fleche">Une conversion est-elle écrite ?</li>
+            <li class="fleche">Qu’arrive-t-il à cette valeur avant la ligne 2 ?</li>
             <li class="boite">La valeur qui arrive à la ligne 2</li>
             <li class="fleche">Que fait le signe *, avec ces deux valeurs ?</li>
             <li class="boite" data-pose data-champ="Que montre le terminal ?">
@@ -4756,10 +4778,10 @@ Bouteilles par coureur : 2
           </li>
           <li
             data-element="c"
-            data-court="Le téléphone"
-            data-retour="Un numéro de téléphone se calcule-t-il ?"
+            data-court="La licence"
+            data-retour="Un numéro de licence se calcule-t-il ? Que deviendraient ses zéros de tête ?"
           >
-            Le numéro de téléphone du coureur, 06 11 22 33 44
+            Le numéro de licence du coureur, 0071234
           </li>
           <li data-element="d" data-court="La puce" data-retour="Combien de réponses possibles ?">
             A-t-il rendu sa puce de chronométrage ? oui ou non
@@ -4809,10 +4831,10 @@ Bouteilles par coureur : 2
           </li>
           <li
             data-element="c"
-            data-court="Le code postal"
-            data-retour="Un code postal se calcule-t-il ? Que deviendrait le 0 de tête ?"
+            data-court="Le code d’accès"
+            data-retour="Un code d’accès se calcule-t-il ? Que deviendrait le 0 de tête ?"
           >
-            Le code postal du club, 05000
+            Le code d’accès du local du club, 0425
           </li>
           <li
             data-element="d"
@@ -4851,6 +4873,12 @@ Bouteilles par coureur : 2
         data-aide3="Le type de dossard est celui de la valeur rangée à sa dernière affectation."
         data-justifier="Un collègue dit : « dossard a reçu un entier à la ligne (1), il reste un entier. » Explique pourquoi il se trompe."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Chaque numéro ouvre une ligne du fichier.</li>
+          </ul>
+        </div>
         <p>
           (1) <span class="mono">dossard = 34</span> (2)
           <span class="mono">dossard = "A" + str(dossard)</span> (3)
@@ -4915,7 +4943,7 @@ Bouteilles par coureur : 2
         data-verifie
         data-reponse="a=666,b=63,c=TypeError,d=341,e=3.5"
         data-aide1="Pour chaque ligne : quel est le type de chaque valeur ?"
-        data-aide2="Deux chaînes : + colle ; une chaîne fois un entier : répétée ; une chaîne et un nombre avec + : TypeError."
+        data-aide2="Pour chaque ligne : les deux valeurs sont-elles des chaînes, des nombres, ou une de chaque ? Que fait le signe avec ces types ?"
         data-aide3="Une seule ligne s’arrête sur une erreur ; une seule affiche un nombre à virgule."
       >
         <div class="cadre pour-lire">
@@ -4958,7 +4986,7 @@ Bouteilles par coureur : 2
         data-verifie
         data-reponse="a=44,b=42,c=TypeError,d=100,e=2.5"
         data-aide1="Pour chaque ligne : quel est le type de chaque valeur ?"
-        data-aide2="Deux chaînes : + colle ; une chaîne fois un entier : répétée ; une chaîne et un nombre avec + : TypeError."
+        data-aide2="Pour chaque ligne : les deux valeurs sont-elles des chaînes, des nombres, ou une de chaque ? Que fait le signe avec ces types ?"
         data-aide3="Une seule ligne s’arrête sur une erreur ; une seule affiche un nombre à virgule."
       >
         <div class="cadre pour-lire">
@@ -5000,14 +5028,20 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="suite"
         data-verifie
-        data-reponse="a=ValueError,b=3,c=ValueError,d=8,e=Temps : {t}"
-        data-aide1="Pour chaque ligne : la conversion lit-elle ce texte ? Que fait int() d’un float ? La chaîne a-t-elle un f ?"
-        data-aide2="int() ne lit pas un point, float() ne lit pas une virgule ; int() d’un float coupe ; sans f, les accolades restent."
-        data-aide3="Deux lignes s’arrêtent sur la même erreur ; une affiche des accolades."
+        data-reponse="a=ValueError,b=3,c=ValueError,d=0.30000000000000004,e=Temps : {t}"
+        data-aide1="Pour chaque programme : la conversion lit-elle ce texte ? Que fait int() d’un float ? Un float est-il exact ? La chaîne a-t-elle un f ?"
+        data-aide2="Qu’a obtenu Lina avec int(52.9), avec 52,5 écrit avec une virgule pour float(), avec 0.1 + 0.2, et avec la phrase écrite sans f ?"
+        data-aide3="Deux programmes s’arrêtent sur la même erreur ; un affiche des accolades."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Chaque numéro ouvre une ligne du fichier.</li>
+          </ul>
+        </div>
         <p class="q">
-          Chaque ligne est lancée seule. Écris ce qu’elle affiche, ou le type de l’erreur qui
-          l’arrête.
+          Chaque programme est lancé seul. Écris ce qu’affiche sa dernière ligne, ou le type de
+          l’erreur qui l’arrête.
         </p>
         <ul class="a-saisir">
           <li
@@ -5023,14 +5057,18 @@ Bouteilles par coureur : 2
           <li data-element="c" data-retour="float() lit-il une virgule ?">
             <span class="mono">print(float("3,5"))</span>
           </li>
-          <li data-element="d" data-retour="Que rend float() ? Puis que fait int() d’un float ?">
-            <span class="mono">print(int(float("8.5")))</span>
+          <li
+            data-element="d"
+            data-retour="Un float est-il rangé exactement ? Python affiche-t-il ce qu’il a rangé ?"
+            data-erreur="E5"
+          >
+            <span class="mono">print(0.1 + 0.2)</span>
           </li>
           <li
             data-element="e"
             data-retour="Y a-t-il un f devant le guillemet ? Alors, que deviennent les accolades ?"
           >
-            <span class="mono">t</span> vaut 52.5 ;
+            (1) <span class="mono">t = 52.5</span> (2)
             <span class="mono">print("Temps : {t}")</span>
           </li>
         </ul>
@@ -5041,14 +5079,20 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="suite"
         data-verifie
-        data-reponse="a=ValueError,b=9,c=ValueError,d=6,e=Âge : {age}"
-        data-aide1="Pour chaque ligne : la conversion lit-elle ce texte ? Que fait int() d’un float ? La chaîne a-t-elle un f ?"
-        data-aide2="int() ne lit pas un point, float() ne lit pas une virgule ; int() d’un float coupe ; sans f, les accolades restent."
-        data-aide3="Deux lignes s’arrêtent sur la même erreur ; une affiche des accolades."
+        data-reponse="a=ValueError,b=9,c=ValueError,d=0.30000000000000004,e=Âge : {age}"
+        data-aide1="Pour chaque programme : la conversion lit-elle ce texte ? Que fait int() d’un float ? Un float est-il exact ? La chaîne a-t-elle un f ?"
+        data-aide2="Qu’a obtenu Lina avec int(52.9), avec 52,5 écrit avec une virgule pour float(), avec 0.1 + 0.2, et avec la phrase écrite sans f ?"
+        data-aide3="Deux programmes s’arrêtent sur la même erreur ; un affiche des accolades."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Chaque numéro ouvre une ligne du fichier.</li>
+          </ul>
+        </div>
         <p class="q">
-          Chaque ligne est lancée seule. Écris ce qu’elle affiche, ou le type de l’erreur qui
-          l’arrête.
+          Chaque programme est lancé seul. Écris ce qu’affiche sa dernière ligne, ou le type de
+          l’erreur qui l’arrête.
         </p>
         <ul class="a-saisir">
           <li
@@ -5064,14 +5108,18 @@ Bouteilles par coureur : 2
           <li data-element="c" data-retour="float() lit-il une virgule ?">
             <span class="mono">print(float("1,5"))</span>
           </li>
-          <li data-element="d" data-retour="Que rend float() ? Puis que fait int() d’un float ?">
-            <span class="mono">print(int(float("6.9")))</span>
+          <li
+            data-element="d"
+            data-retour="Un float est-il rangé exactement ? Python affiche-t-il ce qu’il a rangé ?"
+            data-erreur="E5"
+          >
+            <span class="mono">print(0.2 + 0.1)</span>
           </li>
           <li
             data-element="e"
             data-retour="Y a-t-il un f devant le guillemet ? Alors, que deviennent les accolades ?"
           >
-            <span class="mono">age</span> vaut 34 ;
+            (1) <span class="mono">age = 34</span> (2)
             <span class="mono">print("Âge : {age}")</span>
           </li>
         </ul>
@@ -5083,32 +5131,34 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="trace"
         data-verifie
-        data-colonnes="age|type"
+        data-colonnes="nom|age|temps|type"
         data-affiche
-        data-lignes='age = input("Âge : ")~"41";str;|age = int(age)~41;int;|age = age + 1~42;int;|print(age)~42;int;42'
-        data-erreur="E1"
-        data-piege="1:type=int"
-        data-retour-piege="Que rend input(), quoi que l’utilisateur tape ?"
-        data-aide1="Pour chaque ligne, écris la valeur rangée sous age, puis son type."
-        data-aide2="Que rend input() ? Que rend int() ?"
-        data-aide3="Après la ligne (2), age vaut 41, un int."
+        data-lignes='nom = input("Nom : ")~Mehdi;!-;!-;str;|age = int(input("Âge : "))~!Mehdi;41;!-;int;|temps = float(input("Temps en minutes : "))~!Mehdi;!41;50.5;float;|print(f"{nom}, {age} ans, {temps} minutes")~!Mehdi;!41;!50.5;!-;Mehdi, 41 ans, 50.5 minutes|print(age + 1)~!Mehdi;!41;!50.5;!-;42'
+        data-retours="1=Que rend input() ? Quel type a ce qu’il rend ?|2=Que rend int(), quand input() lui a rendu une chaîne ?|3=Que rend float() ?"
+        data-aide1="Pour chaque ligne qui range une valeur, écris-la sous sa variable, puis son type."
+        data-aide2="Que rend input() ? Que rend int() ? Et float() ?"
+        data-aide3="Après la ligne (3), temps vaut 50.5, un float."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              La colonne type dit le type de la valeur que désigne age, après la ligne : int, float,
-              str ou bool.
+              La colonne type dit le type de la valeur que la ligne range : int, float, str ou bool.
+              Un tiret dit qu’une variable n’existe pas encore, ou que la ligne ne range rien.
             </li>
           </ul>
         </div>
-        <p>Un coureur s’inscrit et tape 41 à la question de l’âge.</p>
+        <p>Un coureur s’inscrit sur le programme de Lina et tape Mehdi, 41, puis 50.5.</p>
         <p>
-          Le programme : (1) <span class="mono">age = input("Âge : ")</span> (2)
-          <span class="mono">age = int(age)</span> (3) <span class="mono">age = age + 1</span> (4)
-          <span class="mono">print(age)</span>
+          Le programme : (1) <span class="mono">nom = input("Nom : ")</span> (2)
+          <span class="mono">age = int(input("Âge : "))</span> (3)
+          <span class="mono">temps = float(input("Temps en minutes : "))</span> (4)
+          <span class="mono">print(f"{nom}, {age} ans, {temps} minutes")</span> (5)
+          <span class="mono">print(age + 1)</span>
         </p>
-        <p class="q">Trace le programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
+        <p class="q">
+          Trace le programme ligne par ligne, avec ce qu’affichent les lignes (4) et (5).
+        </p>
       </div>
     </template>
     <template data-variante="PR1-6">
@@ -5116,32 +5166,34 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="trace"
         data-verifie
-        data-colonnes="temps|type"
+        data-colonnes="nom|age|temps|type"
         data-affiche
-        data-lignes='temps = input("Temps : ")~"50.5";str;|temps = float(temps)~50.5;float;|temps = temps + 1~51.5;float;|print(temps)~51.5;float;51.5'
-        data-erreur="E1"
-        data-piege="1:type=float"
-        data-retour-piege="Que rend input(), quoi que l’utilisateur tape ?"
-        data-aide1="Pour chaque ligne, écris la valeur rangée sous temps, puis son type."
-        data-aide2="Que rend input() ? Que rend float() ?"
-        data-aide3="Après la ligne (2), temps vaut 50.5, un float."
+        data-lignes='nom = input("Nom : ")~Hugo;!-;!-;str;|age = int(input("Âge : "))~!Hugo;45;!-;int;|temps = float(input("Temps en minutes : "))~!Hugo;!45;58.5;float;|print(f"{nom}, {age} ans, {temps} minutes")~!Hugo;!45;!58.5;!-;Hugo, 45 ans, 58.5 minutes|print(age + 1)~!Hugo;!45;!58.5;!-;46'
+        data-retours="1=Que rend input() ? Quel type a ce qu’il rend ?|2=Que rend int(), quand input() lui a rendu une chaîne ?|3=Que rend float() ?"
+        data-aide1="Pour chaque ligne qui range une valeur, écris-la sous sa variable, puis son type."
+        data-aide2="Que rend input() ? Que rend int() ? Et float() ?"
+        data-aide3="Après la ligne (3), temps vaut 58.5, un float."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              La colonne type dit le type de la valeur que désigne temps, après la ligne : int,
-              float, str ou bool.
+              La colonne type dit le type de la valeur que la ligne range : int, float, str ou bool.
+              Un tiret dit qu’une variable n’existe pas encore, ou que la ligne ne range rien.
             </li>
           </ul>
         </div>
-        <p>Une coureuse s’inscrit et tape 50.5 à la question du temps.</p>
+        <p>Un autre coureur s’inscrit sur le programme de Lina et tape Hugo, 45, puis 58.5.</p>
         <p>
-          Le programme : (1) <span class="mono">temps = input("Temps : ")</span> (2)
-          <span class="mono">temps = float(temps)</span> (3)
-          <span class="mono">temps = temps + 1</span> (4) <span class="mono">print(temps)</span>
+          Le programme : (1) <span class="mono">nom = input("Nom : ")</span> (2)
+          <span class="mono">age = int(input("Âge : "))</span> (3)
+          <span class="mono">temps = float(input("Temps en minutes : "))</span> (4)
+          <span class="mono">print(f"{nom}, {age} ans, {temps} minutes")</span> (5)
+          <span class="mono">print(age + 1)</span>
         </p>
-        <p class="q">Trace le programme ligne par ligne, puis écris ce qu’affiche la dernière.</p>
+        <p class="q">
+          Trace le programme ligne par ligne, avec ce qu’affichent les lignes (4) et (5).
+        </p>
       </div>
     </template>
 
@@ -5263,7 +5315,7 @@ Bouteilles par coureur : 2
         data-verifie
         data-reponse="fstring"
         data-aide1="Où chaque écriture met-elle des espaces ? Accepte-t-elle un int ?"
-        data-aide2="Les virgules de print ajoutent une espace entre deux valeurs ; + n’accepte que des chaînes."
+        data-aide2="Laquelle des trois écritures met une espace là où tu ne l’as pas écrite ?"
         data-aide3="Une seule ligne met la parenthèse collée au 29."
       >
         <p>
@@ -5294,7 +5346,7 @@ Bouteilles par coureur : 2
         data-verifie
         data-reponse="fstring"
         data-aide1="Où chaque écriture met-elle des espaces ? Accepte-t-elle un int ?"
-        data-aide2="Les virgules de print ajoutent une espace entre deux valeurs ; + n’accepte que des chaînes."
+        data-aide2="Laquelle des trois écritures met une espace là où tu ne l’as pas écrite ?"
         data-aide3="Une seule ligne met le e collé au 7."
       >
         <p>
@@ -5322,10 +5374,10 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="suite"
         data-verifie
-        data-reponse="a=66,b=12,c=5.0,d=45,e=D13"
+        data-reponse="a=66,b=12,c=2.52.5,d=45,e=D13"
         data-aide1="Pour chaque programme, écris le type de chaque variable après chaque ligne."
-        data-aide2="Une saisie non convertie est une chaîne ; + colle deux chaînes ; un float multiplié reste un float."
-        data-aide3="Deux programmes collent des chaînes ; un seul affiche un nombre à virgule."
+        data-aide2="Après chaque ligne (1), la saisie est-elle une chaîne, ou un nombre ? Que fait le signe avec ce type ?"
+        data-aide3="Trois programmes travaillent sur des chaînes ; deux seulement sur des nombres."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5355,9 +5407,10 @@ Bouteilles par coureur : 2
           </li>
           <li
             data-element="c"
-            data-retour="Un float multiplié par un int : quel type a le résultat ?"
+            data-retour="Que rend input() ? Que fait * entre une chaîne et un entier ?"
+            data-erreur="E2"
           >
-            [saisie 2.5] (1) <span class="mono">p = float(input("P : "))</span> (2)
+            [saisie 2.5] (1) <span class="mono">p = input("P : ")</span> (2)
             <span class="mono">p = p * 2</span> (3) <span class="mono">print(p)</span>
           </li>
           <li
@@ -5381,10 +5434,10 @@ Bouteilles par coureur : 2
         class="ex"
         data-widget="suite"
         data-verifie
-        data-reponse="a=99,b=18,c=3.0,d=78,e=K29"
+        data-reponse="a=99,b=18,c=1.51.5,d=78,e=K29"
         data-aide1="Pour chaque programme, écris le type de chaque variable après chaque ligne."
-        data-aide2="Une saisie non convertie est une chaîne ; + colle deux chaînes ; un float multiplié reste un float."
-        data-aide3="Deux programmes collent des chaînes ; un seul affiche un nombre à virgule."
+        data-aide2="Après chaque ligne (1), la saisie est-elle une chaîne, ou un nombre ? Que fait le signe avec ce type ?"
+        data-aide3="Trois programmes travaillent sur des chaînes ; deux seulement sur des nombres."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5414,9 +5467,10 @@ Bouteilles par coureur : 2
           </li>
           <li
             data-element="c"
-            data-retour="Un float multiplié par un int : quel type a le résultat ?"
+            data-retour="Que rend input() ? Que fait * entre une chaîne et un entier ?"
+            data-erreur="E2"
           >
-            [saisie 1.5] (1) <span class="mono">q = float(input("Q : "))</span> (2)
+            [saisie 1.5] (1) <span class="mono">q = input("Q : ")</span> (2)
             <span class="mono">q = q * 2</span> (3) <span class="mono">print(q)</span>
           </li>
           <li
@@ -5444,9 +5498,9 @@ Bouteilles par coureur : 2
         data-options="affiche=Affiche une valeur|type=TypeError|valeur=ValueError"
         data-reponse="a=affiche,b=valeur,c=type,d=affiche,e=valeur,f=affiche"
         data-aide1="Pour chaque ligne : l’opération existe-t-elle pour ces types ? Si oui, le contenu se lit-il ?"
-        data-aide2="Une chaîne et un nombre avec + : TypeError. Une conversion d’un texte qui n’a pas la forme du nombre : ValueError."
+        data-aide2="Si l’opération n’existe pas pour ces types, quelle erreur ? Si elle existe et que le contenu ne se lit pas, laquelle ?"
         data-aide3="Trois lignes affichent une valeur ; une seule s’arrête sur une TypeError."
-        data-justifier='Un collègue dit : « avec age = int(input("Âge : ")), si le coureur tape trente, Python lui redemande son âge. » Explique pourquoi il se trompe.'
+        data-justifier='Tu as rangé print("34" + 1) en TypeError et print(int("41 ans")) en ValueError. Explique ce qui les sépare.'
       >
         <p class="q">
           Chaque ligne est lancée seule. Choisis si elle affiche une valeur, ou le type de l’erreur
@@ -5510,9 +5564,9 @@ Bouteilles par coureur : 2
         data-options="affiche=Affiche une valeur|type=TypeError|valeur=ValueError"
         data-reponse="a=affiche,b=valeur,c=type,d=affiche,e=valeur,f=type"
         data-aide1="Pour chaque ligne : l’opération existe-t-elle pour ces types ? Si oui, le contenu se lit-il ?"
-        data-aide2="Une chaîne et un nombre avec + : TypeError. Une conversion d’un texte qui n’a pas la forme du nombre : ValueError."
+        data-aide2="Si l’opération n’existe pas pour ces types, quelle erreur ? Si elle existe et que le contenu ne se lit pas, laquelle ?"
         data-aide3="Deux lignes affichent une valeur ; deux s’arrêtent sur une TypeError."
-        data-justifier='Une collègue dit : « avec temps = float(input("Temps : ")), si on tape 4,5, float() remplace la virgule par un point. » Explique pourquoi elle se trompe.'
+        data-justifier='Tu as rangé print(None + 1) en TypeError et print(float("4,5")) en ValueError. Explique ce qui les sépare.'
       >
         <p class="q">
           Chaque ligne est lancée seule. Choisis si elle affiche une valeur, ou le type de l’erreur
@@ -5592,8 +5646,11 @@ Bouteilles par coureur : 2
           par liste déroulante (sorte), dont l’autre cas du cours se construit de ses attributs ; la
           suite de réponses courtes (suite), qui compare une ligne de code sans ses espaces hors des
           guillemets ; la note de l’atelier ; et l’aisance à boutons, qui tire vingt expressions
-          dans une réserve de trente, chacune exécutée. Le tri des quinze valeurs tolère une ligne
-          fausse, comme la preuve du bloc (quatorze justes sur quinze).
+          dans une réserve de trente, chacune exécutée, dont deux au moins de chacune des six
+          réponses ; à chaque expression, l’outil dit si la précédente était juste, avec une piste
+          si elle ne l’était pas, et la série finie redonne chaque faute avec sa réponse. Le tri des
+          quinze valeurs tolère une ligne fausse, comme la preuve du bloc (quatorze justes sur
+          quinze).
         </li>
         <li>
           Le pari d’ET1 est rappelé en ET16, au-dessus du choix (outil rappel-pari), pour que
@@ -5633,7 +5690,7 @@ Bouteilles par coureur : 2
           },
           {
             "id": "S4",
-            "titre": "La fiche, « Le signe dépend du type »"
+            "titre": "La fiche, « Les deux clubs, relancés »"
           },
           {
             "id": "S5",
@@ -5689,7 +5746,7 @@ Bouteilles par coureur : 2
           },
           {
             "id": "ET7",
-            "titre": "Le signe dépend du type",
+            "titre": "Les deux clubs, relancés",
             "type": "explication"
           },
           {
@@ -5793,54 +5850,54 @@ Bouteilles par coureur : 2
           {
             "id": "PR1-10",
             "item": "PR1-10",
-            "erreurs": ["E3"],
-            "question": "Un collègue dit : « avec age = int(input(\"Âge : \")), si le coureur tape trente, Python lui redemande son âge. » Explique pourquoi il se trompe.",
-            "attendu": "int() ne vérifie pas la saisie et ne redemande rien : il lit ce qu’on lui donne. trente n’a pas la forme d’un entier : int() s’arrête sur une ValueError, et le programme avec. Déduit de l’étape « Quand la conversion échoue »."
+            "erreurs": [],
+            "question": "Tu as rangé print(\"34\" + 1) en TypeError et print(int(\"41 ans\")) en ValueError. Explique ce qui les sépare.",
+            "attendu": "\"34\" + 1 : + n’existe pas entre une chaîne et un int, quel que soit le contenu : TypeError. int(\"41 ans\") : la conversion existe pour une chaîne, mais ce contenu n’a pas la forme d’un entier : ValueError. Déduit de l’étape « Quand la conversion échoue »."
           },
           {
             "id": "PR1-10:variante",
             "item": "PR1-10",
-            "erreurs": ["E3"],
-            "question": "Une collègue dit : « avec temps = float(input(\"Temps : \")), si on tape 4,5, float() remplace la virgule par un point. » Explique pourquoi elle se trompe.",
-            "attendu": "float() ne corrige pas la saisie : il lit un nombre écrit avec un point, ou il s’arrête. La virgule n’est pas lue : float(\"4,5\") donne une ValueError, et le programme s’arrête. Déduit de l’étape « Quand la conversion échoue »."
+            "erreurs": [],
+            "question": "Tu as rangé print(None + 1) en TypeError et print(float(\"4,5\")) en ValueError. Explique ce qui les sépare.",
+            "attendu": "None + 1 : + n’existe pas entre None et un int, quel que soit le contenu : TypeError. float(\"4,5\") : la conversion existe pour une chaîne, mais float() ne lit pas la virgule : ValueError. Déduit de l’étape « Quand la conversion échoue »."
           }
         ],
         "restitution": [
           {
             "id": "B22-R1",
             "erreurs": ["E1"],
-            "question": "(1) places = input(\"Places : \") (2) print(places + 1). Le bénévole tape 40. Un élève prévoit 41. Qu’affiche vraiment le terminal, et pourquoi ?",
+            "question": "Chaque numéro ouvre une ligne du fichier. (1) places = input(\"Places : \") (2) print(places + 1). Le bénévole tape 40. Un élève prévoit 41. Qu’affiche le terminal, et pourquoi ?",
             "attendu": "Une TypeError à la ligne 2. input() a rendu la chaîne \"40\", pas un nombre ; + n’existe pas entre une chaîne et un int. Il fallait convertir la saisie : places = int(input(\"Places : \")). Déduit de l’étape « Ce que tape l’utilisateur »."
           },
           {
             "id": "B22-R2",
             "erreurs": ["E2"],
-            "question": "print(\"2\" + \"2\", \"2\" * 2), où * est le signe de la multiplication et où print sépare ses valeurs par une espace. Qu’affiche cette ligne, et pourquoi pas 4 4 ?",
-            "attendu": "22 22. \"2\" est une chaîne : + colle deux chaînes, et une chaîne fois 2 est répétée. Le type des valeurs décide de ce que fait le signe. Déduit de l’étape « Le signe dépend du type »."
+            "question": "print(\"2\" + \"2\", \"2\" * 2), où * est le signe de la multiplication et où print sépare ses valeurs par une espace. Qu’affiche cette ligne ? Dis ce que fait chaque signe ici.",
+            "attendu": "22 22. \"2\" est une chaîne : + colle deux chaînes, et une chaîne fois 2 est répétée. Le type des valeurs décide de ce que fait le signe. Déduit de l’étape « Les deux clubs, relancés »."
           },
           {
             "id": "B22-R3",
             "erreurs": ["E3"],
-            "question": "(1) age = int(input(\"Âge : \")) (2) print(\"Merci\"). Le coureur tape douze. Qu’affiche le terminal après sa saisie, et peut-il retaper son âge ?",
+            "question": "Chaque numéro ouvre une ligne du fichier. (1) age = int(input(\"Âge : \")) (2) print(\"Merci\"). Le coureur tape douze. Qu’affiche le terminal après sa saisie, et peut-il retaper son âge ?",
             "attendu": "Une ValueError à la ligne 1, et Merci ne s’affiche pas. douze n’a pas la forme d’un entier : int() ne vérifie ni ne redemande, il s’arrête, et le programme avec. Pour retaper, il faut relancer le programme. Déduit de l’étape « Quand la conversion échoue »."
           },
           {
             "id": "B22-R4",
             "erreurs": ["E4"],
-            "question": "(1) cle = 7 (2) cle = \"sept\" (3) print(type(cle)). Qu’affiche la ligne (3), et qu’est-ce qui décide du type de cle ?",
+            "question": "Chaque numéro ouvre une ligne du fichier. (1) cle = 7 (2) cle = \"sept\" (3) print(type(cle)). Qu’affiche la ligne (3), et qu’est-ce qui décide du type de cle ?",
             "attendu": "<class 'str'>. Le type est porté par la valeur : cle prend le type de la valeur rangée à sa dernière affectation, la chaîne \"sept\" de la ligne (2). Déduit de l’étape « Vrai, faux, rien »."
           },
           {
             "id": "B22-R5",
             "erreurs": ["E5"],
-            "question": "Le trésorier additionne 0.1 et 0.2 euro avec Python et voit 0.30000000000000004. Il croit à un bug. Que lui dis-tu, et comment compter l’argent ?",
-            "attendu": "Ce n’est pas un bug : un float est une valeur approchée. 0,1 n’a pas d’écriture exacte en binaire avec un nombre limité de bits ; Python garde la valeur la plus proche, et l’écart se voit après l’addition. Pour de l’argent, on compte en centimes entiers : 10 + 20 font exactement 30. Déduit de l’étape « Entiers et nombres à virgule »."
+            "question": "Le trésorier tape print(1.1 + 2.2) pour deux frais en euros et lit 3.3000000000000003. D’où vient l’écart, et comment compter l’argent ?",
+            "attendu": "Un float est une valeur approchée : 1,1 et 2,2 n’ont pas d’écriture exacte en binaire avec un nombre limité de bits ; Python garde la valeur la plus proche, et l’écart se voit après l’addition. Pour de l’argent, on compte en centimes entiers : 110 + 220 font exactement 330. Déduit de l’étape « Entiers et nombres à virgule »."
           },
           {
             "id": "B22-R6",
             "erreurs": [],
-            "question": "(1) a = input(\"A : \") (2) b = int(input(\"B : \")) (3) print(a * b), où * est le signe de la multiplication. On tape 3, puis 2. Qu’affiche la ligne (3) ? Et si l’on tape 3, puis deux ?",
-            "attendu": "Avec 3 et 2 : 33. a est la chaîne \"3\", non convertie ; b est l’entier 2 ; une chaîne fois un entier est répétée. Avec deux : une ValueError à la ligne 2, car deux n’a pas la forme d’un entier ; la ligne 3 ne s’exécute pas. Déduit de l’étape « Convertir »."
+            "question": "Chaque numéro ouvre une ligne du fichier. (1) a = input(\"A : \") (2) b = int(input(\"B : \")) (3) print(a * b), où * est le signe de la multiplication. On tape 3, puis 2. Qu’affiche la ligne (3) ? Et si l’on tape 3, puis deux ?",
+            "attendu": "Avec 3 et 2 : 33. a est la chaîne \"3\", non convertie ; b est l’entier 2 ; une chaîne fois un entier est répétée. Avec deux : une ValueError à la ligne 2, car deux n’a pas la forme d’un entier ; la ligne 3 ne s’exécute pas. Déduit des étapes « Convertir » et « Quand la conversion échoue »."
           }
         ],
         "rappel": [
@@ -5865,8 +5922,8 @@ Bouteilles par coureur : 2
           {
             "id": "B22-Q4",
             "erreurs": [],
-            "question": "Quel type donnes-tu au nombre de coureurs inscrits, et au code postal du club ? Dis ce qui décide.",
-            "attendu": "Le nombre de coureurs se compte : int. Le code postal ne se calcule jamais : str, qui garde aussi son 0 de tête. Déduit de l’étape « Vrai, faux, rien »."
+            "question": "Sur sa fiche, la puce de chronométrage d’un coureur porte le numéro 00815. Quel type lui donnes-tu, et pourquoi ?",
+            "attendu": "str : ce numéro ne se calcule jamais, et en int il perdrait ses zéros de tête (int(\"00815\") rend 815). Déduit de l’étape « Vrai, faux, rien »."
           },
           {
             "id": "B22-Q5",
@@ -5895,7 +5952,7 @@ Bouteilles par coureur : 2
           {
             "id": "B22-Q9",
             "erreurs": [],
-            "question": "\"Âge : \" + 30 et int(\"trente\") arrêtent tous deux Python. Quel type d’erreur donne chacun, et pourquoi pas le même ?",
+            "question": "\"Âge : \" + 30 et int(\"trente\") arrêtent tous deux Python. Quel type d’erreur donne chacun ? Qu’est-ce qui en décide ?",
             "attendu": "\"Âge : \" + 30 : une TypeError, + n’existe pas entre une chaîne et un int, quel que soit le contenu. int(\"trente\") : une ValueError, la conversion existe pour une chaîne, mais ce contenu n’a pas la forme d’un entier. Déduit de l’étape « Quand la conversion échoue »."
           }
         ],
@@ -5912,35 +5969,35 @@ Bouteilles par coureur : 2
             "type": "explication",
             "erreurs": ["E2"],
             "consigne": "Une collègue s’étonne que \"10\" + \"5\" donne 105, et pas 15. Explique.",
-            "attendu": "\"10\" et \"5\" sont deux chaînes, entre guillemets ; entre deux chaînes, + les colle bout à bout. Le type des valeurs décide de ce que fait le signe : pour 15, il faut deux nombres. Déduit de l’étape « Le signe dépend du type »."
+            "attendu": "\"10\" et \"5\" sont deux chaînes, entre guillemets ; entre deux chaînes, + les colle bout à bout. Le type des valeurs décide de ce que fait le signe : pour 15, il faut deux nombres. Déduit de l’étape « Les deux clubs, relancés »."
           },
           {
             "id": "B22-C3",
             "type": "explication",
             "erreurs": ["E3"],
-            "consigne": "Un élève compte sur int(input()) pour refuser une saisie à lettres et redemander. Explique ce qui se passe quand le coureur tape abc.",
-            "attendu": "int() ne vérifie ni ne redemande : il lit ce qu’on lui donne. abc n’a pas la forme d’un entier : int() s’arrête sur une ValueError, et le programme avec. Déduit de l’étape « Quand la conversion échoue »."
+            "consigne": "Un élève dit : « si le coureur tape 3O, avec la lettre O à la place du zéro, age = int(input(\"Âge : \")) lui fera retaper son âge. » Explique ce qui se passe.",
+            "attendu": "Une ValueError à cette ligne : 3O n’a pas la forme d’un entier. int() ne vérifie pas la saisie et ne redemande rien : il lit ce qu’on lui donne, ou il s’arrête, et le programme avec. Déduit de l’étape « Quand la conversion échoue »."
           },
           {
             "id": "B22-C4",
             "type": "explication",
             "erreurs": ["E4"],
-            "consigne": "Un collègue dit : « en Python, une variable n’a pas de type, puisqu’on n’en écrit jamais. » Explique.",
-            "attendu": "Chaque valeur a un type, que type() affiche ; on ne l’écrit pas, parce que c’est la valeur qui le porte. Une variable prend le type de la valeur rangée à sa dernière affectation, et en change si on lui range une valeur d’un autre type. Déduit de l’étape « Vrai, faux, rien »."
+            "consigne": "Chaque numéro ouvre une ligne du fichier. Un collègue dit : « en Python, une variable n’a pas de type : la preuve, (1) code = 7 (2) code = 7.5 passent sans message. » Qu’afficherait (3) print(type(code)), et pourquoi ?",
+            "attendu": "<class 'float'>. Chaque valeur a un type : 7 est un int, 7.5 un float. On ne l’écrit pas, parce que c’est la valeur qui le porte ; code prend le type de la valeur rangée à sa dernière affectation, et en change à la réaffectation. Déduit des étapes « Nombres et textes » et « Vrai, faux, rien »."
           },
           {
             "id": "B22-C5",
             "type": "explication",
             "erreurs": ["E5"],
-            "consigne": "Un élève additionne 0.1 et 0.2 dans l’interpréteur et s’étonne de ce qui s’affiche. Explique, et dis comment compter des euros.",
-            "attendu": "Un float est une valeur approchée : 0,1 n’a pas d’écriture exacte en binaire avec un nombre limité de bits, et la somme affiche 0.30000000000000004. Pour des euros, on compte en centimes entiers. Déduit de l’étape « Entiers et nombres à virgule »."
+            "consigne": "Un élève tape print(0.6 + 0.3) et lit 0.8999999999999999. Explique-lui ce qu’il voit, et dis comment compter des euros.",
+            "attendu": "Un float est une valeur approchée : 0,6 et 0,3 n’ont pas d’écriture exacte en binaire avec un nombre limité de bits ; Python garde la valeur la plus proche, et la somme s’affiche 0.8999999999999999. Pour des euros, on compte en centimes entiers. Déduit de l’étape « Entiers et nombres à virgule »."
           },
           {
             "id": "B22-X1",
             "type": "tache",
             "erreurs": [],
             "consigne": "Écris ce qu’affiche print(\"4\" * 3), où * est le signe de la multiplication.",
-            "attendu": "444 : une chaîne fois un entier est répétée. Déduit de l’étape « Le signe dépend du type ».",
+            "attendu": "444 : une chaîne fois un entier est répétée. Déduit de l’étape « Les deux clubs, relancés ».",
             "verification": {
               "mode": "exacte",
               "reponses": ["444"]
@@ -5994,16 +6051,16 @@ Bouteilles par coureur : 2
             "type": "transfert",
             "forme": "hors_champ",
             "erreurs": [],
-            "consigne": "bool est le nom du type de True et de False. Ce qu’il fait quand on l’appelle comme une conversion, bool(\"False\"), n’est pas montré ici. Que peux-tu dire de la valeur \"False\", et que ne peux-tu pas dire sans le lancer ?",
-            "attendu": "\"False\" est entre guillemets : c’est une chaîne, pas le booléen False. Ce que bool() fait d’une chaîne n’a pas été vu : je ne peux pas dire, sans le lancer, s’il donne True ou False. Déduit de l’étape « Vrai, faux, rien »."
+            "consigne": "Chaque numéro ouvre une ligne du fichier. (1) paye = bool(\"False\") (2) print(paye). bool est le nom du type de True et de False ; ce programme ne dit pas ce que fait bool() d’une chaîne. Que peux-tu dire de la valeur \"False\" donnée à bool(), et que ne peux-tu pas dire sans le lancer ?",
+            "attendu": "\"False\" est entre guillemets : c’est une chaîne de cinq caractères, pas le booléen False. Ce que bool() fait d’une chaîne, je ne le sais pas : je ne peux pas dire, sans le lancer, si la ligne (2) affiche True ou False. Déduit de l’étape « Vrai, faux, rien »."
           },
           {
             "id": "B22-T4",
             "type": "transfert",
             "forme": "trouver_erreur",
             "erreurs": [],
-            "consigne": "(1) prix = input(\"Prix : \") (2) frais = 2 (3) print(prix + frais). Le bénévole tape 15 ; le terminal montre une TypeError à la ligne 3. Quelle ligne corriges-tu, et comment ?",
-            "attendu": "La ligne (1) : la saisie n’est pas convertie, prix est la chaîne \"15\", et + n’existe pas entre une chaîne et un int. On écrit prix = int(input(\"Prix : \")) ; la ligne 3 affiche alors 17. Corriger la ligne 3 en int(prix) + frais marche aussi. Déduit de l’étape « Le signe dépend du type »."
+            "consigne": "Chaque numéro ouvre une ligne du fichier. (1) prix = input(\"Prix : \") (2) frais = 2 (3) print(prix + frais). Le bénévole tape 15 ; le terminal montre une TypeError à la ligne 3. Quelle ligne corriges-tu, et comment ?",
+            "attendu": "La ligne (1) : la saisie n’est pas convertie, prix est la chaîne \"15\", et + n’existe pas entre une chaîne et un int. On écrit prix = int(input(\"Prix : \")) ; la ligne 3 affiche alors 17. Corriger la ligne 3 en int(prix) + frais marche aussi. Déduit de l’étape « Les deux clubs, relancés »."
           }
         ],
         "pratique": [
@@ -6068,12 +6125,12 @@ Bouteilles par coureur : 2
           {
             "id": "B22-K2",
             "recto": "Qu’affiche print(\"ab\" + \"cd\") ?",
-            "verso": "abcd : + colle deux chaînes bout à bout. Déduit de l’étape « Le signe dépend du type »."
+            "verso": "abcd : + colle deux chaînes bout à bout. Déduit de l’étape « Les deux clubs, relancés »."
           },
           {
             "id": "B22-K3",
             "recto": "Qu’affiche print(\"ha\" * 3), où * est le signe de la multiplication ?",
-            "verso": "hahaha : une chaîne fois un entier est répétée. Déduit de l’étape « Le signe dépend du type »."
+            "verso": "hahaha : une chaîne fois un entier est répétée. Déduit de l’étape « Les deux clubs, relancés »."
           },
           {
             "id": "B22-K4",
@@ -6102,7 +6159,7 @@ Bouteilles par coureur : 2
           },
           {
             "id": "B22-K9",
-            "recto": "(1) passage = None (2) print(passage + 1). Que se passe-t-il à la ligne (2) ?",
+            "recto": "Chaque numéro ouvre une ligne du fichier. (1) passage = None (2) print(passage + 1). Que se passe-t-il à la ligne (2) ?",
             "verso": "Une TypeError : None dit « pas encore de valeur », et l’addition n’existe pas entre None et un nombre. Déduit de l’étape « Vrai, faux, rien »."
           },
           {
@@ -6304,7 +6361,7 @@ Bouteilles par coureur : 2
             "id": "L5",
             "de": "N1",
             "vers": "N8",
-            "type": "cause",
+            "type": "condition",
             "montree": "ET5",
             "questions": ["B22-R4", "B22-C4"]
           },
