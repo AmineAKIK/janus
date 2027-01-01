@@ -2601,7 +2601,7 @@ True</pre>
           </ul>
         </div>
       </div>
-      <div data-ecran="Trois places">
+      <div data-ecran="Les places libres">
         <p class="accroche">
           La voiture a 3 places libres. Un bénévole veut en annoncer 4, et ajoute une ligne au
           programme.
@@ -2735,9 +2735,9 @@ True</pre>
           data-widget="choix"
           data-id="inscrits-neuf"
           data-reponse="neuf"
-          data-aide1="À la ligne (2), le second signe compare-t-il, ou range-t-il ?"
-          data-aide2="Sous quels noms la ligne (2) range-t-elle sa valeur ?"
-          data-explication="9 : la ligne (2) range 9 sous inscrits et sous complet, sans rien comparer et sans message."
+          data-aide1="À la ligne 2, le second signe compare-t-il, ou range-t-il ?"
+          data-aide2="Sous quels noms la ligne 2 range-t-elle sa valeur ?"
+          data-explication="9 : la ligne 2 range 9 sous inscrits et sous complet, sans rien comparer et sans message."
           data-variante-enonce="(1) n = 8 (2) pair = n % 2 = 0 (3) print(pair). Que montre le terminal ?"
           data-variante-reponse="erreur"
           data-variante-options="vrai=True|zero=0|erreur=Une SyntaxError, et rien d’autre"
@@ -2747,15 +2747,15 @@ True</pre>
           data-variante-aide2="Est-ce un nom, ou un calcul ?"
           data-variante-explication="Une SyntaxError à la ligne (2) : n % 2 est un calcul, rien ne se range dessous. Aucune ligne n’est exécutée."
         >
-          <p class="q">
-            (1) <span class="mono">inscrits = 12</span> (2)
-            <span class="mono">complet = inscrits = 9</span> (3)
-            <span class="mono">print(inscrits)</span>. Que montre le terminal ?
-          </p>
+          <pre class="listing">
+1  inscrits = 12
+2  complet = inscrits = 9
+3  print(inscrits)</pre>
+          <p class="q">Que montre le terminal ?</p>
           <ul class="options">
             <li
               data-option="douze"
-              data-retour="À la ligne (2), combien de signes = séparent inscrits et 9 ?"
+              data-retour="À la ligne 2, combien de signes = séparent inscrits et 9 ?"
               data-erreur="E1"
             >
               12
@@ -2883,8 +2883,8 @@ False</pre>
         <p>
           <strong>Un texte et un nombre ne sont jamais égaux</strong>, et
           <span class="mono">==</span> répond <span class="mono">False</span>
-          <strong>en silence</strong>, sans message. Inès est refusée, et rien ne dit pourquoi : une
-          erreur de logique.
+          <strong>en silence</strong>, sans message. Inès a bien 19 ans, le programme répond non, et
+          rien ne dit pourquoi : une erreur de logique.
         </p>
         <p>
           Dire qui est le plus grand est une autre affaire. Lina ajoute une ligne 3,
@@ -3491,6 +3491,13 @@ True</pre>
           ><span class="fleche">puis or, qui demande au moins un côté vrai</span
           ><span class="boite">True, une seule réponse</span>
         </div>
+        <p>
+          L’ordre explique aussi la ligne du car, <span class="mono">parking == 1 or 2</span>. La
+          comparaison est au rang 3, <span class="mono">or</span> au rang 6 : Python calcule
+          <span class="mono">parking == 1</span>, puis <span class="mono">or</span> ne trouve à sa
+          droite que 2. Il faut donc une comparaison complète de chaque côté :
+          <span class="mono">parking == 1 or parking == 2</span>.
+        </p>
       </div>
       <div data-ecran="Ce que not renverse">
         <p class="accroche">
@@ -3787,8 +3794,9 @@ False</pre>
           </tbody>
         </table>
         <p>
-          Le tableau se lit dans les deux sens. <span class="mono">not age &gt;= 18</span> donne la
-          même réponse que <span class="mono">age &lt; 18</span> ; la seconde se lit mieux.
+          Le tableau se lit dans les deux sens. <span class="mono">not age &gt;= 18</span> (Python
+          compare d’abord, puis renverse) donne la même réponse que
+          <span class="mono">age &lt; 18</span> ; la seconde se lit mieux.
         </p>
         <div
           class="ex"
@@ -4246,7 +4254,7 @@ print(f"Peut conduire : {peut_conduire}")</pre>
       <div data-ecran="Lancer, puis tester">
         <p class="discret">Tu es ici : conducteurs.py est écrit et enregistré, pas encore lancé.</p>
         <p>
-          Écris la ligne que tu attends pour Mehdi, puis tape
+          Mehdi a 18 ans et son permis. Écris la ligne que tu attends, puis tape
           <span class="mono">python3 conducteurs.py</span> dans le terminal intégré, et compare.
         </p>
         <div
@@ -4437,11 +4445,11 @@ print(est_membre or est_invite and a_permis)</pre>
           <span class="mono">False</span>.
         </p>
       </div>
-      <div data-ecran="Les canoës de Yanis">
+      <div data-ecran="Les canoës du lac">
         <p class="accroche">
-          Yanis garde les canoës du lac : il en a 6, dont 5 déjà loués. Il sert un groupe s’il
-          compte un adulte ou un moniteur, et s’il reste au moins 2 canoës. Le groupe qui arrive
-          compte un adulte, et pas de moniteur.
+          Au bord du lac, un gardien loue des canoës : il en a 6, dont 5 déjà loués. Il sert un
+          groupe s’il compte un adulte ou un moniteur, et s’il reste au moins 2 canoës. Le groupe
+          qui arrive compte un adulte, et pas de moniteur.
         </p>
         <pre class="listing">
 1  canoes = 6
@@ -4469,7 +4477,7 @@ print(est_membre or est_invite and a_permis)</pre>
           data-id="f1"
           data-cas="Un adulte et pas de moniteur, 6 canoës dont 5 loués, il en faut 2. Python met les valeurs à la place des noms : (True or False) and 6 - 5 &gt;= 2. Les parenthèses d’abord : True or False vaut True. Puis le calcul, 6 - 5, qui vaut 1, et la comparaison, 1 &gt;= 2, qui vaut False. Il reste True and False. and demande que les deux côtés soient vrais, et l’un est faux : le terminal affiche False. Faire passer and avant la parenthèse, comparer 5 à 2 avant de soustraire, ou annoncer un nombre comme résultat, est une erreur."
         >
-          <p class="q">Écris, case par case, le chemin de la règle de Yanis jusqu’au terminal.</p>
+          <p class="q">Écris, case par case, le chemin de la règle du gardien jusqu’au terminal.</p>
           <ol class="depart" hidden>
             <li class="boite" data-pose>
               Un adulte, pas de moniteur ; 6 canoës, 5 loués ; il en faut 2
@@ -4486,7 +4494,7 @@ print(est_membre or est_invite and a_permis)</pre>
           <div class="modele" hidden>
             <div
               class="chaine"
-              data-lecture="Le chemin de la règle de Yanis. Un adulte, pas de moniteur, 6 canoës, 5 loués, il en faut 2. Les valeurs rangées sous chaque nom. Entre parenthèses, True or False ; puis and, 6 moins 5, supérieur ou égal à 2. Les parenthèses, vraies ; puis le calcul, 1 ; puis la comparaison, 1 supérieur ou égal à 2, fausse. True and False. and demande deux côtés vrais, et l’un est faux. Le terminal affiche False."
+              data-lecture="Le chemin de la règle du gardien. Un adulte, pas de moniteur, 6 canoës, 5 loués, il en faut 2. Les valeurs rangées sous chaque nom. Entre parenthèses, True or False ; puis and, 6 moins 5, supérieur ou égal à 2. Les parenthèses, vraies ; puis le calcul, 1 ; puis la comparaison, 1 supérieur ou égal à 2, fausse. True and False. and demande deux côtés vrais, et l’un est faux. Le terminal affiche False."
             >
               <span class="boite"
                 >Un adulte, pas de moniteur ; 6 canoës, 5 loués ; il en faut 2</span
@@ -5872,7 +5880,7 @@ print(est_membre or est_invite and a_permis)</pre>
           dix-sept exercices d’ET4 à ET9 ont chacun leur autre cas. Les trois essais du prétest (p1
           pour E2, p2 pour E4, p3 pour E5) sont repris à la fin de l’écran qui en donne l’idée,
           seulement si l’essai était faux. Le pari porte sur E3 ; E1 est tenté par la prédiction de
-          « Trois places ».
+          « Les places libres ».
         </li>
         <li>
           Chaque valeur, chaque sortie et chaque message montrés ont été exécutés avec python3
@@ -6087,8 +6095,8 @@ print(est_membre or est_invite and a_permis)</pre>
           {
             "id": "B24-R1",
             "erreurs": ["E1"],
-            "question": "(1) stock = 20 (2) stock == 5 (3) print(stock). Qu’affiche ce programme ? Quelle ligne aurait donné 5 à stock ? Chaque numéro ouvre une ligne du fichier.",
-            "attendu": "20, sans aucun message : la ligne (2) compare, elle ne range rien, et sa réponse est perdue. Il fallait stock = 5. Déduit de l’étape « Vrai ou faux »."
+            "question": "Chaque numéro ouvre une ligne du fichier : (1) stock = 20 (2) stock == 5 (3) print(stock). Qu’affiche ce programme ? Dis ce que fait la ligne (2).",
+            "attendu": "20. La ligne (2) demande si stock vaut 5, obtient False, et ne range rien : stock désigne toujours 20. Déduit de l’étape « Vrai ou faux »."
           },
           {
             "id": "B24-R2",
@@ -6283,7 +6291,7 @@ print(est_membre or est_invite and a_permis)</pre>
             "id": "B24-T3",
             "type": "transfert",
             "forme": "trouver_erreur",
-            "erreurs": [],
+            "erreurs": ["E3"],
             "consigne": "Un magasin veut savoir si jour vaut \"samedi\" ou \"dimanche\". Il écrit print(jour == \"samedi\" or \"dimanche\") et, un lundi, lit dimanche au lieu de False. Trouve l’erreur, et corrige la ligne.",
             "attendu": "Le côté droit de or n’est pas une question : c’est le texte \"dimanche\", tout seul. On écrit print(jour == \"samedi\" or jour == \"dimanche\"). Déduit de l’étape « Plusieurs conditions à la fois »."
           },
@@ -10424,7 +10432,7 @@ print(est_membre or est_invite and a_permis)</pre>
                     (fausse.li.dataset.court || fausse.texte) +
                     ' », ' +
                     essai.cas +
-                    ' : mets ces valeurs à la place des noms, puis suis l’ordre des calculs.',
+                    ' : mets ces valeurs à la place des noms, puis suis l’ordre de Python.',
                 }
               : prevue(fausse.li, norme(brut), norme) ||
                 (ecart(fausse) ? { m: ecart(fausse) } : null) ||
@@ -10975,7 +10983,7 @@ print(est_membre or est_invite and a_permis)</pre>
           signe: 'Que demande ce signe, lu en français ?',
           type: 'Deux nombres, deux textes, ou un de chaque ? Comment Python les compare-t-il ?',
           deux: 'Que vaut chaque côté ? Puis, que demande le mot du milieu ?',
-          rang: 'D’après l’ordre des calculs, que fait Python en premier, et en dernier ?',
+          rang: 'D’après l’ordre de Python, que fait Python en premier, et en dernier ?',
         }
         /** Les trois familles d'une série : les sortes de chacune, et combien on en tire. */
         const FAMILLES = [
