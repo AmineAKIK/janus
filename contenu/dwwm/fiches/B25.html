@@ -2198,6 +2198,11 @@
         width: 100%;
         margin-top: var(--espacement-8);
       }
+      /* Une solution en quatre tiroirs : la ligne longue défile, et garde son retrait. */
+      [data-cran='4'] pre {
+        overflow-x: auto;
+        white-space: pre;
+      }
       .essais .cas-dits,
       .a-sorte .cas-dits {
         width: 100%;
@@ -2682,12 +2687,12 @@ Bonne baignade</pre>
         </p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : age = 3 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, quatre espaces : print("Brassards à l&apos;accueil") . Ligne 5, au bord : print("Bonne baignade") .'
+          data-lecture='Ligne 1, au bord : age = 3 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, quatre espaces : print("Brassards au guichet") . Ligne 5, au bord : print("Bonne baignade") .'
         >
 1  age = 3
 2  if age &lt; 4:
 3  <i hidden>····</i>    print("Entrée gratuite")
-4  <i hidden>····</i>    print("Brassards à l'accueil")
+4  <i hidden>····</i>    print("Brassards au guichet")
 5  print("Bonne baignade")</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -2732,13 +2737,13 @@ Bonne baignade</pre>
         >
           <pre
             class="listing"
-            data-lecture='Ligne 1, au bord : retard = 0 . Ligne 2, au bord : print("Bonjour") . Ligne 3, au bord : if retard &gt; 0: . Ligne 4, quatre espaces : print("En retard") . Ligne 5, quatre espaces : print("Passe à l&apos;accueil") . Ligne 6, au bord : print("Vestiaires au fond") . Ligne 7, au bord : print("Bon bain") .'
+            data-lecture='Ligne 1, au bord : retard = 0 . Ligne 2, au bord : print("Bonjour") . Ligne 3, au bord : if retard &gt; 0: . Ligne 4, quatre espaces : print("En retard") . Ligne 5, quatre espaces : print("Va au guichet") . Ligne 6, au bord : print("Vestiaires au fond") . Ligne 7, au bord : print("Bon bain") .'
           >
 1  retard = 0
 2  print("Bonjour")
 3  if retard &gt; 0:
 4  <i hidden>····</i>    print("En retard")
-5  <i hidden>····</i>    print("Passe à l'accueil")
+5  <i hidden>····</i>    print("Va au guichet")
 6  print("Vestiaires au fond")
 7  print("Bon bain")</pre>
           <p class="q">Dans ce programme, quelles lignes dépendent de la condition ?</p>
@@ -2875,25 +2880,25 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         <p>La première copie affiche <span class="mono">Bonne baignade</span> :</p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : age = 30 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, quatre espaces : print("Brassards à l&apos;accueil") . Ligne 5, au bord : print("Bonne baignade") .'
+          data-lecture='Ligne 1, au bord : age = 30 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, quatre espaces : print("Brassards au guichet") . Ligne 5, au bord : print("Bonne baignade") .'
         >
 1  age = 30
 2  if age &lt; 4:
 3  <i hidden>····</i>    print("Entrée gratuite")
-4  <i hidden>····</i>    print("Brassards à l'accueil")
+4  <i hidden>····</i>    print("Brassards au guichet")
 5  print("Bonne baignade")</pre>
         <p>
-          La seconde affiche <span class="mono">Brassards à l'accueil</span>, puis
+          La seconde affiche <span class="mono">Brassards au guichet</span>, puis
           <span class="mono">Bonne baignade</span> :
         </p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : age = 30 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, au bord : print("Brassards à l&apos;accueil") . Ligne 5, au bord : print("Bonne baignade") .'
+          data-lecture='Ligne 1, au bord : age = 30 . Ligne 2, au bord : if age &lt; 4: . Ligne 3, quatre espaces : print("Entrée gratuite") . Ligne 4, au bord : print("Brassards au guichet") . Ligne 5, au bord : print("Bonne baignade") .'
         >
 1  age = 30
 2  if age &lt; 4:
 3  <i hidden>····</i>    print("Entrée gratuite")
-4  print("Brassards à l'accueil")
+4  print("Brassards au guichet")
 5  print("Bonne baignade")</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -3227,8 +3232,8 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         <p>
           <span class="mono">if</span>, <span class="mono">elif</span> et
           <span class="mono">else</span> mis à la suite forment une <strong>chaîne</strong>, un
-          autre sens du mot que la chaîne de caractères. Python la parcourt toujours de la même
-          façon :
+          autre sens du mot que la chaîne de caractères, qui est un texte. Python la parcourt
+          toujours de la même façon :
         </p>
         <ol>
           <li>il teste les conditions de haut en bas ;</li>
@@ -3459,12 +3464,12 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
           data-aide1="Traduis les mots un par un, avec les trois règles du dessus."
           data-aide2="Une ligne qui ouvre un bloc finit par un deux-points ; une ligne du bloc commence par quatre espaces."
           data-explication="Chaque en-tête finit par un deux-points, chaque ligne de son bloc a quatre espaces, et FIN SI disparaît."
-          data-variante-enonce="Un club choisit qui entraîne un nageur, selon son nombre de séances. Traduis chaque ligne en Python, avec quatre espaces pour chaque retrait."
-          data-variante-elements='a~SI seances &lt; 5 ALORS|b~····coach ← "Inès"|c~SINON SI seances = 5 ALORS|d~SINON'
-          data-variante-codes='a=if seances &lt; 5:|b=····coach = "Inès"|c=elif seances == 5:|d=else:'
+          data-variante-enonce="Un club range chaque nageur dans un groupe, selon son nombre de séances. Traduis chaque ligne en Python, avec quatre espaces pour chaque retrait."
+          data-variante-elements='a~SI seances &lt; 5 ALORS|b~····groupe ← "A"|c~SINON SI seances = 5 ALORS|d~SINON'
+          data-variante-codes='a=if seances &lt; 5:|b=····groupe = "A"|c=elif seances == 5:|d=else:'
           data-variante-prevues="c=elif seances &gt;= 5 and seances == 5:"
           data-variante-retour-e4="pour arriver à cette ligne, que valait déjà la condition du dessus ? Et que dit le pseudo-code ?"
-          data-variante-reponse='(1) if seances &lt; 5: (2) ····coach = "Inès" (3) elif seances == 5: (4) else:'
+          data-variante-reponse='(1) if seances &lt; 5: (2) ····groupe = "A" (3) elif seances == 5: (4) else:'
           data-variante-aide1="Traduis les mots un par un : lequel change, lequel disparaît ?"
           data-variante-aide2="Par quel signe finit une ligne qui ouvre un bloc ? Par quoi commence une ligne du bloc ?"
           data-variante-explication="if, elif et else au même niveau, chacun avec son deux-points ; la ligne du bloc en retrait ; et le = qui compare devient ==."
@@ -3926,7 +3931,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         </p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : age = 6 . Ligne 2, au bord : taille = 150 . Ligne 3, au bord : if age &gt;= 8: . Ligne 4, quatre espaces : if taille &gt;= 140: . Ligne 5, huit espaces : print("Départ seul") . Ligne 6, quatre espaces : else: . Ligne 7, huit espaces : print("Départ accompagné") . Ligne 8, au bord : print("Bonne glisse") .'
+          data-lecture='Ligne 1, au bord : age = 6 . Ligne 2, au bord : taille = 150 . Ligne 3, au bord : if age &gt;= 8: . Ligne 4, quatre espaces : if taille &gt;= 140: . Ligne 5, huit espaces : print("Départ seul") . Ligne 6, quatre espaces : else: . Ligne 7, huit espaces : print("Départ à deux") . Ligne 8, au bord : print("Bonne glisse") .'
         >
 1  age = 6
 2  taille = 150
@@ -3934,7 +3939,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
 4  <i hidden>····</i>    if taille &gt;= 140:
 5  <i hidden>········</i>        print("Départ seul")
 6  <i hidden>····</i>    else:
-7  <i hidden>········</i>        print("Départ accompagné")
+7  <i hidden>········</i>        print("Départ à deux")
 8  print("Bonne glisse")</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -3971,7 +3976,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
               data-option="accompagne"
               data-retour="Dans le bloc de quelle ligne le else est-il écrit ?"
             >
-              Départ accompagné, puis Bonne glisse
+              Départ à deux, puis Bonne glisse
             </li>
             <li data-option="bonne">Bonne glisse</li>
           </ul>
@@ -4024,7 +4029,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         </p>
         <p>
           Au toboggan, ouvert dès 8 ans, la taille de 140 centimètres avait son propre
-          <span class="mono">else</span>, « Départ accompagné ». Là, on garde les deux
+          <span class="mono">else</span>, « Départ à deux ». Là, on garde les deux
           <span class="mono">if</span> : les réunir ferait descendre accompagnés des enfants de 6
           ans.
         </p>
@@ -4056,13 +4061,13 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         >
           <pre
             class="listing"
-            data-lecture='Ligne 1, au bord : places = 2 . Ligne 2, au bord : paye = True . Ligne 3, au bord : if places &gt; 0: . Ligne 4, quatre espaces : if paye: . Ligne 5, huit espaces : print("Entrée validée") .'
+            data-lecture='Ligne 1, au bord : places = 2 . Ligne 2, au bord : paye = True . Ligne 3, au bord : if places &gt; 0: . Ligne 4, quatre espaces : if paye: . Ligne 5, huit espaces : print("Entrée OK") .'
           >
 1  places = 2
 2  paye = True
 3  if places &gt; 0:
 4  <i hidden>····</i>    if paye:
-5  <i hidden>········</i>        print("Entrée validée")</pre>
+5  <i hidden>········</i>        print("Entrée OK")</pre>
           <p class="q">Réécris ces deux en-têtes en un seul <span class="mono">if</span>.</p>
         </div>
       </div>
@@ -4125,13 +4130,13 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         >
           <pre
             class="listing"
-            data-lecture='Ligne 1, au bord : soleil = True . Ligne 2, au bord : vent = 30 . Ligne 3, au bord : if soleil: . Ligne 4, quatre espaces : if vent &gt; 50: . Ligne 5, huit espaces : print("Parasols fermés") . Ligne 6, au bord : else: . Ligne 7, quatre espaces : print("Salle couverte") .'
+            data-lecture='Ligne 1, au bord : soleil = True . Ligne 2, au bord : vent = 30 . Ligne 3, au bord : if soleil: . Ligne 4, quatre espaces : if vent &gt; 50: . Ligne 5, huit espaces : print("Vent fort") . Ligne 6, au bord : else: . Ligne 7, quatre espaces : print("Salle couverte") .'
           >
 1  soleil = True
 2  vent = 30
 3  if soleil:
 4  <i hidden>····</i>    if vent &gt; 50:
-5  <i hidden>········</i>        print("Parasols fermés")
+5  <i hidden>········</i>        print("Vent fort")
 6  else:
 7  <i hidden>····</i>    print("Salle couverte")</pre>
           <p class="q">Qu’affiche ce programme ?</p>
@@ -4143,7 +4148,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
             >
               Salle couverte
             </li>
-            <li data-option="parasols" data-retour="Que vaut 30 &gt; 50 ?">Parasols fermés</li>
+            <li data-option="parasols" data-retour="Que vaut 30 &gt; 50 ?">Vent fort</li>
           </ul>
         </div>
       </div>
@@ -4157,14 +4162,14 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         </p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : choix = input("Ton choix : ") . Ligne 2, au bord : match choix: . Ligne 3, quatre espaces : case "1": . Ligne 4, huit espaces : print("Entrée simple") . Ligne 5, quatre espaces : case "2": . Ligne 6, huit espaces : print("Carte de 10 entrées") . Ligne 7, quatre espaces : case _: . Ligne 8, huit espaces : print("Choix inconnu") .'
+          data-lecture='Ligne 1, au bord : choix = input("Ton choix : ") . Ligne 2, au bord : match choix: . Ligne 3, quatre espaces : case "1": . Ligne 4, huit espaces : print("Entrée simple") . Ligne 5, quatre espaces : case "2": . Ligne 6, huit espaces : print("Carte 10 entrées") . Ligne 7, quatre espaces : case _: . Ligne 8, huit espaces : print("Choix inconnu") .'
         >
 1  choix = input("Ton choix : ")
 2  match choix:
 3  <i hidden>····</i>    case "1":
 4  <i hidden>········</i>        print("Entrée simple")
 5  <i hidden>····</i>    case "2":
-6  <i hidden>········</i>        print("Carte de 10 entrées")
+6  <i hidden>········</i>        print("Carte 10 entrées")
 7  <i hidden>····</i>    case _:
 8  <i hidden>········</i>        print("Choix inconnu")</pre>
         <div class="cadre pour-lire">
@@ -4190,12 +4195,12 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
         </p>
         <pre
           class="listing"
-          data-lecture='Ligne 1, au bord : if choix == "1": . Ligne 2, quatre espaces : print("Entrée simple") . Ligne 3, au bord : elif choix == "2": . Ligne 4, quatre espaces : print("Carte de 10 entrées") . Ligne 5, au bord : else: . Ligne 6, quatre espaces : print("Choix inconnu") .'
+          data-lecture='Ligne 1, au bord : if choix == "1": . Ligne 2, quatre espaces : print("Entrée simple") . Ligne 3, au bord : elif choix == "2": . Ligne 4, quatre espaces : print("Carte 10 entrées") . Ligne 5, au bord : else: . Ligne 6, quatre espaces : print("Choix inconnu") .'
         >
 1  if choix == "1":
 2  <i hidden>····</i>    print("Entrée simple")
 3  elif choix == "2":
-4  <i hidden>····</i>    print("Carte de 10 entrées")
+4  <i hidden>····</i>    print("Carte 10 entrées")
 5  else:
 6  <i hidden>····</i>    print("Choix inconnu")</pre>
         <p class="discret"><span class="mono">match</span> existe depuis Python 3.10.</p>
@@ -4203,7 +4208,7 @@ IndentationError: expected an indented block after 'if' statement on line 3</pre
           class="ex"
           data-widget="classer"
           data-id="menu-guichet"
-          data-colonnes="simple=Entrée simple|carte=Carte de 10 entrées|inconnu=Choix inconnu"
+          data-colonnes="simple=Entrée simple|carte=Carte 10 entrées|inconnu=Choix inconnu"
           data-reponse="a=carte,b=inconnu,c=inconnu"
           data-aide1="Écris la valeur que désigne choix, avec ses guillemets s’il en faut."
           data-aide2='Compare-la à "1", puis à "2" : un nombre et un texte peuvent-ils être égaux ?'
@@ -4366,7 +4371,7 @@ code .</pre>
                 </p>
                 <details data-cran="4">
                   <summary>La solution entière</summary>
-                  <pre class="listing">
+                  <pre tabindex="0" class="listing">
 age = 17
 abonne = True
 if age &lt; 4:
@@ -4490,7 +4495,7 @@ print("Tests réussis")</pre>
         <div
           class="outil note-atelier"
           data-widget="note"
-          data-gardee="Note gardée. Relis-la avant de cocher le constat."
+          data-gardee="Note gardée."
           data-cle="douze"
           data-lignes="3"
           data-etiquette="Les clients dont le prix t’a surpris, et pourquoi"
@@ -4571,7 +4576,7 @@ print("Tests réussis")</pre>
                 <p>La seconde ligne finit par <span class="mono">== "o"</span>.</p>
                 <details data-cran="4">
                   <summary>La solution entière</summary>
-                  <pre class="listing">
+                  <pre tabindex="0" class="listing">
 age = int(input("Âge : "))
 abonne = input("Abonné (o ou n) : ") == "o"</pre>
                 </details>
@@ -4596,7 +4601,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
         <div
           class="outil note-atelier"
           data-widget="note"
-          data-gardee="Note gardée. Relis-la avant de cocher le constat."
+          data-gardee="Note gardée."
           data-cle="fautes"
           data-lignes="3"
           data-etiquette="Pour chaque faute : le type d’erreur, et la ligne citée"
@@ -4711,7 +4716,8 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           Personne ne recevra jamais le tarif de 4 € : toute personne de 65 ans a aussi plus de 18
           ans. Lina propose à Karim de mettre <span class="mono">age &gt;= 65</span> en premier,
           puis <span class="mono">age &gt;= 18</span>, puis <span class="mono">age &gt;= 4</span>.
-          Il essaie 64, 65 et 66 ans avant d’ouvrir la caisse.
+          Avant d’ouvrir la caisse, il essaie 64, 65 et 66 ans, puis fait de même autour de 18 et de
+          4.
         </p>
       </div>
       <div data-ecran="Trois heures sur le lac">
@@ -5215,7 +5221,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
         data-tolerance="1"
         data-reponse="a=3,b=2,c=8,d=16,e=Fermé,f=Attendre,g=0,h=Normal"
         data-aide1="Écris sur ton papier la valeur de chaque variable, et de chaque condition, dans l’ordre où Python la rencontre."
-        data-aide2="Cherche d’abord les mots au même niveau : une chaîne s’arrête à la première condition vraie, des if successifs sont tous testés."
+        data-aide2="Cherche les mots au même niveau : lesquels sont des if, lesquels des elif ? Lesquels Python teste-t-il ?"
         data-aide3="Devant un else, remonte jusqu’au if de même retrait. Devant un seuil, relis le signe."
       >
         <div class="cadre pour-lire">
@@ -5414,7 +5420,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
         data-tolerance="1"
         data-reponse="a=6,b=Moyen,c=Sonner,d=3,e=9,f=7,g=Vide,h=Couloir"
         data-aide1="Écris sur ton papier la valeur de chaque variable, et de chaque condition, dans l’ordre où Python la rencontre."
-        data-aide2="Cherche d’abord les mots au même niveau : une chaîne s’arrête à la première condition vraie, des if successifs sont tous testés."
+        data-aide2="Cherche les mots au même niveau : lesquels sont des if, lesquels des elif ? Lesquels Python teste-t-il ?"
         data-aide3="Devant un else, remonte jusqu’au if de même retrait. Devant un seuil, relis le signe."
       >
         <div class="cadre pour-lire">
@@ -6005,7 +6011,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
             <li>Chaque numéro ouvre une ligne du fichier.</li>
           </ul>
         </div>
-        <p class="q">Qu’affiche chaque programme, pour ces deux clients ?</p>
+        <p class="q">Qu’affiche chaque programme, pour ces deux jours ?</p>
         <ul class="a-apparier a-saisir">
           <li
             data-element="a"
@@ -6318,7 +6324,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           <li
             data-element="b"
             data-court="if code"
-            data-essais='"00"~exécuté|"non"~exécuté'
+            data-essais='"00"~exécuté|""~sauté|"non"~exécuté'
             data-valeurs="exécuté|sauté"
             data-retour="ta ligne dit-elle, pour chaque valeur, la même chose que celle de départ ?"
             data-retour-essai="est-ce un nombre, ou un texte ? Vaut-il zéro, est-il vide ?"
@@ -6328,7 +6334,9 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
             data-retour-inverse="pour quelles valeurs ta ligne exécute-t-elle le bloc ? Et celle de départ ?"
           >
             <span class="mono">if code:</span>
-            <span class="cas-dits">code vaut "00", "non" : le bloc est-il exécuté, ou sauté ?</span>
+            <span class="cas-dits"
+              >code vaut "00", "", "non" : le bloc est-il exécuté, ou sauté ?</span
+            >
           </li>
         </ul>
       </div>
@@ -6361,7 +6369,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           <li
             data-element="a"
             data-court="if ville"
-            data-essais='"?"~exécuté|"rien"~exécuté'
+            data-essais='""~sauté|"?"~exécuté|"rien"~exécuté'
             data-valeurs="exécuté|sauté"
             data-retour="ta ligne dit-elle, pour chaque valeur, la même chose que celle de départ ?"
             data-retour-essai="est-ce un nombre, ou un texte ? Vaut-il zéro, est-il vide ?"
@@ -6372,7 +6380,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           >
             <span class="mono">if ville:</span>
             <span class="cas-dits"
-              >ville vaut "?", "rien" : le bloc est-il exécuté, ou sauté ?</span
+              >ville vaut "", "?", "rien" : le bloc est-il exécuté, ou sauté ?</span
             >
           </li>
           <li
@@ -6679,7 +6687,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           {
             "id": "B25-Q2",
             "erreurs": ["E3"],
-            "question": "Que montre le terminal quand on lance ce programme ? (1) print(\"Début\") (2) feu = 3 (3) if feu > 2: (4) print(\"Stop\")",
+            "question": "Que montre le terminal quand on lance ce programme ? Un retrait de quatre espaces s’écrirait ····. (1) print(\"Début\") (2) feu = 3 (3) if feu > 2: (4) print(\"Stop\")",
             "attendu": "Une IndentationError, et rien d’autre, pas même Début : un bloc en retrait est attendu après la ligne (3), et Python refuse tout le fichier. Déduit de l’étape « Seulement dans un cas »."
           },
           {
@@ -6943,8 +6951,8 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           },
           {
             "id": "B25-K9",
-            "recto": "Dans un match, aucun case n’est égal à la valeur, et il n’y a pas de case _. Que s’affiche-t-il ?",
-            "verso": "Rien : aucun bloc ne s’exécute, comme une chaîne sans else. Déduit de l’étape « Le menu du guichet » et de l’étape « Quatre tarifs »."
+            "recto": "Un match sur mode a case \"jour\":, puis case \"nuit\":. Dans la même décision écrite avec if, quelle ligne remplace case \"nuit\": ?",
+            "verso": "elif mode == \"nuit\": puisque case \"jour\": devient le if. Déduit de l’étape « Le menu du guichet »."
           },
           {
             "id": "B25-K10",
@@ -7053,7 +7061,7 @@ abonne = input("Abonné (o ou n) : ") == "o"</pre>
           },
           {
             "id": "N13",
-            "notion": "0, 0.0, la chaîne vide et None comptent pour faux, le reste pour vrai ; on écrit la comparaison en entier",
+            "notion": "0, 0.0, le texte vide et None comptent pour faux, le reste pour vrai ; on écrit la comparaison en entier",
             "montree": ["ET5"],
             "pratiquee": ["PR1"],
             "questions": ["B25-Q8", "B25-K5", "B25-K10"]
