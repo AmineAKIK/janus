@@ -2286,9 +2286,9 @@ True</pre>
       </div>
       <div data-ecran="Sofia et le volant">
         <p class="accroche">
-          Au club, pour prendre le volant, il faut être membre ou invité, et avoir le permis. Sofia
-          est membre, et elle n’a pas le permis. Lina vérifie son cas avec
-          <span class="mono">volant.py</span>.
+          La loi demande 18 ans et le permis. Le club ajoute sa propre règle : pour prendre le
+          volant, être membre ou invité, et avoir le permis. Sofia, 30 ans, est membre, et elle n’a
+          pas le permis. Lina vérifie la règle du club avec <span class="mono">volant.py</span>.
         </p>
         <pre class="listing">
 est_membre = True
@@ -2324,7 +2324,7 @@ print(est_membre or est_invite and a_permis)</pre>
       <div data-ecran="Où tu es">
         <p class="accroche">
           Comment Python décide-t-il qu’une règle entière, avec ses « et », ses « ou » et ses
-          seuils, est vraie ou fausse ?
+          limites, est vraie ou fausse ?
         </p>
         <h3>Où tu es</h3>
         <p>
@@ -2343,13 +2343,10 @@ print(est_membre or est_invite and a_permis)</pre>
         <ul>
           <li>comparer deux valeurs et dire si le résultat est vrai ou faux ;</li>
           <li>
-            traduire une règle écrite en français, et vérifier ta traduction sur les valeurs des
-            seuils ;
+            traduire une règle écrite en français, et vérifier ta traduction juste à la limite, là
+            où la réponse change ;
           </li>
-          <li>
-            dire dans quel ordre Python calcule une ligne qui mêle calculs, comparaisons et
-            combinaisons ;
-          </li>
+          <li>dire dans quel ordre Python calcule une ligne qui mêle tout cela à des calculs ;</li>
           <li>écrire le contraire d’une règle sans te tromper.</li>
         </ul>
         <p class="discret">
@@ -2364,10 +2361,10 @@ print(est_membre or est_invite and a_permis)</pre>
         </p>
         <div
           class="chaine"
-          data-lecture="Le chemin en quatre boîtes. 19, supérieur ou égal à 18, and, True. Un ordre fixe : la comparaison d’abord. True and True. Puis and, qui demande que les deux côtés soient vrais. True, une seule réponse. print affiche cette réponse. Le terminal affiche True."
+          data-lecture="Le chemin en quatre boîtes. 19, supérieur ou égal à 18, and, True. Un ordre fixe : 19, supérieur ou égal à 18, d’abord. True and True. Puis and, qui demande que les deux côtés soient vrais. True, une seule réponse. print affiche cette réponse. Le terminal affiche True."
         >
           <span class="boite">19 &gt;= 18 and True</span
-          ><span class="fleche">un ordre fixe : la comparaison d’abord</span
+          ><span class="fleche">un ordre fixe : 19 &gt;= 18 d’abord</span
           ><span class="boite">True and True</span
           ><span class="fleche">puis and, qui demande que les deux côtés soient vrais</span
           ><span class="boite">True, une seule réponse</span
@@ -2375,9 +2372,10 @@ print(est_membre or est_invite and a_permis)</pre>
           ><span class="boite">Le terminal affiche True</span>
         </div>
         <p class="discret">
-          Chaque règle de Lina suit ce chemin : une comparaison répond vrai ou faux, puis les
-          réponses se combinent, dans un ordre fixe, jusqu’à une seule. Sur chaque flèche, on peut
-          se tromper : de signe, de seuil, ou d’ordre.
+          Chaque règle de Lina suit ce chemin : chaque question, comme
+          <span class="mono">19 &gt;= 18</span>, reçoit vrai ou faux, puis les réponses se
+          combinent, dans un ordre fixe, jusqu’à une seule. Sur chaque flèche, on peut se tromper :
+          de signe, de limite, ou d’ordre.
         </p>
       </div>
     </template>
@@ -2423,8 +2421,10 @@ print(est_membre or est_invite and a_permis)</pre>
           </ul>
         </div>
       </div>
-      <div data-ecran="L’âge du volant">
-        <p class="accroche">La règle du club dit : « au moins 18 ans pour conduire ».</p>
+      <div data-ecran="Les lits du refuge">
+        <p class="accroche">
+          Le soir, le club dort au refuge, qui prévient : « au plus 12 marcheurs ».
+        </p>
         <div
           class="ex"
           data-widget="choix"
@@ -2432,15 +2432,15 @@ print(est_membre or est_invite and a_permis)</pre>
           data-melanger="non"
           data-id="p2"
           data-reponse="large"
-          data-explication="age &gt;= 18 : « au moins 18 » accepte 18 ans, et tout ce qui est au-dessus."
+          data-explication="marcheurs &lt;= 12 : « au plus 12 » accepte 12, et tout ce qui est au-dessous."
         >
           <div class="cadre pour-lire">
             <p class="discret">Pour lire :</p>
             <ul>
               <li>
-                <span class="mono">&gt;</span> se lit « plus grand que »,
-                <span class="mono">&gt;=</span> « plus grand ou égal à »,
-                <span class="mono">&lt;=</span> « plus petit ou égal à ».
+                <span class="mono">&lt;</span> se lit « plus petit que »,
+                <span class="mono">&lt;=</span> « plus petit ou égal à »,
+                <span class="mono">&gt;=</span> « plus grand ou égal à ».
               </li>
             </ul>
           </div>
@@ -2448,22 +2448,22 @@ print(est_membre or est_invite and a_permis)</pre>
           <ul class="options">
             <li
               data-option="strict"
-              data-retour="Que répond cette ligne à quelqu’un qui a 18 ans tout juste ?"
+              data-retour="Que répond cette ligne à un groupe de 12, tout juste ?"
               data-erreur="E4"
             >
-              <span class="mono">age &gt; 18</span>
+              <span class="mono">marcheurs &lt; 12</span>
             </li>
-            <li data-option="large"><span class="mono">age &gt;= 18</span></li>
-            <li data-option="moins" data-retour="Que répond cette ligne à quelqu’un de 40 ans ?">
-              <span class="mono">age &lt;= 18</span>
+            <li data-option="large"><span class="mono">marcheurs &lt;= 12</span></li>
+            <li data-option="plus" data-retour="Que répond cette ligne à un groupe de 5 ?">
+              <span class="mono">marcheurs &gt;= 12</span>
             </li>
           </ul>
         </div>
       </div>
       <div data-ecran="Ceux qu’on refuse">
         <p class="accroche">
-          Pour conduire, il faut avoir 18 ans et avoir le permis. Lina veut la règle contraire :
-          celle qui désigne tous ceux qu’on refuse, et eux seuls.
+          La loi demande 18 ans et le permis pour conduire. Lina veut la règle contraire : celle qui
+          désigne tous ceux qu’on refuse, et eux seuls.
         </p>
         <div
           class="ex"
@@ -2521,11 +2521,11 @@ True</pre>
           La réponse se range sous un nom, comme un nombre :
           <span class="mono">est_majeur = 19 &gt;= 18</span> est une affectation, et
           <span class="mono">est_majeur</span> désigne <span class="mono">True</span>. Python a six
-          comparaisons :
+          <strong>opérateurs de comparaison</strong> :
         </p>
         <table
           class="table-lue codes-courts"
-          data-lecture="Les six comparaisons, en pseudo-code, en Python, puis en français. Égal : un signe égal en pseudo-code, deux en Python. Différent : un point d’exclamation suivi d’un signe égal. Plus petit, plus petit ou égal, plus grand, plus grand ou égal : en Python, le signe égal vient en second."
+          data-lecture="Les six opérateurs de comparaison, en pseudo-code, en Python, puis en français. Égal : un signe égal en pseudo-code, deux en Python. Différent : un point d’exclamation suivi d’un signe égal. Plus petit, plus petit ou égal, plus grand, plus grand ou égal : en Python, le signe égal vient en second."
         >
           <thead>
             <tr>
@@ -2573,7 +2573,7 @@ True</pre>
           data-id="ligne-booleenne"
           data-reponse="bool"
           data-aide1="Quelle ligne répond vrai ou faux ?"
-          data-aide2="Cherche un des six signes du tableau."
+          data-aide2="Cherche un des six opérateurs du tableau."
           data-explication="places != 4 demande si places est différent de 4. places * 4 vaut un nombre, et places = 4 est une affectation."
           data-variante-enonce="Laquelle de ces lignes range un booléen sous un nom ?"
           data-variante-reponse="range"
@@ -2639,7 +2639,6 @@ True</pre>
             <li
               data-option="quatre"
               data-retour="La ligne 2 donne-t-elle un ordre, ou pose-t-elle une question ?"
-              data-erreur="E1"
             >
               4
             </li>
@@ -2663,7 +2662,8 @@ True</pre>
         <p>
           Dans l’interpréteur, <span class="mono">places == 4</span> aurait montré
           <span class="mono">False</span>, parce qu’il affiche la valeur de chaque expression. Dans
-          un fichier, seul <span class="mono">print</span> affiche.
+          un fichier, la valeur d’une expression ne s’affiche que si
+          <span class="mono">print</span> la demande.
         </p>
       </div>
       <div data-ecran="Des signes de travers">
@@ -2712,6 +2712,8 @@ True</pre>
           Un signe en deux caractères s’écrit dans un seul ordre,
           <strong>le <span class="mono">=</span> en second</strong> :
           <span class="mono">&gt;=</span>, <span class="mono">&lt;=</span>,
+          <span class="mono">!=</span>. C’est une convention de Python. Et
+          <span class="mono">&lt;&gt;</span> n’existe pas : « différent » s’écrit
           <span class="mono">!=</span>.
         </p>
         <p>
@@ -2863,7 +2865,6 @@ False</pre>
             <li
               data-option="vrai"
               data-retour="De quel type est ce que rend input ? Et 19, écrit dans la ligne 2 ?"
-              data-erreur="E2"
             >
               True
             </li>
@@ -2871,7 +2872,6 @@ False</pre>
             <li
               data-option="erreur"
               data-retour="Pour dire si deux valeurs sont égales, Python a-t-il besoin qu’elles aient le même type ?"
-              data-erreur="E2"
             >
               Une TypeError
             </li>
@@ -2898,8 +2898,8 @@ Traceback (most recent call last):
 TypeError: '&gt;=' not supported between instances of 'str' and 'int'</pre>
         <p>
           Avec <span class="mono">&lt;</span>, <span class="mono">&lt;=</span>,
-          <span class="mono">&gt;</span> ou <span class="mono">&gt;=</span>, un texte et un nombre
-          ne se rangent pas l’un par rapport à l’autre : Python s’arrête sur une
+          <span class="mono">&gt;</span> ou <span class="mono">&gt;=</span>, Python ne sait pas dire
+          lequel est le plus grand, d’un texte et d’un nombre : il s’arrête sur une
           <strong>TypeError</strong>. Dans les deux cas, le remède est à la ligne 1 :
           <span class="mono">age = int(input("Âge : "))</span>.
         </p>
@@ -2970,7 +2970,7 @@ TypeError: '&gt;=' not supported between instances of 'str' and 'int'</pre>
           data-aide1="Avec exactement 8 passagers, le minibus part-il ?"
           data-aide2="Le signe doit-il contenir un = ?"
           data-explication="passagers &lt;= 8 : 8 est accepté, 9 est refusé."
-          data-variante-enonce="Il faut plus de 21 ans pour tirer la remorque. Écris la comparaison qui dit cette règle, avec le nom age."
+          data-variante-enonce="Il faut plus de 21 ans pour tirer la remorque. Écris la comparaison qui dit cette règle, avec le nom age, un nombre entier."
           data-variante-accepte="age &gt; 21|age &gt;= 22"
           data-variante-si-large="age &gt;= 21"
           data-variante-retour-large="À 21 ans tout juste, que répond ta comparaison ? Et la règle ?"
@@ -3043,7 +3043,7 @@ TypeError: '&gt;=' not supported between instances of 'str' and 'int'</pre>
           data-reponse="seuil"
           data-aide1="Pour chaque poids, que dit la règle, et que répond la ligne ?"
           data-aide2="Cherche le poids où les deux réponses se contredisent."
-          data-explication="30 : la règle accepte 30 kilos, et 30 &lt; 30 vaut False. À 29 et à 31, la ligne de Camille répond comme la règle."
+          data-explication="30 : la règle accepte 30 kilos, et 30 &lt; 30 vaut False. À 29 et à 31, la ligne du bénévole répond comme la règle."
           data-variante-enonce="« Moins de 12 ans : gratuit ». Un bénévole écrit age &lt;= 12. Quel âge, essayé, montre sa faute ?"
           data-variante-reponse="seuil"
           data-variante-options="avant=11|apres=13|seuil=12"
@@ -3053,29 +3053,29 @@ TypeError: '&gt;=' not supported between instances of 'str' and 'int'</pre>
           data-variante-explication="12 : la règle refuse la gratuité à 12 ans, et 12 &lt;= 12 vaut True."
         >
           <p class="q">
-            « Au plus 30 kilos par sac » : Camille écrit <span class="mono">poids &lt; 30</span>.
-            Quel poids, essayé, montre sa faute ?
+            « Au plus 30 kilos par sac » : un bénévole écrit
+            <span class="mono">poids &lt; 30</span>. Quel poids, essayé, montre sa faute ?
           </p>
           <ul class="options">
             <li
               data-option="avant"
-              data-retour="Pour ce poids, la règle et la ligne de Camille se contredisent-elles ?"
+              data-retour="Pour ce poids, la règle et la ligne du bénévole se contredisent-elles ?"
             >
               29
             </li>
             <li data-option="seuil">30</li>
             <li
               data-option="apres"
-              data-retour="Pour ce poids, la règle et la ligne de Camille se contredisent-elles ?"
+              data-retour="Pour ce poids, la règle et la ligne du bénévole se contredisent-elles ?"
             >
               31
             </li>
           </ul>
         </div>
         <p data-si-essai="p2:faux">
-          Pour « au moins 18 ans », tu avais choisi <span data-essai-rappel="p2">autre chose</span>.
-          Essaie 18 dans chaque ligne : seule <span class="mono">age &gt;= 18</span> répond
-          <span class="mono">True</span>.
+          Pour « au plus 12 marcheurs », tu avais choisi
+          <span data-essai-rappel="p2">autre chose</span>. Essaie 11, 12 et 13 dans chaque ligne :
+          seule <span class="mono">marcheurs &lt;= 12</span> répond trois fois comme la règle.
         </p>
       </div>
     </template>
@@ -3083,9 +3083,9 @@ TypeError: '&gt;=' not supported between instances of 'str' and 'int'</pre>
     <template data-etape="ET7">
       <div data-ecran="Et, ou, non">
         <p class="accroche">
-          Une règle du club tient rarement en une comparaison. Pour conduire : 18 ans
-          <strong>et</strong> le permis. Pour dormir au refuge : être membre
-          <strong>ou</strong> invité. Pour partir : <strong>pas</strong> d’orage.
+          Une règle tient rarement en une comparaison. Pour conduire : 18 ans <strong>et</strong> le
+          permis. Pour dormir au refuge : être membre <strong>ou</strong> invité. Pour partir :
+          <strong>pas</strong> d’orage.
         </p>
         <table
           class="table-lue codes-courts"
@@ -3181,8 +3181,8 @@ False</pre>
       </div>
       <div data-ecran="Le parking un ou deux">
         <p class="accroche">
-          Le car s’arrête au parking 1 ou au parking 2. La voiture d’Inès attend au parking 5. Lina
-          demande si le car y passe.
+          Pour la grande sortie, le club loue aussi un car. Il s’arrête au parking 1 ou au parking
+          2. La voiture d’Inès attend au parking 5. Lina demande si le car y passe.
         </p>
         <pre class="listing">
 1  parking = 5
@@ -3213,11 +3213,7 @@ False</pre>
         >
           <p class="q">Qu’affiche la ligne 2 ?</p>
           <ul class="options">
-            <li
-              data-option="faux"
-              data-retour="À droite de or, y a-t-il une comparaison ?"
-              data-erreur="E3"
-            >
+            <li data-option="faux" data-retour="À droite de or, y a-t-il une comparaison ?">
               False
             </li>
             <li data-option="deux">2</li>
@@ -3230,8 +3226,10 @@ False</pre>
         <p>
           En français, « vaut 1 ou 2 » se comprend. Python, lui, lit deux côtés séparés :
           <span class="mono">parking == 1</span>, puis <span class="mono">2</span>, tout seul, qui
-          n’est pas une question. La ligne ne rend même pas <span class="mono">True</span> ou
-          <span class="mono">False</span>, et aucun message ne prévient.
+          n’est pas une question. Le côté gauche est faux : <span class="mono">or</span> rend alors
+          son côté droit tel quel, ici 2. Entre deux booléens, la réponse est toujours
+          <span class="mono">True</span> ou <span class="mono">False</span>. Ici, la ligne affiche
+          un nombre, et aucun message ne prévient.
         </p>
         <p>
           <strong
@@ -3265,6 +3263,8 @@ True</pre>
           <strong>une comparaison enchaînée</strong> : Python y lit
           <span class="mono">18 &lt;= age and age &lt; 26</span>. Le nom est au milieu, entre ses
           deux seuils, comme dans une phrase ; les deux écritures ont toujours la même valeur.
+          <span class="mono">18 &lt;= age</span> et <span class="mono">age &gt;= 18</span> posent la
+          même question : <strong>quand le nom change de côté, le signe se retourne</strong>.
         </p>
         <p>
           « Compris » demande un signe avec <span class="mono">=</span>, « exclu » un signe sans :
@@ -3305,8 +3305,8 @@ True</pre>
       </div>
       <div data-ecran="La plaque et le jour">
         <p class="accroche">
-          Retour à la circulation : les plaques paires roulent les jours pairs, les impaires les
-          jours impairs. Le dernier chiffre de la voiture de Karim est 7, et on est le 14.
+          La ville, encore : les plaques paires roulent les jours pairs, les impaires les jours
+          impairs. Le dernier chiffre de la voiture de Karim est 7, et on est le 14.
         </p>
         <pre class="listing">
 1  dernier = 7
@@ -3338,11 +3338,6 @@ True</pre>
           <span class="mono">False</span>, l’autre <span class="mono">True</span> : la voiture ne
           roule pas. Chaque règle est rangée sous un nom qui la dit :
           <span class="mono">peut_circuler</span> se relit comme une phrase.
-        </p>
-        <p>
-          En pseudo-code : <span class="mono">plaque_paire ← dernier MOD 2 = 0</span>, où
-          <span class="mono">←</span> range, <span class="mono">MOD</span> donne le reste et
-          <span class="mono">=</span> compare.
         </p>
         <div
           class="ex"
@@ -3407,7 +3402,7 @@ True</pre>
           data-aide1="Relis la règle : dans la phrase, qui doit avoir payé ?"
           data-aide2="Quels deux noms le mot and réunit-il ?"
           data-explication="True : attente and a_paye d’abord, qui vaut False ; puis True or False."
-          data-variante-enonce="a désigne False, b désigne True, c désigne True. Que vaut a and b or c ?"
+          data-variante-enonce="a désigne False, b désigne True, c désigne True. Que vaut a and b or c ? Ordre de Python : parenthèses, calculs, comparaisons, not, and, or."
           data-variante-reponse="vrai"
           data-variante-options="vrai=True|faux=False|erreur=Un message d’erreur"
           data-variante-retours="faux=Python a-t-il commencé par le mot or ?|erreur=Une ligne peut-elle contenir and et or ?"
@@ -3421,7 +3416,6 @@ True</pre>
             <li
               data-option="faux"
               data-retour="As-tu combiné dans l’ordre de lecture ? Que dit la règle pour quelqu’un d’inscrit ?"
-              data-erreur="E3"
             >
               False
             </li>
@@ -3483,6 +3477,7 @@ True</pre>
           </tbody>
         </table>
         <p>
+          Cet ordre est une convention, comme la multiplication avant l’addition :
           <span class="mono">and</span> passe avant <span class="mono">or</span>, où qu’il soit
           écrit. Pour Camille :
         </p>
@@ -3555,7 +3550,6 @@ False</pre>
             <li
               data-option="faux"
               data-retour="As-tu renversé toute la ligne, ou seulement ce qui suit not ?"
-              data-erreur="E3"
             >
               False
             </li>
@@ -3571,8 +3565,9 @@ False</pre>
       </div>
       <div data-ecran="Montrer, ou changer l’ordre">
         <p class="accroche">
-          Un bénévole relit la règle de la place et hésite : qui doit avoir payé ? Lina ajoute des
-          parenthèses, puis en essaie d’autres, toujours pour Camille, inscrite, qui n’a pas payé.
+          Une place dans le car revient à qui est inscrit, ou à qui est sur la liste d’attente et a
+          payé. Un bénévole hésite : qui doit avoir payé ? Lina ajoute des parenthèses, puis en
+          essaie d’autres, toujours pour Camille, inscrite, qui n’a pas payé.
         </p>
         <pre class="listing">
 &gt;&gt;&gt; inscrit or (attente and a_paye)
@@ -3645,9 +3640,10 @@ False</pre>
       </div>
       <div data-ecran="Un siège pour Hugo">
         <p class="accroche">
-          La dernière voiture a 9 places et 8 inscrits. Hugo demande un siège. Il a un gros sac, qui
-          prendrait un siège à lui seul, et il n’est pas prioritaire. Lina suit, sur papier, ce que
-          Python fait de sa règle.
+          Côté voitures, la dernière a 9 places et 8 inscrits. Un siège y revient à qui n’a pas de
+          gros sac, s’il reste une place, ou à qui est prioritaire. Hugo en demande un. Il a un gros
+          sac, qui prendrait un siège à lui seul, et il n’est pas prioritaire. Lina suit, sur
+          papier, ce que Python fait de sa règle.
         </p>
         <pre class="listing">
 1  places = 9
@@ -3798,13 +3794,13 @@ False</pre>
           class="ex"
           data-widget="saisie"
           data-id="plus-de-place"
-          data-accepte="places &lt;= 0"
+          data-accepte="places &lt;= 0|places &lt; 1"
           data-logique
           data-sans-not
           data-si-seuil="places &lt; 0"
           data-retour-seuil="Essaie 0 dans les deux lignes : répondent-elles l’inverse l’une de l’autre ?"
           data-si-zero="places == 0"
-          data-retour-zero="Ta ligne répond-elle l’inverse pour toutes les valeurs, même négatives ?"
+          data-retour-zero="Avec deux inscrits de trop, places désigne -2 : ta ligne répond-elle l’inverse de la règle ?"
           data-clavier="Ta comparaison"
           data-aide1="Quand places désigne 0, que répond places &gt; 0 ? Et son contraire ?"
           data-aide2="Le signe de ton contraire doit-il contenir un = ?"
@@ -3813,6 +3809,8 @@ False</pre>
           data-variante-accepte="poids &gt; 30"
           data-variante-si-seuil="poids &gt;= 30"
           data-variante-retour-seuil="Essaie 30 dans les deux lignes : répondent-elles l’inverse l’une de l’autre ?"
+          data-variante-si-entier="poids &gt;= 31"
+          data-variante-retour-entier="Un sac peut peser 30.5 kilos : tes deux lignes répondent-elles l’inverse l’une de l’autre ?"
           data-variante-clavier="Ta comparaison"
           data-variante-aide1="À 30 kilos, que répond poids &lt;= 30 ?"
           data-variante-aide2="Le seuil est accepté d’un côté : que fait l’autre ?"
@@ -3821,8 +3819,9 @@ False</pre>
           data-variante-sans-not
         >
           <p class="q">
-            Il reste de la place quand <span class="mono">places &gt; 0</span>. Écris le contraire,
-            sans <span class="mono">not</span>.
+            Il reste de la place quand <span class="mono">places &gt; 0</span> ; quand il y a trop
+            d’inscrits, <span class="mono">places</span> passe sous 0. Écris le contraire, sans
+            <span class="mono">not</span>.
           </p>
         </div>
       </div>
@@ -3994,21 +3993,21 @@ age &lt; 18 or not a_permis</pre>
           class="ex"
           data-widget="saisie"
           data-id="sortie-maintenue"
-          data-accepte="inscrits &gt;= 4 and not orage"
+          data-accepte="inscrits &gt;= 4 and not orage|inscrits &gt; 3 and not orage"
           data-logique
           data-sans-not
-          data-si-e5="inscrits &gt;= 4 or not orage"
-          data-retour-e5="Avec 10 inscrits et de l’orage, que répond ta ligne ? La sortie a-t-elle lieu ?"
+          data-si-ou="inscrits &gt;= 4 or not orage|inscrits &gt; 3 or not orage"
+          data-retour-ou="Avec 10 inscrits et de l’orage, que répond ta ligne ? La sortie a-t-elle lieu ?"
           data-si-seuil="inscrits &gt; 4 and not orage"
           data-retour-seuil="Avec 4 inscrits et un ciel clair, que répond ta ligne ?"
           data-clavier="Ta ligne"
           data-aide1="Quel est le contraire de chaque côté, pris tout seul ?"
           data-aide2="Une fois les deux côtés inversés, quel mot les relie ?"
           data-explication="inscrits &gt;= 4 and not orage : au moins 4 inscrits, et pas d’orage."
-          data-variante-enonce="Un visiteur est refusé si complet or age &lt; 12. Écris la règle contraire, sans not devant une parenthèse ni devant une comparaison."
-          data-variante-accepte="not complet and age &gt;= 12"
-          data-variante-si-e5="not complet or age &gt;= 12"
-          data-variante-retour-e5="Un enfant de 9 ans, un jour calme : que répond ta ligne ?"
+          data-variante-enonce="Un visiteur est refusé si complet or age &lt; 12, où age est un nombre entier. Écris la règle contraire, sans not devant une parenthèse ni devant une comparaison."
+          data-variante-accepte="not complet and age &gt;= 12|not complet and age &gt; 11"
+          data-variante-si-ou="not complet or age &gt;= 12|not complet or age &gt; 11"
+          data-variante-retour-ou="Un enfant de 9 ans, un jour calme : que répond ta ligne ?"
           data-variante-si-seuil="not complet and age &gt; 12"
           data-variante-retour-seuil="À 12 ans tout juste, que répond ta ligne ?"
           data-variante-clavier="Ta ligne"
@@ -4081,8 +4080,8 @@ True or True and False</pre>
             <details data-cran="2">
               <summary>Une piste détaillée</summary>
               <p>
-                Pour les trois premières lignes, demande-toi de quelle sorte est chaque valeur, et
-                si chaque caractère est le même. Pour les deux autres, suis l’ordre de Python.
+                Pour les trois premières lignes, demande-toi de quel type est chaque valeur, et si
+                chaque caractère est le même. Pour les deux autres, suis l’ordre de Python.
               </p>
               <details data-cran="3">
                 <summary>Une partie de la solution</summary>
@@ -4189,6 +4188,14 @@ a_permis = True</pre>
               <span class="mono">n % 10</span> est le dernier chiffre de
               <span class="mono">n</span> ; <span class="mono">n % 2</span> vaut 0 quand
               <span class="mono">n</span> est pair.
+            </li>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
             </li>
           </ul>
         </div>
@@ -4327,8 +4334,8 @@ print("Tests réussis")</pre>
             <details data-cran="2">
               <summary>Une piste détaillée</summary>
               <p>
-                Une SyntaxError cite la ligne mal écrite ; une AssertionError cite un test. Laquelle
-                des deux connaît ta faute ?
+                Pour chaque signe, compare deux numéros de ligne : celui du message, et celui de la
+                ligne que tu as changée.
               </p>
               <details data-cran="3">
                 <summary>Une partie de la solution</summary>
@@ -4377,8 +4384,8 @@ print("Tests réussis")</pre>
     <template data-etape="ET13">
       <div data-ecran="Le tour de Sofia">
         <p class="accroche">
-          Retour à la règle du volant : être membre ou invité, et avoir le permis. Sofia est membre
-          ; elle n’est pas invitée, et n’a pas le permis.
+          Pour prendre le volant, au club, il faut être membre ou invité, et avoir le permis. Sofia
+          est membre ; elle n’est pas invitée, et n’a pas le permis.
         </p>
         <pre class="listing">
 est_membre = True
@@ -4430,16 +4437,18 @@ print(est_membre or est_invite and a_permis)</pre>
           <span class="mono">False</span>.
         </p>
       </div>
-      <div data-ecran="Le canoë de Yanis">
+      <div data-ecran="Les canoës de Yanis">
         <p class="accroche">
-          Yanis garde les canoës du lac : 6 canoës, 5 déjà loués, et un vent faible. Il en loue un
-          de plus s’il en reste et si le vent n’est pas fort.
+          Yanis garde les canoës du lac : il en a 6, dont 5 déjà loués. Il sert un groupe s’il
+          compte un adulte ou un moniteur, et s’il reste au moins 2 canoës. Le groupe qui arrive
+          compte un adulte, et pas de moniteur.
         </p>
         <pre class="listing">
 1  canoes = 6
 2  loues = 5
-3  vent_fort = False
-4  print(canoes - loues &gt; 0 and not vent_fort)</pre>
+3  adulte = True
+4  moniteur = False
+5  print((adulte or moniteur) and canoes - loues &gt;= 2)</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
           <ul>
@@ -4458,14 +4467,16 @@ print(est_membre or est_invite and a_permis)</pre>
           class="ex"
           data-widget="schema"
           data-id="f1"
-          data-cas="L’expression 6 - 5 &gt; 0 and not False se réduit à un seul booléen. Le calcul d’abord, 6 - 5, qui vaut 1, puis la comparaison, 1 &gt; 0, qui vaut True : il reste True and not False. not passe avant and : not False vaut True, il reste True and True. and demande que les deux côtés soient vrais : True. Le terminal affiche True. Faire passer and avant not, comparer 5 à 0 avant de soustraire, ou annoncer un nombre comme résultat, est une erreur."
+          data-cas="Un adulte et pas de moniteur, 6 canoës dont 5 loués, il en faut 2. Python met les valeurs à la place des noms : (True or False) and 6 - 5 &gt;= 2. Les parenthèses d’abord : True or False vaut True. Puis le calcul, 6 - 5, qui vaut 1, et la comparaison, 1 &gt;= 2, qui vaut False. Il reste True and False. and demande que les deux côtés soient vrais, et l’un est faux : le terminal affiche False. Faire passer and avant la parenthèse, comparer 5 à 2 avant de soustraire, ou annoncer un nombre comme résultat, est une erreur."
         >
           <p class="q">Écris, case par case, le chemin de la règle de Yanis jusqu’au terminal.</p>
           <ol class="depart" hidden>
-            <li class="boite" data-pose>6 - 5 &gt; 0 and not False</li>
-            <li class="fleche">Que calcule Python avant de toucher à not et à and ?</li>
-            <li class="boite">Que reste-t-il de l’expression ?</li>
-            <li class="fleche">Lequel des deux mots passe ensuite, et pourquoi ?</li>
+            <li class="boite" data-pose>
+              Un adulte, pas de moniteur ; 6 canoës, 5 loués ; il en faut 2
+            </li>
+            <li class="fleche">Que met Python à la place des noms ?</li>
+            <li class="boite">Que devient l’expression ?</li>
+            <li class="fleche">Par quoi Python commence-t-il, et que fait-il ensuite ?</li>
             <li class="boite">Que reste-t-il alors ?</li>
             <li class="fleche">Que demande le dernier mot ?</li>
             <li class="boite" data-pose data-champ="Que montre le terminal ?">
@@ -4475,15 +4486,18 @@ print(est_membre or est_invite and a_permis)</pre>
           <div class="modele" hidden>
             <div
               class="chaine"
-              data-lecture="Le chemin de 6 moins 5, plus grand que 0, and not False. Le calcul, 1, puis la comparaison, 1 plus grand que 0, vraie. True and not False. not est au rang 4, and au rang 5 : not d’abord. True and True. and demande deux côtés vrais, et ils le sont. Le terminal affiche True."
+              data-lecture="Le chemin de la règle de Yanis. Un adulte, pas de moniteur, 6 canoës, 5 loués, il en faut 2. Les valeurs rangées sous chaque nom. Entre parenthèses, True or False ; puis and, 6 moins 5, supérieur ou égal à 2. Les parenthèses, vraies ; puis le calcul, 1 ; puis la comparaison, 1 supérieur ou égal à 2, fausse. True and False. and demande deux côtés vrais, et l’un est faux. Le terminal affiche False."
             >
-              <span class="boite">6 - 5 &gt; 0 and not False</span
-              ><span class="fleche">le calcul, 1, puis la comparaison, 1 &gt; 0, vraie</span
-              ><span class="boite">True and not False</span
-              ><span class="fleche">not est au rang 4, and au rang 5 : not d’abord</span
-              ><span class="boite">True and True</span
-              ><span class="fleche">and demande deux côtés vrais, et ils le sont</span
-              ><span class="boite">Le terminal affiche True</span>
+              <span class="boite"
+                >Un adulte, pas de moniteur ; 6 canoës, 5 loués ; il en faut 2</span
+              ><span class="fleche">les valeurs rangées sous chaque nom</span
+              ><span class="boite">(True or False) and 6 - 5 &gt;= 2</span
+              ><span class="fleche"
+                >les parenthèses, vraies ; puis le calcul, 1 ; puis la comparaison, 1 &gt;= 2,
+                fausse</span
+              ><span class="boite">True and False</span
+              ><span class="fleche">and demande deux côtés vrais, et l’un est faux</span
+              ><span class="boite">Le terminal affiche False</span>
             </div>
           </div>
         </div>
@@ -4668,9 +4682,9 @@ print(est_membre or est_invite and a_permis)</pre>
         data-verifie
         data-colonnes="True=True|False=False|TypeError=TypeError"
         data-reponse="a=True,b=False,c=False,d=TypeError,e=False,f=True,g=True,h=True"
-        data-aide1="Pour chaque ligne : les deux valeurs sont-elles de la même sorte ? Sinon, que demande le signe ?"
+        data-aide1="Pour chaque ligne : compares-tu deux nombres, deux textes, ou un de chaque ? Et que demande le signe ?"
         data-aide2="Égal ou différent se demande entre toutes les valeurs. Plus petit ou plus grand, entre un texte et un nombre, non."
-        data-aide3="Une seule ligne arrête Python. Regarde celle où un texte devrait se ranger avant ou après un nombre."
+        data-aide3="Une seule ligne arrête Python. Regarde celle qui demande lequel est le plus grand, d’un texte et d’un nombre."
       >
         <p class="q">Que répond Python à chaque ligne ?</p>
         <ul class="a-classer">
@@ -4687,7 +4701,10 @@ print(est_membre or est_invite and a_permis)</pre>
           <li data-element="c" data-retour="Compare les deux chaînes, caractère par caractère.">
             <span class="mono">"Lina" == "lina"</span>
           </li>
-          <li data-element="d" data-retour="Python sait-il ranger un nombre avant un texte ?">
+          <li
+            data-element="d"
+            data-retour="Python sait-il dire si un nombre est plus petit qu’un texte ?"
+          >
             <span class="mono">5 &lt; "5"</span>
           </li>
           <li
@@ -4720,9 +4737,9 @@ print(est_membre or est_invite and a_permis)</pre>
         data-verifie
         data-colonnes="True=True|False=False|TypeError=TypeError"
         data-reponse="a=False,b=False,c=False,d=False,e=TypeError,f=True,g=True,h=True"
-        data-aide1="Pour chaque ligne : les deux valeurs sont-elles de la même sorte ? Sinon, que demande le signe ?"
+        data-aide1="Pour chaque ligne : compares-tu deux nombres, deux textes, ou un de chaque ? Et que demande le signe ?"
         data-aide2="Égal ou différent se demande entre toutes les valeurs. Plus petit ou plus grand, entre un texte et un nombre, non."
-        data-aide3="Une seule ligne arrête Python. Regarde celle où un texte devrait se ranger avant ou après un nombre."
+        data-aide3="Une seule ligne arrête Python. Regarde celle qui demande lequel est le plus grand, d’un texte et d’un nombre."
       >
         <p class="q">Que répond Python à chaque ligne ?</p>
         <ul class="a-classer">
@@ -4744,7 +4761,7 @@ print(est_membre or est_invite and a_permis)</pre>
           </li>
           <li
             data-element="e"
-            data-retour="Python sait-il ranger un texte avant ou après un nombre ?"
+            data-retour="Python sait-il dire si un texte est plus grand qu’un nombre ?"
           >
             <span class="mono">"8" &gt;= 8</span>
           </li>
@@ -4811,8 +4828,8 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="b"
             data-retour="Dans cette ligne, qu’est-ce qui a le rang le plus petit ?"
-            data-si-e3="not (pluie and vent)"
-            data-retour-e3="Ces parenthèses font-elles passer en premier ce que Python choisissait ?"
+            data-si-portee="not (pluie and vent)"
+            data-retour-portee="Ces parenthèses font-elles passer en premier ce que Python choisissait ?"
           >
             <span class="mono">not pluie and vent</span>
           </li>
@@ -4870,8 +4887,8 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="a"
             data-retour="Dans cette ligne, qu’est-ce qui a le rang le plus petit ?"
-            data-si-e3="not (ferme or prive)"
-            data-retour-e3="Ces parenthèses font-elles passer en premier ce que Python choisissait ?"
+            data-si-portee="not (ferme or prive)"
+            data-retour-portee="Ces parenthèses font-elles passer en premier ce que Python choisissait ?"
           >
             <span class="mono">not ferme or prive</span>
           </li>
@@ -4951,7 +4968,6 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="g"
             data-retour="Que renverse not : une comparaison, ou toute la ligne ?"
-            data-erreur="E3"
           >
             <span class="mono">not 3 &lt; 8 and 2 &gt; 5</span>
           </li>
@@ -5029,7 +5045,6 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="j"
             data-retour="Que renverse not : une comparaison, ou toute la ligne ?"
-            data-erreur="E3"
           >
             <span class="mono">not 7 &gt; 1 and False</span>
           </li>
@@ -5057,8 +5072,16 @@ print(est_membre or est_invite and a_permis)</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Le nom entre parenthèses est celui à employer. Toutes les valeurs sont des nombres
-              entiers.
+              Le nom entre parenthèses est celui à employer. Les nombres sont tous entiers, jamais
+              négatifs.
+            </li>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
             </li>
           </ul>
         </div>
@@ -5092,14 +5115,16 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="c"
             data-court="Tarif du matin : de 8 heures compris à 11 heures exclu"
-            data-essais="heure 7~False|heure 8~True|heure 11~False"
+            data-essais="heure 7~False|heure 8~True|heure 10~True|heure 11~False"
             data-retour="Essaie chaque seuil cité par la règle : que répond ta ligne, et que dit la phrase ?"
             data-erreur="E4"
-            data-si-e4="8 &lt; heure &lt; 11|8 &lt; heure &lt;= 11|8 &lt;= heure &lt;= 11"
+            data-si-e4="8 &lt; heure &lt; 11|8 &lt; heure &lt;= 11"
+            data-si-large="8 &lt;= heure &lt;= 11"
+            data-retour-large="Essaie 8, puis 11 : pour chacun, que dit la phrase, et que répond ta ligne ?"
             data-retour-e4="Essaie 8, puis 11 : pour chacun, que dit la phrase, et que répond ta ligne ?"
           >
             Tarif du matin : de 8 heures compris à 11 heures exclu. (<span class="mono">heure</span
-            >) <span class="cas-dits">À essayer : 7, 8, 11.</span>
+            >) <span class="cas-dits">À essayer : 7, 8, 10, 11.</span>
           </li>
           <li
             data-element="d"
@@ -5138,8 +5163,16 @@ print(est_membre or est_invite and a_permis)</pre>
           <p class="discret">Pour lire :</p>
           <ul>
             <li>
-              Le nom entre parenthèses est celui à employer. Toutes les valeurs sont des nombres
-              entiers.
+              Le nom entre parenthèses est celui à employer. Les nombres sont tous entiers, jamais
+              négatifs.
+            </li>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
             </li>
           </ul>
         </div>
@@ -5149,14 +5182,14 @@ print(est_membre or est_invite and a_permis)</pre>
         <ul class="a-apparier a-saisir">
           <li
             data-element="a"
-            data-court="Retrait refusé : plus de 50 euros"
+            data-court="Retrait refusé au-dessus de 50 euros : écris la ligne qui vaut True quand il est refusé"
             data-essais="somme 49~False|somme 50~False|somme 51~True"
             data-retour="Essaie chaque seuil cité par la règle : que répond ta ligne, et que dit la phrase ?"
             data-si-large="somme &gt;= 50"
             data-retour-large="Pour le seuil lui-même, que dit la phrase ? Et que répond ta ligne ?"
           >
-            Retrait refusé : plus de 50 euros. (<span class="mono">somme</span>)
-            <span class="cas-dits">À essayer : 49, 50, 51.</span>
+            Retrait refusé au-dessus de 50 euros : écris la ligne qui vaut True quand il est refusé.
+            (<span class="mono">somme</span>) <span class="cas-dits">À essayer : 49, 50, 51.</span>
           </li>
           <li
             data-element="b"
@@ -5186,14 +5219,16 @@ print(est_membre or est_invite and a_permis)</pre>
           <li
             data-element="d"
             data-court="Groupe moyen : de 10 personnes exclu à 15 compris"
-            data-essais="taille 10~False|taille 11~True|taille 15~True"
+            data-essais="taille 10~False|taille 11~True|taille 15~True|taille 16~False"
             data-retour="Essaie chaque seuil cité par la règle : que répond ta ligne, et que dit la phrase ?"
             data-erreur="E4"
-            data-si-e4="10 &lt;= taille &lt;= 15|10 &lt;= taille &lt; 15|10 &lt; taille &lt; 15"
+            data-si-e4="10 &lt;= taille &lt; 15|10 &lt; taille &lt; 15"
+            data-si-large="10 &lt;= taille &lt;= 15"
+            data-retour-large="Essaie 10, puis 15 : pour chacun, que dit la phrase, et que répond ta ligne ?"
             data-retour-e4="Essaie 10, puis 15 : pour chacun, que dit la phrase, et que répond ta ligne ?"
           >
             Groupe moyen : de 10 personnes exclu à 15 compris. (<span class="mono">taille</span>)
-            <span class="cas-dits">À essayer : 10, 11, 15.</span>
+            <span class="cas-dits">À essayer : 10, 11, 15, 16.</span>
           </li>
         </ul>
       </div>
@@ -5215,6 +5250,19 @@ print(est_membre or est_invite and a_permis)</pre>
         data-aide2="Une comparaison enchaînée met le nom au milieu, entre ses deux seuils. Avec and, il paraît deux fois."
         data-aide3="Si tu changes un nombre de côté, le signe se retourne : &gt; devient &lt;, et &gt;= devient &lt;=."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
+            </li>
+          </ul>
+        </div>
         <p class="q">
           Réécris chaque ligne : avec <span class="mono">and</span> si elle est enchaînée, en une
           comparaison enchaînée si elle contient <span class="mono">and</span>. Sa valeur ne change
@@ -5277,6 +5325,19 @@ print(est_membre or est_invite and a_permis)</pre>
         data-aide2="Une comparaison enchaînée met le nom au milieu, entre ses deux seuils. Avec and, il paraît deux fois."
         data-aide3="Si tu changes un nombre de côté, le signe se retourne : &gt; devient &lt;, et &gt;= devient &lt;=."
       >
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
+            </li>
+          </ul>
+        </div>
         <p class="q">
           Réécris chaque ligne : avec <span class="mono">and</span> si elle est enchaînée, en une
           comparaison enchaînée si elle contient <span class="mono">and</span>. Sa valeur ne change
@@ -5340,6 +5401,20 @@ print(est_membre or est_invite and a_permis)</pre>
           Chaque ligne devait faire ce que dit la phrase qui la précède, et chacune contient une
           faute. Les noms existent déjà.
         </p>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Les nombres sont tous entiers, jamais négatifs.</li>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
+            </li>
+          </ul>
+        </div>
         <p class="q">
           Pour chaque ligne, écris la ligne corrigée, puis choisis ce que Python dit de la ligne
           fautive.
@@ -5408,6 +5483,20 @@ print(est_membre or est_invite and a_permis)</pre>
           Chaque ligne devait faire ce que dit la phrase qui la précède, et chacune contient une
           faute. Les noms existent déjà.
         </p>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Les nombres sont tous entiers, jamais négatifs.</li>
+            <li>
+              Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
+              puis <span class="mono">*</span> <span class="mono">/</span>
+              <span class="mono">//</span> <span class="mono">%</span>, puis
+              <span class="mono">+</span> <span class="mono">-</span>) ; 3. les comparaisons ; 4.
+              <span class="mono">not</span> ; 5. <span class="mono">and</span> ; 6.
+              <span class="mono">or</span>.
+            </li>
+          </ul>
+        </div>
         <p class="q">
           Pour chaque ligne, écris la ligne corrigée, puis choisis ce que Python dit de la ligne
           fautive.
@@ -5481,6 +5570,7 @@ print(est_membre or est_invite and a_permis)</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
           <ul>
+            <li>Les nombres sont tous entiers, jamais négatifs.</li>
             <li>
               Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
               puis <span class="mono">*</span> <span class="mono">/</span>
@@ -5518,9 +5608,8 @@ print(est_membre or est_invite and a_permis)</pre>
             data-court="verglas or places == 0"
             data-essais="ciel clair, 0 place~False|ciel clair, 3 places~True|verglas, 0 place~False|verglas, 3 places~False"
             data-retour="Essaie ta ligne dans chaque cas : répond-elle toujours l’inverse de la règle ?"
-            data-erreur="E5"
-            data-si-e5="not verglas or places != 0"
-            data-retour-e5="Essaie le verglas avec 3 places : ta ligne répond-elle l’inverse de la règle ?"
+            data-si-ou="not verglas or places != 0|not verglas or places &gt; 0"
+            data-retour-ou="Essaie le verglas avec 3 places : ta ligne répond-elle l’inverse de la règle ?"
           >
             <span class="mono">verglas or places == 0</span>
             <span class="cas-dits"
@@ -5563,6 +5652,7 @@ print(est_membre or est_invite and a_permis)</pre>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
           <ul>
+            <li>Les nombres sont tous entiers, jamais négatifs.</li>
             <li>
               Ordre de Python : 1. les parenthèses ; 2. les calculs (<span class="mono">**</span>,
               puis <span class="mono">*</span> <span class="mono">/</span>
@@ -5583,9 +5673,8 @@ print(est_membre or est_invite and a_permis)</pre>
             data-court="ferie or jour == 7"
             data-essais="jour 6, pas férié~True|jour 6, férié~False|jour 7, pas férié~False|jour 7, férié~False"
             data-retour="Essaie ta ligne dans chaque cas : répond-elle toujours l’inverse de la règle ?"
-            data-erreur="E5"
-            data-si-e5="not ferie or jour != 7"
-            data-retour-e5="Essaie le jour 6, férié : ta ligne répond-elle l’inverse de la règle ?"
+            data-si-ou="not ferie or jour != 7"
+            data-retour-ou="Essaie le jour 6, férié : ta ligne répond-elle l’inverse de la règle ?"
           >
             <span class="mono">ferie or jour == 7</span>
             <span class="cas-dits"
@@ -5632,11 +5721,11 @@ print(est_membre or est_invite and a_permis)</pre>
         data-verifie
         data-clavier="texte"
         data-logique
-        data-reponse="a=pair = numero % 2 == 0,b=autorise = age &gt;= 21 and not suspendu,c=absent = not (inscrit or invite),d=complet = places == 0"
+        data-reponse="a=pair = numero % 2 == 0,b=autorise = age &gt;= 21 and not suspendu,c=absent = not (inscrit or invite),d=ferme = heure == 20"
         data-accepte-a="pair = numero % 2 == 0|pair = numero % 2 != 1"
         data-accepte-b="autorise = age &gt;= 21 and not suspendu"
         data-accepte-c="absent = not (inscrit or invite)"
-        data-accepte-d="complet = places == 0"
+        data-accepte-d="ferme = heure == 20"
         data-aide1="Traduis signe par signe, de gauche à droite, sans rien ajouter."
         data-aide2="Dans chaque ligne, lequel des signes range, et lequel compare ?"
         data-aide3="Chaque ligne de Python a un seul signe = tout seul : celui qui range."
@@ -5678,10 +5767,9 @@ print(est_membre or est_invite and a_permis)</pre>
           </li>
           <li
             data-element="c"
-            data-retour="Relis ta ligne signe par signe : lequel range, lequel compare ?"
-            data-erreur="E5"
-            data-si-e5="absent = not inscrit or not invite|absent = not inscrit or invite"
-            data-retour-e5="Ta ligne garde-t-elle les parenthèses du pseudo-code ?"
+            data-retour="Que renverse NON, en pseudo-code : un seul nom, ou toute la parenthèse ? Et ta ligne ?"
+            data-si-portee="absent = not inscrit or not invite|absent = not inscrit or invite"
+            data-retour-portee="Ta ligne garde-t-elle les parenthèses du pseudo-code ?"
           >
             <span class="mono">absent ← NON (inscrit OU invite)</span>
           </li>
@@ -5689,10 +5777,10 @@ print(est_membre or est_invite and a_permis)</pre>
             data-element="d"
             data-retour="Relis ta ligne signe par signe : lequel range, lequel compare ?"
             data-erreur="E1"
-            data-si-e1="complet = places = 0"
+            data-si-e1="ferme = heure = 20"
             data-retour-e1="Combien de fois ta ligne range-t-elle ? Et celle en pseudo-code ?"
           >
-            <span class="mono">complet ← places = 0</span>
+            <span class="mono">ferme ← heure = 20</span>
           </li>
         </ul>
       </div>
@@ -5745,10 +5833,9 @@ print(est_membre or est_invite and a_permis)</pre>
           </li>
           <li
             data-element="b"
-            data-retour="Relis ta ligne signe par signe : lequel range, lequel compare ?"
-            data-erreur="E5"
-            data-si-e5="calme = not bruit or not foule|calme = not bruit or foule"
-            data-retour-e5="Ta ligne garde-t-elle les parenthèses du pseudo-code ?"
+            data-retour="Que renverse NON, en pseudo-code : un seul nom, ou toute la parenthèse ? Et ta ligne ?"
+            data-si-portee="calme = not bruit or not foule|calme = not bruit or foule"
+            data-retour-portee="Ta ligne garde-t-elle les parenthèses du pseudo-code ?"
           >
             <span class="mono">calme ← NON (bruit OU foule)</span>
           </li>
@@ -5796,7 +5883,10 @@ print(est_membre or est_invite and a_permis)</pre>
           L’ordre de Python est redonné là où un exercice, un déroulé, une prédiction d’atelier ou
           une question du manifeste en dépend, comme le demande la preuve du bloc ; l’écran qui le
           donne (ET8, « La place de Camille ») le montre après sa prédiction. Le pari d’ET1 et la
-          prédiction du parking viennent avant toute règle.
+          prédiction du parking viennent avant toute règle ; une prédiction fausse, posée avant sa
+          règle, n’envoie pas d’erreur critique au bilan, comme les essais du prétest. Une erreur
+          critique ne part que pour la faute que dit son libellé : un not mal porté, un seuil exclu
+          accepté à tort ou le contraire d’un or mal écrit reçoivent leur retour, sans erreur.
         </li>
         <li>
           Outils propres à la fiche : une ligne de Python à écrire est lue comme Python la lit, puis
@@ -5832,7 +5922,7 @@ print(est_membre or est_invite and a_permis)</pre>
         "objectif": "Tu sais comparer deux valeurs et dire si le résultat est vrai ou faux. Tu sais combiner plusieurs comparaisons pour traduire une règle écrite en français, et vérifier ta traduction sur les valeurs des seuils. Tu sais dire dans quel ordre Python calcule une expression qui mêle calculs, comparaisons et combinaisons. Tu sais écrire le contraire d'une règle sans te tromper.",
         "prerequis": ["B19", "B20", "B21", "B22", "B23"],
         "pont": 9,
-        "contexte_ia": "Bloc B24 « Comparer et combiner : comparaisons, opérateurs logiques » (DWWM), quatrième bloc de la partie « Les données et les calculs » du module « Introduction à la programmation ». Type règles et cas, et systèmes : l’apprenant compare deux valeurs, traduit une règle écrite en français, l’essaie sur ses seuils, dit dans quel ordre Python réduit une expression mêlée, écrit le contraire d’une règle. Prérequis : « Calculer : opérateurs arithmétiques et priorités » (expression et affectation, priorité des calculs, % pour pair, impair et dernier chiffre), « Types et conversions » (bool, int, float, str, input rend une chaîne, TypeError), « Variables et affectation », « Python sur son poste », « Algorithme et programme » (erreur de logique contre erreur d’exécution, pseudo-code) et, du module précédent, les tables de vérité de ET, OU, NON et le OU inclusif.\n\nFil rouge : Lina organise le covoiturage de son club. depart.py : plaque 4827, dernier chiffre 7, plaque_paire = dernier % 2 == 0 (False), jour 14, jour_pair (True), plaque_paire == jour_pair (False) : la voiture de Karim ne roule pas ; Inès, 19 ans, permis : age >= 18 and a_permis (True). L’énigme : pour conduire, être membre ou invité, et avoir le permis ; est_membre or est_invite and a_permis, avec True, False, False, affiche True, et accepte Sofia qui n’a pas le permis ; (est_membre or est_invite) and a_permis vaut False. Atelier : conducteurs.py avec plaque 3652, jour 21, 18 ans, permis ; huit valeurs, un bloc de tests, Peut conduire : True puis Tests réussis ; puis = à la place de == dans la ligne de plaque_paire (SyntaxError sur cette ligne), et > à la place de >= dans celle de peut_conduire (aucun message sur la ligne, un test échoue). Schéma final : 6 - 5 > 0 and not False affiche True.\n\nModèle : une comparaison (== != < <= > >=) est une expression booléenne, elle vaut True ou False et se range sous un nom ; = range, == compare ; n == 15 seul sur une ligne d’un fichier ne change rien. =<, =>, <> sont des SyntaxError. Un = à la place de == : SyntaxError s’il a un calcul à sa gauche, accepté sans message s’il a un nom (complet = places = 0 range 0 sous les deux noms). Au moins : >= ; plus de : > ; au plus : <= ; moins de : < ; on essaie le seuil, la valeur juste avant et la valeur juste après. Un int et un float se comparent par leur valeur ; deux chaînes, caractère par caractère, casse et espaces compris. Un texte et un nombre : == vaut False et != vaut True, en silence ; < <= > >= donnent une TypeError. and : les deux côtés vrais ; or : au moins un, les deux compris ; not renverse. Chaque côté d’un and ou d’un or est une comparaison complète : x == 1 or 2 est accepté mais ne rend pas un booléen ; x > 2 and < 10 est une SyntaxError. 18 <= age < 26 équivaut à 18 <= age and age < 26. n % 2 == 0 dit que n est pair ; deux booléens se comparent avec ==. Ordre : parenthèses, calculs, comparaisons, not, and, or. Contraire : >= et <, <= et >, == et != ; not (a and b) vaut not a or not b, not (a or b) vaut not a and not b ; aucune écriture n’est plus rapide.\n\nLes cinq erreurs critiques. E1 : confondre = et ==. E2 : croire que 5 == \"5\" est vrai, ou que cette ligne fait planter le programme. E3 : lire a or b and c de gauche à droite, ou écrire x == 1 or 2 pour « x vaut 1 ou 2 ». E4 : traduire « au moins 18 » par > 18, sans essayer 18. E5 : croire que le contraire de a and b est not a and not b.\n\nUne réponse Solide dit la règle, pas seulement le résultat, quand la question demande d’expliquer : ce que compare le signe, ce qui passe en premier, le cas qui montre la faute. Plusieurs écritures sont justes : côtés échangés, parenthèses inutiles, comparaison enchaînée ou écrite avec and, age > 17 pour age >= 18 quand l’âge est entier. L’ordre de Python est donné avec chaque question qui en dépend : ne demande pas de le réciter. Hors du bloc, à ne pas exiger : if, comparer deux chaînes avec <, in, l’évaluation paresseuse de and et or et la valeur qu’ils rendent, True et False comptés 1 et 0, comparer deux floats calculés avec ==, le OU exclusif, comparer des dates.",
+        "contexte_ia": "Bloc B24 « Comparer et combiner : comparaisons, opérateurs logiques » (DWWM), quatrième bloc de la partie « Les données et les calculs » du module « Introduction à la programmation ». Type règles et cas, et systèmes : l’apprenant compare deux valeurs, traduit une règle écrite en français, l’essaie sur ses seuils, dit dans quel ordre Python réduit une expression mêlée, écrit le contraire d’une règle. Prérequis : « Calculer : opérateurs arithmétiques et priorités » (expression et affectation, priorité des calculs, % pour pair, impair et dernier chiffre), « Types et conversions » (bool, int, float, str, input rend une chaîne, TypeError), « Variables et affectation », « Python sur son poste », « Algorithme et programme » (erreur de logique contre erreur d’exécution, pseudo-code) et, du module précédent, les tables de vérité de ET, OU, NON et le OU inclusif.\n\nFil rouge : Lina organise le covoiturage de son club. depart.py : plaque 4827, dernier chiffre 7, plaque_paire = dernier % 2 == 0 (False), jour 14, jour_pair (True), plaque_paire == jour_pair (False) : la voiture de Karim ne roule pas ; Inès, 19 ans, permis : age >= 18 and a_permis (True). L’énigme : au club (en plus de la loi, 18 ans et le permis), pour conduire, être membre ou invité, et avoir le permis ; est_membre or est_invite and a_permis, avec True, False, False, affiche True, et accepte Sofia qui n’a pas le permis ; (est_membre or est_invite) and a_permis vaut False. Atelier : conducteurs.py avec plaque 3652, jour 21, 18 ans, permis ; huit valeurs, un bloc de tests, Peut conduire : True puis Tests réussis ; puis = à la place de == dans la ligne de plaque_paire (SyntaxError sur cette ligne), et > à la place de >= dans celle de peut_conduire (aucun message sur la ligne, un test échoue). Schéma final : (adulte or moniteur) and canoes - loues >= 2, avec un adulte, pas de moniteur, 6 canoës dont 5 loués : (True or False) and 6 - 5 >= 2 affiche False.\n\nModèle : une comparaison (== != < <= > >=) est une expression booléenne, elle vaut True ou False et se range sous un nom ; = range, == compare ; n == 15 seul sur une ligne d’un fichier ne change rien. =<, =>, <> sont des SyntaxError. Un = à la place de == : SyntaxError s’il a un calcul à sa gauche, accepté sans message s’il a un nom (complet = places = 0 range 0 sous les deux noms). Au moins : >= ; plus de : > ; au plus : <= ; moins de : < ; on essaie le seuil, la valeur juste avant et la valeur juste après. Un int et un float se comparent par leur valeur ; deux chaînes, caractère par caractère, casse et espaces compris. Un texte et un nombre : == vaut False et != vaut True, en silence ; < <= > >= donnent une TypeError. and : les deux côtés vrais ; or : au moins un, les deux compris ; not renverse. Chaque côté d’un and ou d’un or est une comparaison complète : x == 1 or 2 est accepté mais ne rend pas un booléen ; x > 2 and < 10 est une SyntaxError. 18 <= age < 26 équivaut à 18 <= age and age < 26. n % 2 == 0 dit que n est pair ; deux booléens se comparent avec ==. Ordre : parenthèses, calculs, comparaisons, not, and, or. Contraire : >= et <, <= et >, == et != ; not (a and b) vaut not a or not b, not (a or b) vaut not a and not b ; aucune écriture n’est plus rapide.\n\nLes cinq erreurs critiques. E1 : confondre = et ==. E2 : croire que 5 == \"5\" est vrai, ou que cette ligne fait planter le programme. E3 : lire a or b and c de gauche à droite, ou écrire x == 1 or 2 pour « x vaut 1 ou 2 ». E4 : traduire « au moins 18 » par > 18, sans essayer 18. E5 : croire que le contraire de a and b est not a and not b.\n\nUne réponse Solide dit la règle, pas seulement le résultat, quand la question demande d’expliquer : ce que compare le signe, ce qui passe en premier, le cas qui montre la faute. Plusieurs écritures sont justes : côtés échangés, parenthèses inutiles, comparaison enchaînée ou écrite avec and, age > 17 pour age >= 18 quand l’âge est entier. L’ordre de Python est donné avec chaque question qui en dépend : ne demande pas de le réciter. Hors du bloc, à ne pas exiger : if, comparer deux chaînes avec <, in, l’évaluation paresseuse de and et or et la valeur qu’ils rendent, True et False comptés 1 et 0, comparer deux floats calculés avec ==, le OU exclusif, comparer des dates.",
         "sources": [
           {
             "id": "S1",
@@ -5872,7 +5962,7 @@ print(est_membre or est_invite and a_permis)</pre>
           },
           {
             "id": "ET3",
-            "titre": "Un texte, un âge, un refus",
+            "titre": "Un texte, des lits, un refus",
             "type": "pretest"
           },
           {
@@ -6021,8 +6111,8 @@ print(est_membre or est_invite and a_permis)</pre>
           {
             "id": "B24-R5",
             "erreurs": ["E5"],
-            "question": "Une alarme est armée si porte_fermee and code_bon. Écris la règle qui dit qu’elle ne l’est pas, sans not devant une parenthèse, et donne sa valeur dans les quatre cas : porte fermée ou non, code bon ou non.",
-            "attendu": "not porte_fermee or not code_bon. Porte ouverte et mauvais code : True. Porte ouverte et bon code : True. Porte fermée et mauvais code : True. Porte fermée et bon code : False. Déduit de l’étape « Ceux qu’on refuse »."
+            "question": "Une alarme est armée si porte_fermee and code_bon. Écris la règle qui dit qu’elle ne l’est pas, sans not devant une parenthèse. Que vaut ta règle quand la porte est fermée et le code mauvais ?",
+            "attendu": "not porte_fermee or not code_bon. Porte fermée et code mauvais : True. Déduit de l’étape « Ceux qu’on refuse »."
           },
           {
             "id": "B24-R6",
@@ -6060,7 +6150,7 @@ print(est_membre or est_invite and a_permis)</pre>
             "id": "B24-Q5",
             "erreurs": ["E2"],
             "question": "On tape 15 quand note = input(\"Note : \") s’exécute. Que fait Python de la ligne print(note > 10), et comment corriger la première ligne ?",
-            "attendu": "Une TypeError : note désigne un texte, et Python ne sait pas ranger un texte avant ou après un nombre. On écrit note = int(input(\"Note : \")). Déduit de l’étape « Des valeurs de types différents »."
+            "attendu": "Une TypeError : note désigne un texte, et Python ne sait pas dire si un texte est plus grand qu’un nombre. On écrit note = int(input(\"Note : \")). Déduit de l’étape « Des valeurs de types différents »."
           },
           {
             "id": "B24-Q6",
@@ -6203,7 +6293,7 @@ print(est_membre or est_invite and a_permis)</pre>
             "forme": "hors_champ",
             "erreurs": [],
             "consigne": "On lance print(\"10\" < \"9\"). Les deux valeurs sont des textes. Que te manque-t-il pour donner la réponse sans lancer la ligne ?",
-            "attendu": "La règle qui dit comment Python range deux textes l’un par rapport à l’autre. Le cours dit quand deux textes sont égaux, et qu’un texte et un nombre ne se rangent pas ; il ne dit rien de < entre deux textes. Déduit de l’étape « Des valeurs de types différents »."
+            "attendu": "La règle qui dit lequel de deux textes est le plus petit. Le cours dit quand deux textes sont égaux, et que < entre un texte et un nombre donne une TypeError ; il ne dit rien de < entre deux textes. Déduit de l’étape « Des valeurs de types différents »."
           }
         ],
         "pratique": [
@@ -6286,7 +6376,7 @@ print(est_membre or est_invite and a_permis)</pre>
           {
             "id": "B24-K6",
             "recto": "Que donne 9 < \"9\" ?",
-            "verso": "Une TypeError : un nombre et un texte ne se rangent pas l’un par rapport à l’autre. Déduit de l’étape « Des valeurs de types différents »."
+            "verso": "Une TypeError : Python ne sait pas dire lequel est le plus grand, d’un nombre et d’un texte. Déduit de l’étape « Des valeurs de types différents »."
           },
           {
             "id": "B24-K7",
@@ -10883,7 +10973,7 @@ print(est_membre or est_invite and a_permis)</pre>
         const PISTES = {
           seuil: 'Les deux valeurs sont égales : ce signe accepte-t-il l’égalité ?',
           signe: 'Que demande ce signe, lu en français ?',
-          type: 'Ces deux valeurs sont-elles de la même sorte, au caractère près ?',
+          type: 'Deux nombres, deux textes, ou un de chaque ? Comment Python les compare-t-il ?',
           deux: 'Que vaut chaque côté ? Puis, que demande le mot du milieu ?',
           rang: 'D’après l’ordre des calculs, que fait Python en premier, et en dernier ?',
         }
