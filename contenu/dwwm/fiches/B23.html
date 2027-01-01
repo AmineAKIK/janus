@@ -2277,7 +2277,7 @@ Trajet : 2 h 30 min
         <div
           class="ex"
           data-widget="pari"
-          data-apres="Garde ta réponse en tête : le compte des marcheurs reviendra."
+          data-apres="Lina lance la ligne : le nombre affiché lui dira combien de marcheurs attendre."
         >
           <p class="q">À ton avis, qu’affiche cette ligne ?</p>
           <ul class="options">
@@ -2312,8 +2312,8 @@ Trajet : 2 h 30 min
         <ul>
           <li>calculer avec Python, y compris le quotient et le reste d’une division ;</li>
           <li>
-            dire dans quel ordre une expression est calculée, ce qu’elle vaut, et si le résultat est
-            un entier ou un nombre à virgule ;
+            dire dans quel ordre Python fait les calculs d’une ligne, ce qu’elle vaut, et si le
+            résultat est un entier ou un nombre à virgule ;
           </li>
           <li>arrondir un résultat pour l’afficher ;</li>
           <li>écrire plus court une variable qui se met à jour.</li>
@@ -2352,11 +2352,9 @@ Trajet : 2 h 30 min
     <template data-etape="ET3">
       <div data-ecran="Huit euros à quatre">
         <p class="accroche">
-          Trois lignes du dimanche matin, avec des signes que tu découvres peut-être. Se tromper est
-          normal : réponds au mieux, ou « Je ne sais pas » ; les réponses viennent après la
-          troisième ligne.
+          Quatre randonneurs se partagent un parking à 8 euros. Réponds, ou choisis « Je ne sais pas
+          ».
         </p>
-        <p>Quatre randonneurs se partagent un parking à 8 euros.</p>
         <div
           class="ex"
           data-widget="choix"
@@ -2392,8 +2390,8 @@ Trajet : 2 h 30 min
       <div data-ecran="Neuf gourdes">
         <p class="accroche">
           Lina range 9 gourdes dans des sacs, deux par sac, et tape une ligne avec
-          <span class="mono">%</span>, le signe qui donnait les minutes dans
-          <span class="mono">trajet.py</span>.
+          <span class="mono">%</span>, le signe qui, dans <span class="mono">trajet.py</span>,
+          tirait 30 minutes de 150 : <span class="mono">150 % 60</span>.
         </p>
         <div
           class="ex"
@@ -2596,7 +2594,7 @@ Trajet : 2 h 30 min
           data-prediction
           data-id="dix-a-deux"
           data-reponse="float"
-          data-aide1="Lina a vu sa part de 45 euros s’afficher 11.25. De quel type était ce nombre ?"
+          data-aide1="45 / 4 affiche 11.25. De quel type est ce nombre ?"
           data-aide2="Le même signe rend-il une fois un type, une fois un autre ?"
           data-explication="5.0 : le signe / rend un float, un nombre à virgule, dans tous les cas."
           data-variante-enonce="Trois conducteurs se partagent 12 euros. Lina tape 12 / 3. Qu’affiche l’interpréteur ?"
@@ -2706,8 +2704,10 @@ Trajet : 2 h 30 min
         <p>
           <span class="mono">//</span> <strong>n’arrondit pas au plus proche</strong> : 2.75 est
           plus près de 3, et <span class="mono">11 // 4</span> vaut 2. Entre deux
-          <span class="mono">int</span>, le résultat est un <span class="mono">int</span>. Ici,
-          comme dans tout le covoiturage, les deux nombres sont positifs.
+          <span class="mono">int</span>, le résultat est un <span class="mono">int</span> :
+          <span class="mono">28 // 7</span> vaut 4, là où <span class="mono">/</span> rend toujours
+          un float, <span class="mono">28 / 7</span> vaut 4.0. Ici, comme dans tout le covoiturage,
+          les deux nombres sont positifs.
         </p>
         <p>
           Pour te le représenter : on remplit une voiture avant d’ouvrir la suivante, et
@@ -2867,19 +2867,11 @@ Trajet : 2 h 30 min
 &gt;&gt;&gt; 4827 % 10
 7
 &gt;&gt;&gt; 4827 // 10
-482
-&gt;&gt;&gt; 4827 % 2
-1</pre>
+482</pre>
         <p>
           On compte par paquets de dix : 4827 = 482 × 10 + 7. Le reste d’une division par 10 est
           donc <strong>le dernier chiffre</strong> d’un nombre entier, et le quotient est
           <strong>le nombre sans ce chiffre</strong>.
-        </p>
-        <p>
-          Par paquets de deux, le reste ne peut valoir que 0 ou 1 :
-          <span class="mono">n % 2</span> vaut 0 quand <span class="mono">n</span> est
-          <strong>pair</strong>, 1 quand il est <strong>impair</strong>.
-          <span class="mono">8 % 2</span> vaut 0 ; la plaque de Karim, impaire, donne 1.
         </p>
         <div
           class="ex"
@@ -2889,13 +2881,13 @@ Trajet : 2 h 30 min
           data-aide1="Par paquets de dix, 5316 donne 531 paquets, et autre chose."
           data-aide2="Le chiffre cherché est-il dans les paquets, ou en dehors ?"
           data-explication="print(5316 % 10) affiche 6 : 5316 = 531 × 10 + 6."
-          data-variante-enonce="Quelle ligne affiche 0 si 5316 est pair, et 1 s’il est impair ?"
-          data-variante-reponse="mod"
-          data-variante-options="div=print(5316 // 2)|dix=print(5316 % 10)|mod=print(5316 % 2)"
-          data-variante-retours="div=Ce signe compte des paquets : combien en trouve-t-il ?|dix=Par paquets de combien faut-il compter, pour savoir si un nombre est pair ?"
-          data-variante-aide1="Un nombre pair se range par deux, sans rien laisser."
-          data-variante-aide2="Quel signe donne ce qui reste hors des paquets ?"
-          data-variante-explication="print(5316 % 2) affiche 0 : 5316 est pair."
+          data-variante-enonce="Quelle ligne affiche 531, la plaque 5316 sans son dernier chiffre ?"
+          data-variante-reponse="div"
+          data-variante-options="mod=print(5316 % 10)|div=print(5316 // 10)|deux=print(5316 // 2)"
+          data-variante-retours="mod=Ce signe donne-t-il les paquets, ou ce qui reste en dehors ?|deux=Par paquets de combien faut-il compter, pour isoler un chiffre ?"
+          data-variante-aide1="531 compte-t-il des paquets, ou ce qui reste en dehors ?"
+          data-variante-aide2="Quel signe donne le quotient ?"
+          data-variante-explication="print(5316 // 10) affiche 531 : 5316 = 531 × 10 + 6."
         >
           <p class="q">
             La plaque de Camille porte le nombre 5316. Quelle ligne affiche le chiffre 6 ?
@@ -2914,6 +2906,56 @@ Trajet : 2 h 30 min
             >
               <span class="mono">print(5316 / 10)</span>
             </li>
+          </ul>
+        </div>
+      </div>
+      <div data-ecran="Une voiture sur deux">
+        <p class="accroche">
+          Les jours de pollution, les plaques paires roulent un jour, les plaques impaires le
+          lendemain. Lina cherche de quelle sorte est la plaque de Karim, 4827.
+        </p>
+        <pre class="listing">
+&gt;&gt;&gt; 4827 % 2
+1
+&gt;&gt;&gt; 8 % 2
+0</pre>
+        <p>
+          Par paquets de deux, le reste ne peut valoir que 0 ou 1 :
+          <span class="mono">n % 2</span> vaut 0 quand <span class="mono">n</span> est
+          <strong>pair</strong>, 1 quand il est <strong>impair</strong>. La plaque de Karim,
+          impaire, donne 1.
+        </p>
+        <div
+          class="ex"
+          data-widget="choix"
+          data-id="plaque-paire"
+          data-reponse="mod"
+          data-aide1="Un nombre pair se range par deux, sans rien laisser."
+          data-aide2="Quel signe donne ce qui reste hors des paquets ?"
+          data-explication="print(5316 % 2) affiche 0 : 5316 est pair."
+          data-variante-enonce="Un dossier porte le numéro 2609. Qu’affiche print(2609 % 2) ?"
+          data-variante-reponse="un"
+          data-variante-options="un=1|zero=0|moitie=1304"
+          data-variante-retours="zero=2609 se range-t-il par deux, sans rien laisser ?|moitie=Est-ce le nombre de paquets de deux, ou ce qui reste en dehors ?"
+          data-variante-aide1="Combien de restes sont possibles, par paquets de deux ?"
+          data-variante-aide2="2608 est pair : qu’y a-t-il de plus dans 2609 ?"
+          data-variante-explication="1 : 2609 est impair, 2609 = 1304 × 2 + 1."
+        >
+          <p class="q">Quelle ligne affiche 0 si 5316 est pair, et 1 s’il est impair ?</p>
+          <ul class="options">
+            <li
+              data-option="div"
+              data-retour="Ce signe compte des paquets : combien en trouve-t-il ?"
+            >
+              <span class="mono">print(5316 // 2)</span>
+            </li>
+            <li
+              data-option="dix"
+              data-retour="Par paquets de combien faut-il compter, pour savoir si un nombre est pair ?"
+            >
+              <span class="mono">print(5316 % 10)</span>
+            </li>
+            <li data-option="mod"><span class="mono">print(5316 % 2)</span></li>
           </ul>
         </div>
       </div>
@@ -2981,7 +3023,7 @@ ZeroDivisionError: division by zero</pre>
     </template>
 
     <template data-etape="ET6">
-      <div data-ecran="Le compte des marcheurs">
+      <div data-ecran="Deux cartes à 3 euros">
         <p class="accroche">
           La caisse du club contient 10 euros. Lina achète 2 cartes à 3 euros, et calcule ce qui
           reste en une ligne.
@@ -3009,7 +3051,7 @@ ZeroDivisionError: division by zero</pre>
           <ul class="options">
             <li
               data-option="vingtquatre"
-              data-retour="Lina a-t-elle payé 3 euros pour chacun des 8 euros restants ?"
+              data-retour="Lina a-t-elle dépensé 2 euros, ou le prix de deux cartes ?"
               data-erreur="E3"
             >
               24
@@ -3562,8 +3604,8 @@ NameError: name 'total' is not defined</pre>
       <div data-ecran="Le soir, sur papier">
         <p class="accroche">
           Le soir de la sortie, Lina fait les comptes : 45 euros de frais, 50 euros d’essence, puis
-          le stationnement, deux tickets à 5 euros et la moitié d’un ticket à 10 euros. Trois
-          conducteurs se partagent le tout.
+          deux tickets de stationnement à 5 euros, et de l’eau : 10 marcheurs, une bouteille à 1
+          euro pour deux. Trois conducteurs se partagent le tout.
         </p>
         <pre class="listing">
 1  total = 45
@@ -3992,7 +4034,7 @@ print("Tests réussis")</pre>
     </template>
 
     <template data-etape="ET13">
-      <div data-ecran="Trois voitures, deux vélos, de nouveau">
+      <div data-ecran="Le compte des marcheurs">
         <p class="accroche">
           Retour à la ligne de Lina, pour trois voitures de 4 personnes et 2 personnes à vélo.
         </p>
@@ -4722,9 +4764,10 @@ print("Tests réussis")</pre>
           <li
             data-element="d"
             data-court="9 - 6 / 2"
-            data-pas="9 - 3.0|9 - 3"
+            data-pas="9 - 3.0"
             data-accepte="6.0"
             data-retour="Quel calcul Python fait-il en premier ? Que vaut-il ?"
+            data-pas-entier="9 - 3"
             data-si-e1="6"
             data-retour-e1="Comment Python écrit-il ce que rend le signe / ?"
             data-erreur="E1"
@@ -4737,7 +4780,7 @@ print("Tests réussis")</pre>
           <li
             data-element="e"
             data-court="4 + 3 * 5"
-            data-pas="4 + 15|4 + 15.0"
+            data-pas="4 + 15"
             data-accepte="19"
             data-retour="Quel calcul Python fait-il en premier ? Que vaut-il ?"
             data-si-e3="35"
@@ -4782,9 +4825,10 @@ print("Tests réussis")</pre>
           <li
             data-element="i"
             data-court="24 / 4 / 2"
-            data-pas="6.0 / 2|6 / 2"
+            data-pas="6.0 / 2"
             data-accepte="3.0"
             data-retour="Quel calcul Python fait-il en premier ? Que vaut-il ?"
+            data-pas-entier="6 / 2"
             data-si-e1="3"
             data-retour-e1="Comment Python écrit-il ce que rend le signe / ?"
             data-erreur="E1"
@@ -4866,9 +4910,10 @@ print("Tests réussis")</pre>
           <li
             data-element="a"
             data-court="36 / 3 / 2"
-            data-pas="12.0 / 2|12 / 2"
+            data-pas="12.0 / 2"
             data-accepte="6.0"
             data-retour="Quel calcul Python fait-il en premier ? Que vaut-il ?"
+            data-pas-entier="12 / 2"
             data-si-e1="6"
             data-retour-e1="Comment Python écrit-il ce que rend le signe / ?"
             data-erreur="E1"
@@ -4976,9 +5021,10 @@ print("Tests réussis")</pre>
           <li
             data-element="k"
             data-court="8 + 6 / 3"
-            data-pas="8 + 2.0|8 + 2"
+            data-pas="8 + 2.0"
             data-accepte="10.0"
             data-retour="Quel calcul Python fait-il en premier ? Que vaut-il ?"
+            data-pas-entier="8 + 2"
             data-si-e1="10"
             data-retour-e1="Comment Python écrit-il ce que rend le signe / ?"
             data-erreur="E1"
@@ -5019,7 +5065,7 @@ print("Tests réussis")</pre>
         data-aide1="Dans chaque ligne, cherche le rang de chaque signe."
         data-aide2="Au même rang, quel calcul est le plus à gauche ?"
         data-aide3="Une paire de parenthèses entoure un seul signe et ses deux nombres ; le second signe reste dehors."
-        data-justifier="Pour rendre visible l’ordre de 30 - 12 - 8, un collègue écrit 30 - (12 - 8). A-t-il raison ? Explique."
+        data-justifier="Pour rendre visible l’ordre de 30 - 12 - 8, un collègue écrit 30 - (12 - 8). A-t-il raison ? Explique. Priorités : parenthèses, puis **, puis * / // %, puis + - ; à égalité, de gauche à droite."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5093,7 +5139,7 @@ print("Tests réussis")</pre>
         data-aide1="Dans chaque ligne, cherche le rang de chaque signe."
         data-aide2="Au même rang, quel calcul est le plus à gauche ?"
         data-aide3="Une paire de parenthèses entoure un seul signe et ses deux nombres ; le second signe reste dehors."
-        data-justifier="Pour rendre visible l’ordre de 40 // 5 * 2, une collègue écrit 40 // (5 * 2). A-t-elle raison ? Explique."
+        data-justifier="Pour rendre visible l’ordre de 40 // 5 * 2, une collègue écrit 40 // (5 * 2). A-t-elle raison ? Explique. Priorités : parenthèses, puis **, puis * / // %, puis + - ; à égalité, de gauche à droite."
       >
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -5540,11 +5586,12 @@ print("Tests réussis")</pre>
           prétest y sont rangées.
         </li>
         <li>
-          Dix-huit exercices du cours (ET4 trois, ET5 cinq, ET6 trois, ET7 deux, ET8 trois, ET13
-          deux), dont cinq prédictions posées avant le texte qui y répond. Les seize exercices d’ET4
-          à ET8 ont chacun leur autre cas. Les trois essais du prétest (p1 pour E1, p2 pour E2, p3
-          pour E4) sont repris à la fin de l’écran qui en donne l’idée, seulement si l’essai était
-          faux. Le pari porte sur E3 ; E5 est tenté par la prédiction de « Deux petits tickets ».
+          Dix-neuf exercices du cours (ET4 trois, ET5 six, ET6 trois, ET7 deux, ET8 trois, ET13
+          deux), dont cinq prédictions posées avant le texte qui y répond. Les dix-sept exercices
+          d’ET4 à ET8 ont chacun leur autre cas. Les trois essais du prétest (p1 pour E1, p2 pour
+          E2, p3 pour E4) sont repris à la fin de l’écran qui en donne l’idée, seulement si l’essai
+          était faux. Le pari porte sur E3 ; E5 est tenté par la prédiction de « Deux petits tickets
+          ».
         </li>
         <li>
           Chaque valeur, chaque sortie et chaque message montrés ont été exécutés avec python3
@@ -5554,8 +5601,8 @@ print("Tests réussis")</pre>
         <li>
           L’ordre des calculs est redonné là où un exercice, un déroulé, une prédiction d’atelier ou
           une question du manifeste en dépend, comme le demande la preuve du bloc ; en ET4 et ET5,
-          aucun calcul n’a deux signes, et l’écran qui le donne (ET6, « Le compte des marcheurs »)
-          le montre après sa prédiction.
+          aucun calcul n’a deux signes, et l’écran qui le donne (ET6, « Deux cartes à 3 euros ») le
+          montre après sa prédiction.
         </li>
         <li>
           Outils propres à la fiche : la liste à choisir (sorte) demande aussi, quand la ligne le
@@ -5725,14 +5772,14 @@ print("Tests réussis")</pre>
             "id": "PR1-5",
             "item": "PR1-5",
             "erreurs": ["E3"],
-            "question": "Pour rendre visible l’ordre de 30 - 12 - 8, un collègue écrit 30 - (12 - 8). A-t-il raison ? Explique.",
+            "question": "Pour rendre visible l’ordre de 30 - 12 - 8, un collègue écrit 30 - (12 - 8). A-t-il raison ? Explique. Priorités : parenthèses, puis **, puis * / // %, puis + - ; à égalité, de gauche à droite.",
             "attendu": "Non. Au même rang, Python calcule de gauche à droite : 30 - 12 d’abord, 18, puis 18 - 8, 10. Ses parenthèses font passer 12 - 8 en premier : 30 - 4, 26. Déduit de l’étape « L’ordre des calculs »."
           },
           {
             "id": "PR1-5:variante",
             "item": "PR1-5",
             "erreurs": ["E3"],
-            "question": "Pour rendre visible l’ordre de 40 // 5 * 2, une collègue écrit 40 // (5 * 2). A-t-elle raison ? Explique.",
+            "question": "Pour rendre visible l’ordre de 40 // 5 * 2, une collègue écrit 40 // (5 * 2). A-t-elle raison ? Explique. Priorités : parenthèses, puis **, puis * / // %, puis + - ; à égalité, de gauche à droite.",
             "attendu": "Non. // et * ont le même rang : Python calcule de gauche à droite, 40 // 5 d’abord, 8, puis 8 * 2, 16. Ses parenthèses font passer 5 * 2 en premier : 40 // 10, 4. Déduit de l’étape « L’ordre des calculs »."
           },
           {
@@ -5811,7 +5858,7 @@ print("Tests réussis")</pre>
             "id": "B23-Q4",
             "erreurs": [],
             "question": "(1) km = 40 (2) jours = 0 (3) print(km // jours). Que montre le terminal, et à quelle ligne ? Chaque numéro ouvre une ligne du fichier.",
-            "attendu": "Une ZeroDivisionError, à la ligne (3) : la division par zéro est impossible, avec // comme avec /. C’est une erreur d’exécution. Déduit de l’étape « Des voitures pleines »."
+            "attendu": "Une ZeroDivisionError, à la ligne (3) : la division par zéro est impossible, avec // comme avec /. Déduit de l’étape « Des voitures pleines »."
           },
           {
             "id": "B23-Q5",
@@ -10038,12 +10085,18 @@ print("Tests réussis")</pre>
             },
           }
           // La valeur d'abord : elle dit l'erreur critique ; puis l'étape, puis la sorte.
+          // `data-pas-entier` : l'étape écrite avec l'entier que / ne rend jamais (E1).
+          const sansPointDecimal = (L) =>
+            L.li.dataset.pasEntier &&
+            L.pas.norme(L.pas.champ.value) === L.pas.norme(L.li.dataset.pasEntier)
           const diagnostic = (L) => {
             const tapeFaux = [L.valeur, L.pas].filter((x) => x && !x.juste())[0]
             const connue =
               tapeFaux && tapeFaux === L.valeur
                 ? prevue(L.li, tapeFaux.norme(tapeFaux.champ.value), tapeFaux.norme)
-                : null
+                : tapeFaux && sansPointDecimal(L)
+                  ? { e: 'E1', m: L.li.dataset.retourE1 }
+                  : null
             return { tapeFaux, connue, virgule: tapeFaux && /\d,\d/.test(tapeFaux.champ.value) }
           }
           const erreurDe = (L) => {
