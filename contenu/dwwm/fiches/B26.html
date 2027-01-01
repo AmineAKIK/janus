@@ -4701,8 +4701,15 @@ print("Coup d'envoi")</pre>
         <p class="discret">Tu es ici : buvette.py affiche ses trois parties, sans erreur.</p>
         <p>
           Ces tests regardent ce que désignent tes variables une fois les boucles finies.
-          Compare-les à ce que tu as écrit.
+          Compare-les à ce que tu as écrit :
         </p>
+        <div
+          class="outil"
+          data-widget="note"
+          data-cle="dernieres"
+          data-relire="Avant le coup d’envoi"
+          data-etiquette="Ta note : les valeurs à la fin du programme"
+        ></div>
         <p>
           Colle ce bloc à la fin du fichier, au bord, sans le modifier. Enregistre, relance, et lis
           la dernière ligne du terminal.
@@ -4802,6 +4809,26 @@ while i &gt; 0:
             </details>
           </details>
         </details>
+        <p>Et voici la cagnotte de buvette.py dans les deux écritures, sans le nombre de matchs.</p>
+        <p>En pseudo-code :</p>
+        <pre
+          class="listing"
+          data-lecture="Au bord : cagnotte ← 0 . Au bord : TANT QUE cagnotte &lt; 200 FAIRE . Quatre espaces : cagnotte ← cagnotte + 15 . Au bord : FIN TANT QUE . Au bord : AFFICHER cagnotte ."
+        >
+cagnotte ← 0
+TANT QUE cagnotte &lt; 200 FAIRE
+<i hidden>····</i>    cagnotte ← cagnotte + 15
+FIN TANT QUE
+AFFICHER cagnotte</pre>
+        <p>En Python :</p>
+        <pre
+          class="listing"
+          data-lecture="Au bord : cagnotte = 0 . Au bord : while cagnotte &lt; 200: . Quatre espaces : cagnotte += 15 . Au bord : print(cagnotte) ."
+        >
+cagnotte = 0
+while cagnotte &lt; 200:
+<i hidden>····</i>    cagnotte += 15
+print(cagnotte)</pre>
       </div>
     </template>
 
@@ -11422,6 +11449,19 @@ AFFICHER "Rangé"</pre>
          */
         function note(n) {
           const cle = n.dataset.cle || 'note'
+          // `data-relire` « titre de l'écran » : la note gardée là-bas, montrée ici sans champ.
+          if (n.dataset.relire) {
+            const relue = el('pre', { class: 'listing' })
+            const montrer = () => {
+              relue.textContent =
+                typeof traces[cle] === 'string'
+                  ? traces[cle]
+                  : fr('Rien de gardé. Ta note s’écrit à l’écran « ' + n.dataset.relire + ' ».')
+            }
+            montrer()
+            document.addEventListener('fiche:trace', montrer)
+            return void n.append(el('p', { class: 'discret', text: n.dataset.etiquette }), relue)
+          }
           const id = uid('note')
           const champ = el('textarea', {
             id,
