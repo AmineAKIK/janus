@@ -2407,6 +2407,10 @@ Un jus servi</pre>
               <span class="mono">print</span> met une espace entre les valeurs séparées par des
               virgules.
             </li>
+            <li>
+              <span class="mono">3 * n</span> multiplie par 3 ce que désigne
+              <span class="mono">n</span>.
+            </li>
           </ul>
         </div>
         <div
@@ -3069,30 +3073,30 @@ Un jus servi</pre>
           <p class="q">Remplis la table de cette boucle, une ligne par tour.</p>
         </div>
       </div>
-      <div data-ecran="La cagnotte du club">
+      <div data-ecran="Les chaises par piles">
         <p class="accroche">
-          À chaque match, le club met 15 € de côté, tant que sa cagnotte est sous 200 €. Lina avait
-          d’abord écrit la boucle en pseudo-code, dans son carnet.
+          Les bénévoles sortent les chaises par piles de 8, tant qu’il y en a moins de 50 autour du
+          terrain. Lina avait d’abord écrit la boucle en pseudo-code, dans son carnet.
         </p>
         <p>En pseudo-code :</p>
         <pre
           class="listing"
-          data-lecture="Au bord : cagnotte ← 0 . Au bord : TANT QUE cagnotte &lt; 200 FAIRE . Quatre espaces : cagnotte ← cagnotte + 15 . Au bord : FIN TANT QUE . Au bord : AFFICHER cagnotte ."
+          data-lecture="Au bord : chaises ← 0 . Au bord : TANT QUE chaises &lt; 50 FAIRE . Quatre espaces : chaises ← chaises + 8 . Au bord : FIN TANT QUE . Au bord : AFFICHER chaises ."
         >
-cagnotte ← 0
-TANT QUE cagnotte &lt; 200 FAIRE
-<i hidden>····</i>    cagnotte ← cagnotte + 15
+chaises ← 0
+TANT QUE chaises &lt; 50 FAIRE
+<i hidden>····</i>    chaises ← chaises + 8
 FIN TANT QUE
-AFFICHER cagnotte</pre>
+AFFICHER chaises</pre>
         <p>En Python :</p>
         <pre
           class="listing"
-          data-lecture="Au bord : cagnotte = 0 . Au bord : while cagnotte &lt; 200: . Quatre espaces : cagnotte += 15 . Au bord : print(cagnotte) ."
+          data-lecture="Au bord : chaises = 0 . Au bord : while chaises &lt; 50: . Quatre espaces : chaises += 8 . Au bord : print(chaises) ."
         >
-cagnotte = 0
-while cagnotte &lt; 200:
-<i hidden>····</i>    cagnotte += 15
-print(cagnotte)</pre>
+chaises = 0
+while chaises &lt; 50:
+<i hidden>····</i>    chaises += 8
+print(chaises)</pre>
         <ul>
           <li>
             <span class="mono">TANT QUE … FAIRE</span> devient <span class="mono">while …:</span>.
@@ -3104,8 +3108,8 @@ print(cagnotte)</pre>
             sans retrait, dit que le bloc est fini.
           </li>
           <li>
-            <span class="mono">cagnotte += 15</span> est l’écriture courte de
-            <span class="mono">cagnotte = cagnotte + 15</span> ; les deux conviennent.
+            <span class="mono">chaises += 8</span> est l’écriture courte de
+            <span class="mono">chaises = chaises + 8</span> ; les deux conviennent.
           </li>
         </ul>
         <div
@@ -3433,8 +3437,8 @@ Ticket 2</pre>
           </ol>
         </div>
         <p>
-          <span class="mono">range(3)</span> fournit trois nombres, de 0 à 2. Avec n’importe quel
-          nombre n, <span class="mono">range(n)</span> fait <strong>n tours</strong>, de
+          <span class="mono">range(3)</span> fournit trois nombres, de 0 à 2. Avec un nombre entier
+          n, à partir de 1, <span class="mono">range(n)</span> fait <strong>n tours</strong>, de
           <strong>0 à n − 1</strong> : le nombre entre parenthèses n’est jamais fourni.
         </p>
         <p>
@@ -3678,7 +3682,7 @@ Maillot 7</pre>
           data-variante-clavier="texte"
           data-variante-elements="a~range(8, 11)|b~range(2)|c~range(30, 34)"
           data-variante-reponse="a=8 9 10,b=0 1,c=30 31 32 33"
-          data-variante-retours="a=la borne est-elle comprise ?|b=quel est le départ, quand il n’est pas écrit ?|c=combien de nombres, si tu retires le départ à la borne ?"
+          data-variante-retours="a=la borne est-elle comprise ?|b=combien de nombres ce range fournit-il ?|c=combien de nombres, si tu retires le départ à la borne ?"
           data-variante-prevues="a=8 9 10 11¦9 10 11|b=1 2¦0 1 2¦1|c=30 31 32 33 34¦31 32 33 34"
           data-variante-retours-e1="a=la borne de ce range est-elle fournie ?|b=quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?|c=la borne de ce range est-elle fournie ?"
           data-variante-prevues-depart="a=9 10|c=31 32 33"
@@ -3710,7 +3714,7 @@ Maillot 7</pre>
             </li>
             <li
               data-element="b"
-              data-retour="quel est le départ, quand il n’est pas écrit ?"
+              data-retour="combien de nombres ce range fournit-il ?"
               data-si-e1="1 2 3 4|0 1 2 3 4|1 2 3"
               data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             >
@@ -4035,10 +4039,11 @@ Score final : 3</pre>
           C’est pareil avec <span class="mono">while</span>.
         </p>
         <p>
-          Les variables de la boucle existent encore après elle, et gardent leur
-          <strong>dernière valeur</strong>. Ici, <span class="mono">but</span> désigne 3, le dernier
-          nombre fourni ; pas 4, qui est la borne. Après un <span class="mono">while</span>, la
-          variable garde la valeur qui a rendu la condition fausse.
+          Dès qu’un tour a eu lieu, les variables de la boucle existent encore après elle, et
+          gardent leur <strong>dernière valeur</strong>. Ici, <span class="mono">but</span> désigne
+          3, le dernier nombre fourni ; pas 4, qui est la borne. Après un
+          <span class="mono">while</span>, la variable garde la valeur qui a rendu la condition
+          fausse.
         </p>
         <p data-si-essai="p3:faux">
           Pour les deux minutes à jouer, tu avais répondu :
@@ -4055,7 +4060,7 @@ Score final : 3</pre>
           data-aide2="Pour un for, regarde le dernier nombre fourni ; pour un while, la valeur qui rend la condition fausse."
           data-explication="k garde 8, le dernier nombre fourni ; v passe par 3 et 9, puis 27 rend la condition fausse."
           data-variante-enonce="Que désigne chaque variable, une fois ce programme fini ? (1) for m in range(4, 13, 4): (2) ····print(m) (3) w = 11 (4) while w &gt; 0: (5) ····w -= 4"
-          data-variante-pour-lire="w -= 4 retire 4 à ce que désigne w."
+          data-variante-pour-lire="w -= 4 retire 4 à ce que désigne w. Dans un range, la troisième valeur est le pas."
           data-variante-elements="a~m|b~w"
           data-variante-reponse="a=12,b=-1"
           data-variante-clavier="texte"
@@ -4083,6 +4088,7 @@ Score final : 3</pre>
                 <span class="mono">v * 3</span> multiplie par 3 ce que désigne
                 <span class="mono">v</span>.
               </li>
+              <li>Dans un <span class="mono">range</span>, la troisième valeur est le pas.</li>
             </ul>
           </div>
           <p class="q">Que désigne chaque variable, une fois ce programme fini ?</p>
@@ -4126,6 +4132,7 @@ Score final : 3</pre>
               <span class="mono">lot * 2</span> multiplie par 2 ce que désigne
               <span class="mono">lot</span>.
             </li>
+            <li>Dans un <span class="mono">range</span>, la troisième valeur est le pas.</li>
           </ul>
         </div>
         <div
@@ -4605,11 +4612,14 @@ for quantite in range(1, 6):
               </p>
               <details data-cran="3">
                 <summary>Une partie de la solution</summary>
-                <p>
-                  La boucle commence par <span class="mono">while cagnotte &lt; 200:</span>, et son
-                  bloc a deux lignes qui finissent par <span class="mono">+= 15</span> et
-                  <span class="mono">+= 1</span>.
-                </p>
+                <p>Sans le nombre de matchs, la boucle s’écrit ainsi en pseudo-code :</p>
+                <pre tabindex="0" class="listing a-copier">
+cagnotte ← 0
+TANT QUE cagnotte &lt; 200 FAIRE
+<i hidden>····</i>    cagnotte ← cagnotte + 15
+FIN TANT QUE
+AFFICHER cagnotte</pre>
+                <p>En Python, ajoute au bloc la ligne qui compte un match de plus.</p>
                 <details data-cran="4">
                   <summary>La solution entière</summary>
                   <pre tabindex="0" class="listing">
@@ -4675,12 +4685,9 @@ print("Coup d'envoi")</pre>
             </details>
           </details>
         </details>
-      </div>
-      <div data-ecran="Les tests">
-        <p class="discret">Tu es ici : buvette.py affiche ses trois parties, sans erreur.</p>
         <p>
-          Ces tests regardent ce que désignent tes variables une fois les boucles finies. Avant de
-          les coller, écris ce que tu attends.
+          Tes trois boucles sont en place. Sans relancer, écris ce que désigne chaque variable à la
+          fin du programme.
         </p>
         <div
           class="outil note-atelier"
@@ -4689,6 +4696,13 @@ print("Coup d'envoi")</pre>
           data-lignes="2"
           data-etiquette="quantite, montant, nb_matchs, cagnotte et i : leurs valeurs à la fin du programme"
         ></div>
+      </div>
+      <div data-ecran="Les tests">
+        <p class="discret">Tu es ici : buvette.py affiche ses trois parties, sans erreur.</p>
+        <p>
+          Ces tests regardent ce que désignent tes variables une fois les boucles finies.
+          Compare-les à ce que tu as écrit.
+        </p>
         <p>
           Colle ce bloc à la fin du fichier, au bord, sans le modifier. Enregistre, relance, et lis
           la dernière ligne du terminal.
@@ -4825,6 +4839,10 @@ while i &gt; 0:
           <p class="discret">Pour lire :</p>
           <ul>
             <li>Chaque numéro ouvre une ligne du fichier.</li>
+            <li>
+              <span class="mono">3 * n</span> multiplie par 3 ce que désigne
+              <span class="mono">n</span>.
+            </li>
           </ul>
         </div>
         <div
@@ -4999,7 +5017,7 @@ while i &gt; 0:
         <ul class="a-apparier a-saisir">
           <li
             data-element="a"
-            data-retour="quel est le départ, quand il n’est pas écrit ?"
+            data-retour="combien de nombres ce range fournit-il ?"
             data-si-e1="1 2 3 4 5|0 1 2 3 4 5|1 2 3 4"
             data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             data-erreur="E1"
@@ -5071,7 +5089,7 @@ while i &gt; 0:
         <ul class="a-apparier a-saisir">
           <li
             data-element="a"
-            data-retour="quel est le départ, quand il n’est pas écrit ?"
+            data-retour="combien de nombres ce range fournit-il ?"
             data-si-e1="1 2 3 4 5 6 7|0 1 2 3 4 5 6 7|1 2 3 4 5 6"
             data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             data-erreur="E1"
@@ -5134,7 +5152,8 @@ while i &gt; 0:
             <li>Chaque programme est un fichier à part.</li>
             <li>
               <span class="mono">n -= 1</span> retire 1 à ce que désigne
-              <span class="mono">n</span>.
+              <span class="mono">n</span>, et <span class="mono">x -= 3</span> retire 3 à ce que
+              désigne <span class="mono">x</span>.
             </li>
             <li>Pour l’affichage, sépare les valeurs par une espace.</li>
           </ul>
@@ -5272,7 +5291,8 @@ while i &gt; 0:
             <li>Chaque programme est un fichier à part.</li>
             <li>
               <span class="mono">n -= 4</span> retire 4 à ce que désigne
-              <span class="mono">n</span>.
+              <span class="mono">n</span>, et <span class="mono">y -= 5</span> retire 5 à ce que
+              désigne <span class="mono">y</span>.
             </li>
             <li>Pour l’affichage, sépare les valeurs par une espace.</li>
           </ul>
@@ -5406,8 +5426,8 @@ while i &gt; 0:
             <li>Chaque numéro ouvre une ligne du fichier.</li>
             <li>Chaque programme est un fichier à part.</li>
             <li>
-              <span class="mono">n += 2</span> ajoute 2 à ce que désigne
-              <span class="mono">n</span>.
+              <span class="mono">n += 1</span> ajoute 1 à ce que désigne
+              <span class="mono">n</span>, et <span class="mono">n += 2</span> lui ajoute 2.
             </li>
           </ul>
         </div>
@@ -5506,7 +5526,7 @@ while i &gt; 0:
             <li>Chaque programme est un fichier à part.</li>
             <li>
               <span class="mono">m -= 7</span> retire 7 à ce que désigne
-              <span class="mono">m</span>.
+              <span class="mono">m</span>, et <span class="mono">m -= 1</span> lui retire 1.
             </li>
           </ul>
         </div>
@@ -5719,6 +5739,10 @@ while i &gt; 0:
           <ul>
             <li>Chaque numéro ouvre une ligne du fichier.</li>
             <li>Chaque programme est un fichier à part.</li>
+            <li>
+              <span class="mono">n += 1</span> ajoute 1 à ce que désigne
+              <span class="mono">n</span>.
+            </li>
             <li>S’il ne manque rien, écris <span class="mono">aucune</span>.</li>
           </ul>
         </div>
@@ -5802,6 +5826,10 @@ while i &gt; 0:
           <ul>
             <li>Chaque numéro ouvre une ligne du fichier.</li>
             <li>Chaque programme est un fichier à part.</li>
+            <li>
+              <span class="mono">t -= 2</span> retire 2 à ce que désigne
+              <span class="mono">t</span>.
+            </li>
             <li>S’il ne manque rien, écris <span class="mono">aucune</span>.</li>
           </ul>
         </div>
@@ -6069,10 +6097,11 @@ AFFICHER "Rangé"</pre>
           numéro par numéro, et l’outil le remet en listing.
         </li>
         <li>
-          Une erreur critique ne part que pour la faute que dit son libellé. Une prédiction fausse,
-          posée avant sa règle, n’en envoie pas, comme les essais du prétest. Une ligne qui avance
-          dans le mauvais sens, un pas oublié, un deux-points ou un retrait manquant reçoivent leur
-          retour, sans erreur ; un départ écrit que l’on saute aussi.
+          Une erreur critique ne part que pour la faute que dit son libellé. Si plusieurs réponses
+          d’un exercice sont fausses, la première qui en révèle une passe devant les autres. Une
+          prédiction fausse, posée avant sa règle, n’en envoie pas, comme les essais du prétest. Une
+          ligne qui avance dans le mauvais sens, un pas oublié, un deux-points ou un retrait
+          manquant reçoivent leur retour, sans erreur ; un départ écrit que l’on saute aussi.
         </li>
         <li>
           Outils propres à la fiche : « boucles » pose plusieurs questions sous chaque programme, un
@@ -6286,8 +6315,8 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-R3",
             "erreurs": ["E3"],
-            "question": "Qu’affiche ce programme ? À quel moment Python teste-t-il la condition ? ···· vaut quatre espaces ; points -= 4 retire 4 à points. (1) points = 9 (2) while points > 1: (3) ····points -= 4 (4) ····print(points)",
-            "attendu": "5, puis 1. Python teste la condition à l’en-tête, avant chaque tour, et jamais au milieu du bloc : un tour commencé va jusqu’au bout. Déduit de l’étape « Tant que »."
+            "question": "Qu’affiche ce programme ? Combien de fois Python teste-t-il la condition ? ···· vaut quatre espaces ; points -= 4 retire 4 à points. (1) points = 9 (2) while points > 1: (3) ····points -= 4 (4) ····print(points)",
+            "attendu": "5, puis 1. Trois fois : quand points désigne 9, puis 5, puis 1, et ce dernier test vaut False. Déduit de l’étape « Tant que »."
           },
           {
             "id": "B26-R4",
@@ -10835,7 +10864,9 @@ AFFICHER "Rangé"</pre>
               })
             }
             lignes.forEach((L) => L.li.classList.toggle('choisi-faux', fausses.includes(L)))
-            const fausse = fausses[0]
+            // Une erreur critique reconnue passe devant les autres fautes.
+            const fausse =
+              fausses.find((L) => prevue(L.li, norme(L.champ.value), norme)?.e) ?? fausses[0]
             const brut = fausse.champ.value
             const essai = bienEcrite(fausse) && !ecart(fausse) ? essaiFaux(fausse) : null
             const connue = essai
@@ -11582,7 +11613,8 @@ AFFICHER "Rangé"</pre>
               ),
             )
             if (!fautes.length) return repondre(ex, c, { ok: true, v })
-            const [[L, f]] = fautes
+            // Une erreur critique reconnue passe devant les autres fautes.
+            const [L, f] = fautes.find(([, x]) => x.e) ?? fautes[0]
             L.champ.focus()
             repondre(ex, c, {
               ok: false,
