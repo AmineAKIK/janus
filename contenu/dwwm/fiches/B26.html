@@ -2194,6 +2194,10 @@
       #contenu li .mono {
         white-space: nowrap;
       }
+      /* Le pseudo-code à traduire garde son retrait. */
+      #contenu .a-ecrire .pseudo {
+        white-space: pre-wrap;
+      }
       /* Sauf dans les aides rangées l'une dans l'autre, trop étroites sur un téléphone. */
       #contenu details .mono {
         white-space: normal;
@@ -2447,11 +2451,11 @@ Un jus servi</pre>
             change ;
           </li>
           <li>
-            suivre une boucle et dire ce qu’elle affiche, combien de tours elle fait, et ce que
-            valent les variables à la fin ;
+            suivre une répétition pas à pas, et dire ce qu’elle affiche, combien de fois elle a
+            lieu, et ce que valent les variables à la fin ;
           </li>
-          <li>choisir entre les deux sortes de boucle ;</li>
-          <li>arrêter une boucle qui ne s’arrête pas.</li>
+          <li>choisir entre les deux façons de répéter ;</li>
+          <li>arrêter une répétition qui ne finit pas.</li>
         </ul>
         <p class="discret">
           Il te faut un papier, un stylo et ton ordinateur, avec le terminal, l’éditeur VS Code et
@@ -2465,7 +2469,7 @@ Un jus servi</pre>
         </p>
         <div
           class="chaine"
-          data-lecture="Le chemin des deux jus, en cinq boîtes. gobelets désigne 2. Plus grand que 0 ? Oui : un jus est servi, un gobelet de moins. gobelets désigne 1. Plus grand que 0 ? Oui : un jus est servi, un gobelet de moins. gobelets désigne 0. Plus grand que 0 ? Non : la répétition est finie. Deux jus servis."
+          data-lecture="Le chemin des deux jus, en quatre boîtes. gobelets désigne 2. Plus grand que 0 ? Oui : un jus est servi, un gobelet de moins. gobelets désigne 1. Plus grand que 0 ? Oui : un jus est servi, un gobelet de moins. gobelets désigne 0. Plus grand que 0 ? Non : la répétition est finie. Deux jus servis."
         >
           <span class="boite"><span class="mono">gobelets</span> désigne 2</span
           ><span class="fleche">plus grand que 0 ? oui : un jus servi, un gobelet de moins</span
@@ -2672,6 +2676,7 @@ Un jus servi</pre>
           data-variante-aide1="Écris ce que désigne seau après chaque passage sur la ligne 3."
           data-variante-aide2="4 est-il plus grand que 4 ?"
           data-variante-explication="7, puis 4 : 7 &gt; 4 vaut True, 4 &gt; 4 vaut False."
+          data-variante-pour-lire="seau -= 3 retire 3 à ce que désigne seau."
         >
           <p class="q">Que montre le terminal, ligne après ligne ?</p>
           <ul class="options">
@@ -2734,45 +2739,20 @@ Un jus servi</pre>
             </li>
           </ul>
         </div>
-        <table
-          class="table-lue codes-courts"
-          data-lecture="Les trois tours. Tour 1 : au test, 10 est plus grand que 0, True ; la ligne 3 donne 6 ; affichage, Plateau servi, puis 6. Tour 2 : au test, 6, True ; la ligne 3 donne 2 ; affichage, Plateau servi, puis 2. Tour 3 : au test, 2, True ; la ligne 3 donne moins 2 ; affichage, Plateau servi, puis moins 2. Ensuite, au test, moins 2, False : la boucle est finie."
+        <div
+          class="chaine"
+          data-lecture="Le chemin des dix serviettes, en cinq boîtes. serviettes désigne 10. 10 plus grand que 0 ? Oui : 4 de moins, un plateau servi. serviettes désigne 6. 6 plus grand que 0 ? Oui : 4 de moins, un plateau servi. serviettes désigne 2. 2 plus grand que 0 ? Oui : 4 de moins, un plateau servi quand même. serviettes désigne moins 2. Moins 2 plus grand que 0 ? Non : la boucle est finie. Le terminal affiche Plateau servi et 6, Plateau servi et 2, Plateau servi et moins 2."
         >
-          <thead>
-            <tr>
-              <th scope="col">Tour</th>
-              <th scope="col">Test, ligne 2</th>
-              <th scope="col">Ligne 3</th>
-              <th scope="col">Lignes 4 et 5</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td><span class="mono">10 &gt; 0</span> : <span class="mono">True</span></td>
-              <td>6</td>
-              <td>Plateau servi, 6</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td><span class="mono">6 &gt; 0</span> : <span class="mono">True</span></td>
-              <td>2</td>
-              <td>Plateau servi, 2</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td><span class="mono">2 &gt; 0</span> : <span class="mono">True</span></td>
-              <td>-2</td>
-              <td>Plateau servi, -2</td>
-            </tr>
-            <tr>
-              <td>Dernier test</td>
-              <td><span class="mono">-2 &gt; 0</span> : <span class="mono">False</span></td>
-              <td></td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
+          <span class="boite"><span class="mono">serviettes</span> désigne 10</span
+          ><span class="fleche">10 &gt; 0 ? oui : 4 de moins, un plateau servi</span
+          ><span class="boite"><span class="mono">serviettes</span> désigne 6</span
+          ><span class="fleche">6 &gt; 0 ? oui : 4 de moins, un plateau servi</span
+          ><span class="boite"><span class="mono">serviettes</span> désigne 2</span
+          ><span class="fleche">2 &gt; 0 ? oui : 4 de moins, un plateau servi</span
+          ><span class="boite"><span class="mono">serviettes</span> désigne -2</span
+          ><span class="fleche">-2 &gt; 0 ? non : la boucle est finie</span
+          ><span class="boite">Trois fois « Plateau servi », avec 6, 2, puis -2</span>
+        </div>
         <p>
           Au tour 3, <span class="mono">serviettes</span> désigne -2 dès la ligne 3. La condition
           serait fausse, mais Python ne la regarde pas à ce moment-là : il la teste
@@ -2802,6 +2782,7 @@ Un jus servi</pre>
           data-variante-aide1="Que vaut la condition, la première fois que Python arrive à la ligne 2 ?"
           data-variante-aide2="Une fois entré dans le bloc, jusqu’où va-t-il ?"
           data-variante-explication="Sel : 2 : le tour commencé avec 8 va jusqu’au bout, puis 2 &gt; 3 vaut False."
+          data-variante-pour-lire="sel -= 6 retire 6 à ce que désigne sel."
         >
           <pre
             class="listing"
@@ -2815,6 +2796,10 @@ Un jus servi</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>Chaque numéro ouvre une ligne du fichier.</li>
+              <li>
+                <span class="mono">jus -= 4</span> retire 4 à ce que désigne
+                <span class="mono">jus</span>.
+              </li>
             </ul>
           </div>
           <p class="q">Que montre le terminal ?</p>
@@ -2870,6 +2855,15 @@ Un jus servi</pre>
           data-widget="suite"
           data-id="places-tours"
           data-reponse="a=0,b=1,c=2"
+          data-clavier="texte"
+          data-accepte-a="0|0 tour|zéro|zéro tour|0 tours|zéro tours|zero|zero tour|aucun|aucun tour"
+          data-accepte-b="1|1 tour|un|un tour|1 tours|un tours"
+          data-accepte-c="2|2 tours|deux|deux tours"
+          data-variante-clavier="texte"
+          data-variante-accepte-a="0|0 tour|zéro|zéro tour|0 tours|zéro tours|zero|zero tour|aucun|aucun tour"
+          data-variante-accepte-b="1|1 tour|un|un tour|1 tours|un tours"
+          data-variante-accepte-c="2|2 tours|deux|deux tours"
+          data-variante-pour-lire="sacs += 5 ajoute 5 à ce que désigne sacs."
           data-aide1="Teste la condition avant chaque tour, même avant le premier."
           data-aide2="Compte un tour chaque fois que le bloc s’exécute, et pas chaque fois que la condition est testée."
           data-explication="Avec 3, la condition est fausse dès le départ ; avec 4, elle devient fausse après un tour ; avec 6, après deux."
@@ -2892,6 +2886,10 @@ Un jus servi</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>Chaque numéro ouvre une ligne du fichier.</li>
+              <li>
+                <span class="mono">places -= 2</span> retire 2 à ce que désigne
+                <span class="mono">places</span>.
+              </li>
             </ul>
           </div>
           <p class="q">La ligne 1 change. Combien de tours fait la boucle chaque fois ?</p>
@@ -2921,6 +2919,57 @@ Un jus servi</pre>
 2  while lot &lt; 30:
 3  <i hidden>····</i>    lot = lot * 2
 4  <i hidden>····</i>    print(lot)</pre>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>Chaque numéro ouvre une ligne du fichier.</li>
+            <li>
+              <span class="mono">lot * 2</span> multiplie par 2 ce que désigne
+              <span class="mono">lot</span>.
+            </li>
+          </ul>
+        </div>
+        <div
+          class="outil ex"
+          data-widget="deroule"
+          data-id="lot-deroule"
+          data-apres="Trois tours, puis un dernier test."
+          data-lecture="La boucle du gros lot, en quatre moments. 5 inférieur à 30 vaut True : lot désigne 10, affiché. 10 inférieur à 30 vaut True : lot désigne 20, affiché. 20 inférieur à 30 vaut True : lot désigne 40, affiché. 40 inférieur à 30 vaut False : la boucle est finie."
+        >
+          <p class="outil-titre">La boucle du gros lot</p>
+          <ol class="pas-donnees" hidden>
+            <li>
+              <p>
+                <span class="mono">5 &lt; 30</span> vaut <span class="mono">True</span> : premier
+                tour. <span class="mono">lot</span> désigne 10, et 10 s’affiche.
+              </p>
+              <p class="anticipe">Que vaudra le test suivant ?</p>
+            </li>
+            <li>
+              <p>
+                <span class="mono">10 &lt; 30</span> vaut <span class="mono">True</span> : deuxième
+                tour. <span class="mono">lot</span> désigne 20, et 20 s’affiche.
+              </p>
+              <p class="anticipe">
+                Y a-t-il un troisième tour ? Que désignera alors <span class="mono">lot</span> ?
+              </p>
+            </li>
+            <li>
+              <p>
+                <span class="mono">20 &lt; 30</span> vaut <span class="mono">True</span> : troisième
+                tour. <span class="mono">lot</span> désigne 40, et 40 s’affiche.
+              </p>
+              <p class="anticipe">Que se passe-t-il à l’en-tête, maintenant ?</p>
+            </li>
+            <li>
+              <p>
+                <span class="mono">40 &lt; 30</span> vaut <span class="mono">False</span> : pas de
+                tour, et rien ne s’affiche. La boucle est finie.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <p>Dans la table de Lina, chaque moment est une ligne :</p>
         <table
           class="table-lue codes-courts"
           data-lecture="La table de la boucle, une ligne par tour. Tour 1 : au test, lot inférieur à 30 vaut True ; lot après le tour, 10 ; affiche 10. Tour 2 : True ; 20 ; affiche 20. Tour 3 : True ; 40 ; affiche 40. Dernier test : False ; rien ne change, rien ne s’affiche."
@@ -2978,17 +3027,18 @@ Un jus servi</pre>
           data-par="tour"
           data-colonnes="tables &gt; 2|tables"
           data-affiche
-          data-lignes="Tour 1~True;6;6|Tour 2~True;3;3|Tour 3~True;0;0|Dernier test~False;;"
-          data-retours="1=Que vaut 9 &gt; 2 ? Que devient alors tables, dans le bloc ?|2=Le tour 2 repart de ce que le tour 1 a laissé : que désigne alors tables ?|3=Avec 3 tables, la condition est-elle encore vraie ?|4=Que vaut la condition, avec la valeur laissée par le tour 3 ?"
+          data-lignes="Tour 1~True;6;6|Tour 2~True;3;3|Tour 3~True;0;0|Tour 4~∅;∅;∅|Dernier test~False;;"
+          data-retours="1=Que vaut 9 &gt; 2 ? Que devient alors tables, dans le bloc ?|2=Le tour 2 repart de ce que le tour 1 a laissé : que désigne alors tables ?|3=Avec 3 tables, la condition est-elle encore vraie ?|4=Avant ce tour, que vaut la condition ? A-t-il lieu ?|5=Que vaut la condition, avec la valeur laissée par le dernier tour ?"
           data-aide1="Commence chaque ligne par la condition, avec la valeur de la ligne du dessus."
           data-aide2="Ce que la ligne 4 affiche, c’est tables après la soustraction."
           data-explication="Trois tours : 6, 3, 0. Avec 0, la condition vaut False."
-          data-variante-enonce="Remplis la table de cette boucle, une ligne par tour. (1) pots = 1 (2) while pots &lt; 10: (3) ····pots += 4 (4) ····print(pots)"
+          data-variante-enonce="Remplis la table de cette boucle, une ligne par tour. Écris True ou False pour la condition, et laisse vide un tour qui n’a pas lieu. (1) pots = 1 (2) while pots &lt; 10: (3) ····pots += 4 (4) ····print(pots)"
+          data-variante-pour-lire="pots += 4 ajoute 4 à ce que désigne pots."
           data-variante-par="tour"
           data-variante-colonnes="pots &lt; 10|pots"
           data-variante-affiche="oui"
-          data-variante-lignes="Tour 1~True;5;5|Tour 2~True;9;9|Tour 3~True;13;13|Dernier test~False;;"
-          data-variante-retours="1=Que vaut 1 &lt; 10 ? Que devient alors pots ?|2=De quelle valeur ce tour repart-il ?|3=Avec 9, la condition est-elle encore vraie ?|4=Que vaut la condition, avec la valeur laissée par le tour 3 ?"
+          data-variante-lignes="Tour 1~True;5;5|Tour 2~True;9;9|Tour 3~True;13;13|Tour 4~∅;∅;∅|Dernier test~False;;"
+          data-variante-retours="1=Que vaut 1 &lt; 10 ? Que devient alors pots ?|2=De quelle valeur ce tour repart-il ?|3=Avec 9, la condition est-elle encore vraie ?|4=Avant ce tour, que vaut la condition ? A-t-il lieu ?|5=Que vaut la condition, avec la valeur laissée par le dernier tour ?"
           data-variante-aide1="Commence chaque ligne par la condition."
           data-variante-aide2="Ce que la ligne 4 affiche, c’est pots après l’addition."
           data-variante-explication="Trois tours : 5, 9, 13. 9 &lt; 10 vaut encore True."
@@ -3006,9 +3056,14 @@ Un jus servi</pre>
             <ul>
               <li>Chaque numéro ouvre une ligne du fichier.</li>
               <li>
+                <span class="mono">tables -= 3</span> retire 3 à ce que désigne
+                <span class="mono">tables</span>.
+              </li>
+              <li>
                 Écris <span class="mono">True</span> ou <span class="mono">False</span> pour la
                 condition.
               </li>
+              <li>Laisse vide la ligne d’un tour qui n’a pas lieu.</li>
             </ul>
           </div>
           <p class="q">Remplis la table de cette boucle, une ligne par tour.</p>
@@ -3045,7 +3100,8 @@ print(cagnotte)</pre>
           </li>
           <li>
             <span class="mono">FIN TANT QUE</span> ne s’écrit pas : la première ligne revenue au
-            niveau du <span class="mono">while</span> dit que le bloc est fini.
+            niveau du <span class="mono">while</span>, ici <strong>au bord</strong>, c’est-à-dire
+            sans retrait, dit que le bloc est fini.
           </li>
           <li>
             <span class="mono">cagnotte += 15</span> est l’écriture courte de
@@ -3114,7 +3170,10 @@ AFFICHER bidons</pre>
           Pour ce bocal, tu avais répondu : <span data-essai-rappel="p1">autre chose</span>. Il
           manque au bloc la ligne qui retire un bonbon.
         </p>
-        <p>Lina ajoute une ligne, et le bocal se vide en quatre tours :</p>
+        <p>
+          Lina ajoute une ligne, <span class="mono">bonbons -= 1</span>, qui retire un bonbon, et le
+          bocal se vide en quatre tours :
+        </p>
         <pre
           class="listing"
           data-lecture='Ligne 1, au bord : bonbons = 4 . Ligne 2, au bord : while bonbons &gt; 0: . Ligne 3, quatre espaces : print("Un bonbon") . Ligne 4, quatre espaces : bonbons -= 1 .'
@@ -3231,7 +3290,6 @@ KeyboardInterrupt</pre>
           data-variante-reponse="ctrl"
           data-variante-options="attendre=J’attends : rang descend d’un à chaque tour|ctrl=Ctrl+C, puis je corrige le bloc|relancer=Ctrl+C, puis je relance le même fichier"
           data-variante-retours="attendre=La ligne 3 change-t-elle rang, ou une autre variable ?|relancer=Qu’y a-t-il de changé, entre les deux lancements ?"
-          data-variante-erreurs="attendre=E2"
           data-variante-aide1="Que désigne rang au premier test ? Et au dixième ?"
           data-variante-aide2="Quelle variable la ligne 3 change-t-elle ?"
           data-variante-explication="La ligne 3 change place, pas rang : la condition reste vraie. Ctrl+C arrête, le bloc se corrige."
@@ -3304,7 +3362,7 @@ KeyboardInterrupt</pre>
           data-variante-enonce='Que montre le terminal ? (1) for i in range(2): (2) ····print("Table", i)'
           data-variante-reponse="zero"
           data-variante-options="zero=Table 0, puis Table 1|un=Table 1, puis Table 2|trois=Table 0, Table 1, Table 2"
-          data-variante-retours="un=Par quel nombre range commence-t-il ?|trois=Combien de nombres range(2) fournit-il ?"
+          data-variante-retours="un=Par quel nombre range(2) commence-t-il ?|trois=Le nombre entre parenthèses est-il fourni ?"
           data-variante-erreurs="un=E1|trois=E1"
           data-variante-aide1="Combien de tours, pour range(2) ?"
           data-variante-aide2="Quel numéro a le premier tour ?"
@@ -3342,6 +3400,7 @@ KeyboardInterrupt</pre>
                 <span class="mono">i</span> désigne 0. Le bloc s’exécute.
               </p>
               <pre class="listing">Ticket 0</pre>
+              <p class="anticipe">Que désignera <span class="mono">i</span> au tour suivant ?</p>
             </li>
             <li>
               <p>
@@ -3351,6 +3410,7 @@ KeyboardInterrupt</pre>
               <pre class="listing">
 Ticket 0
 Ticket 1</pre>
+              <p class="anticipe">Y a-t-il un troisième tour ?</p>
             </li>
             <li>
               <p>
@@ -3360,6 +3420,9 @@ Ticket 1</pre>
 Ticket 0
 Ticket 1
 Ticket 2</pre>
+              <p class="anticipe">
+                <span class="mono">range(3)</span> a-t-il encore un nombre à fournir ?
+              </p>
             </li>
             <li>
               <p>
@@ -3452,8 +3515,10 @@ Ticket 2</pre>
           data-id="badges"
           data-accepte="for i in range(6):"
           data-logique
-          data-si-e1="for i in range(5):|for i in range(1, 6):|for i in range(1, 7):"
-          data-retour-e1="Quels nombres ton range fournit-il, du premier au dernier ? Compare-les à ceux du while."
+          data-si-e1="for i in range(5):"
+          data-retour-e1="Le nombre entre parenthèses est-il fourni ? Compare ta suite à celle du while."
+          data-si-depart="for i in range(1, 6):|for i in range(1, 7):"
+          data-retour-depart="Par quel nombre commence le while ? Et ton range ?"
           data-sinon="Ta ligne a-t-elle un nom, le mot in, range et son nombre, puis le signe de la fin ?"
           data-clavier="Ton en-tête"
           data-aide1="Écris les valeurs de i, du premier au dernier tour de ce while."
@@ -3462,8 +3527,11 @@ Ticket 2</pre>
           data-variante-enonce="Écris l’en-tête for qui donne les mêmes valeurs à rang. (1) rang = 0 (2) while rang &lt; 4: (3) ····print(rang) (4) ····rang += 1"
           data-variante-accepte="for rang in range(4):"
           data-variante-logique="oui"
-          data-variante-si-e1="for rang in range(3):|for rang in range(1, 4):|for rang in range(1, 5):"
-          data-variante-retour-e1="Quels nombres ton range fournit-il, du premier au dernier ?"
+          data-variante-si-e1="for rang in range(3):"
+          data-variante-retour-e1="Le nombre entre parenthèses est-il fourni ? Compare ta suite à celle du while."
+          data-variante-si-depart="for rang in range(1, 4):|for rang in range(1, 5):"
+          data-variante-retour-depart="Par quel nombre commence le while ? Et ton range ?"
+          data-variante-pour-lire="rang += 1 ajoute 1 à ce que désigne rang."
           data-variante-sinon="Ta ligne a-t-elle un nom, le mot in, range et son nombre, puis le signe de la fin ?"
           data-variante-clavier="Ton en-tête"
           data-variante-aide1="Écris les valeurs de rang, du premier au dernier tour."
@@ -3482,6 +3550,10 @@ Ticket 2</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>Chaque numéro ouvre une ligne du fichier.</li>
+              <li>
+                <span class="mono">i += 1</span> ajoute 1 à ce que désigne
+                <span class="mono">i</span>.
+              </li>
             </ul>
           </div>
           <p class="q">
@@ -3526,8 +3598,10 @@ for i in range(3):
           data-variante-enonce="Traduis chaque ligne en Python, avec quatre espaces pour chaque retrait."
           data-variante-elements="a~POUR CHAQUE t DANS 0, 1 FAIRE|b~····AFFICHER t"
           data-variante-codes="a=for t in range(2):|b=····print(t)"
-          data-variante-prevues="a=for t in range(1):¦for t in range(1, 2):¦for t in range(1, 3):"
-          data-variante-retour-e1="quel est le premier nombre que fournit ton range ? Et le dernier ?"
+          data-variante-prevues="a=for t in range(1):"
+          data-variante-retour-e1="le nombre entre parenthèses est-il fourni ? Compare ta suite à celle du pseudo-code."
+          data-variante-prevues-depart="a=for t in range(1, 2):¦for t in range(1, 3):"
+          data-variante-retour-depart="par quel nombre commence la suite du pseudo-code ? Et celle de ton range ?"
           data-variante-aide1="Combien de numéros la suite a-t-elle ?"
           data-variante-aide2="Par quel signe finit un en-tête ? Par quoi commence la ligne de son bloc ?"
           data-variante-explication="range(2) fournit deux nombres, 0 et 1."
@@ -3538,8 +3612,10 @@ for i in range(3):
               data-long
               data-element="a"
               data-code="for k in range(4):"
-              data-si-e1="for k in range(3):|for k in range(1, 4):|for k in range(1, 5):"
-              data-retour-e1="quel est le premier nombre que fournit ton range ? Et le dernier ?"
+              data-si-e1="for k in range(3):"
+              data-retour-e1="le nombre entre parenthèses est-il fourni ? Compare ta suite à celle du pseudo-code."
+              data-si-depart="for k in range(1, 4):|for k in range(1, 5):"
+              data-retour-depart="par quel nombre commence la suite du pseudo-code ? Et celle de ton range ?"
             >
               POUR CHAQUE k DANS 0, 1, 2, 3 FAIRE
             </li>
@@ -3579,10 +3655,11 @@ Maillot 7</pre>
           <span class="mono">range(5, 8)</span> fournit 5, 6 et 7, puis la boucle est finie, sans
           passer par 8.
         </p>
-        <p>Le nombre de tours se calcule : la borne moins le départ, ici 8 − 5 = 3.</p>
+        <p>De 1 en 1, le nombre de tours se calcule : la borne moins le départ, ici 8 − 5 = 3.</p>
         <p>
           <span class="mono">range(3)</span> suit la même règle : le départ n’est pas écrit, il vaut
-          0. C’est <span class="mono">range(0, 3)</span>.
+          0. C’est <span class="mono">range(0, 3)</span>. Partir de 0 et ne pas fournir la borne
+          sont deux <strong>conventions</strong> : ceux qui ont fait Python l’ont choisi ainsi.
         </p>
         <div
           class="ex"
@@ -3602,11 +3679,13 @@ Maillot 7</pre>
           data-variante-elements="a~range(8, 11)|b~range(2)|c~range(30, 34)"
           data-variante-reponse="a=8 9 10,b=0 1,c=30 31 32 33"
           data-variante-retours="a=la borne est-elle comprise ?|b=quel est le départ, quand il n’est pas écrit ?|c=combien de nombres, si tu retires le départ à la borne ?"
-          data-variante-prevues="a=8 9 10 11¦9 10 11¦9 10|b=1 2¦0 1 2¦1|c=30 31 32 33 34¦31 32 33 34¦31 32 33"
-          data-variante-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+          data-variante-prevues="a=8 9 10 11¦9 10 11|b=1 2¦0 1 2¦1|c=30 31 32 33 34¦31 32 33 34"
+          data-variante-retours-e1="a=la borne de ce range est-elle fournie ?|b=quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?|c=la borne de ce range est-elle fournie ?"
+          data-variante-prevues-depart="a=9 10|c=31 32 33"
+          data-variante-retour-depart="le départ est-il compris ?"
           data-variante-aide1="Écris d’abord le départ, puis avance de 1 en 1."
           data-variante-aide2="As-tu le bon nombre de nombres ?"
-          data-variante-explication="Le départ est compris, l’arrêt ne l’est jamais."
+          data-variante-explication="Le départ est compris, la borne ne l’est jamais."
         >
           <div class="cadre pour-lire">
             <p class="discret">Pour lire :</p>
@@ -3622,8 +3701,10 @@ Maillot 7</pre>
             <li
               data-element="a"
               data-retour="le départ est-il compris ? Et la borne ?"
-              data-si-e1="3 4 5 6 7|4 5 6 7|4 5 6"
-              data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+              data-si-e1="3 4 5 6 7|4 5 6 7"
+              data-retour-e1="la borne de ce range est-elle fournie ?"
+              data-si-depart="4 5 6"
+              data-retour-depart="le départ est-il compris ?"
             >
               <span class="mono">range(3, 7)</span>
             </li>
@@ -3631,15 +3712,17 @@ Maillot 7</pre>
               data-element="b"
               data-retour="quel est le départ, quand il n’est pas écrit ?"
               data-si-e1="1 2 3 4|0 1 2 3 4|1 2 3"
-              data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+              data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             >
               <span class="mono">range(4)</span>
             </li>
             <li
               data-element="c"
               data-retour="combien de tours, si tu retires le départ à la borne ?"
-              data-si-e1="12 13 14|13 14|13"
-              data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+              data-si-e1="12 13 14|13 14"
+              data-retour-e1="la borne de ce range est-elle fournie ?"
+              data-si-depart="13"
+              data-retour-depart="le départ est-il compris ?"
             >
               <span class="mono">range(12, 14)</span>
             </li>
@@ -3648,8 +3731,8 @@ Maillot 7</pre>
       </div>
       <div data-ecran="Cinq par cinq">
         <p class="accroche">
-          Les gobelets s’achètent par paquets de 5. Lina affiche combien on en a, avant l’achat puis
-          après chaque paquet, sous 20 gobelets.
+          Les gobelets s’achètent par paquets de 5. Lina affiche 0, puis le total après chaque
+          paquet, tant qu’il reste sous 20.
         </p>
         <pre
           class="listing"
@@ -3674,8 +3757,12 @@ Maillot 7</pre>
           et 20 n’est pas fourni.
         </p>
         <p>
-          Un pas négatif fait descendre : <span class="mono">range(9, 3, -2)</span> fournit 9, 7 et
-          5. Le suivant serait 3, et 3 est la borne.
+          Avec un autre pas que 1, la borne moins le départ ne donne plus le nombre de tours : écris
+          la suite, et compte ses nombres. Ici, quatre.
+        </p>
+        <p>
+          Un pas négatif fait descendre. Pour les maillots 9, 7 et 5, dans cet ordre, on écrit
+          <span class="mono">range(9, 3, -2)</span>. Le suivant serait 3, et 3 est la borne.
         </p>
         <div
           class="ex"
@@ -3696,7 +3783,7 @@ Maillot 7</pre>
           data-variante-reponse="a=1 3 5 7,b=7 4,c=0 4 8"
           data-variante-retours="a=quel est le pas ? Jusqu’où peux-tu aller sans atteindre la borne ?|b=dans quel sens vas-tu ? La borne peut-elle être fournie ?|c=que donne le départ plus le pas ? Et encore une fois ?"
           data-variante-prevues="b=7 4 1"
-          data-variante-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+          data-variante-retours-e1="b=parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
           data-variante-aide1="Pars du départ et ajoute le pas, encore et encore."
           data-variante-aide2="Avant d’écrire un nombre, compare-le à la borne."
           data-variante-explication="Un pas positif monte, un pas négatif descend ; la borne n’est jamais fournie."
@@ -3722,7 +3809,7 @@ Maillot 7</pre>
               data-element="b"
               data-retour="dans quel sens vas-tu ? La borne peut-elle être fournie ?"
               data-si-e1="8 5 2"
-              data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+              data-retour-e1="parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
             >
               <span class="mono">range(8, 2, -3)</span>
             </li>
@@ -3855,8 +3942,10 @@ for n in range(1, <strong>7</strong>):
           data-variante-enonce="Traduis chaque ligne en Python, avec quatre espaces pour chaque retrait."
           data-variante-elements="a~POUR p DE 3 À 8 FAIRE|b~····AFFICHER p"
           data-variante-codes="a=for p in range(3, 9):|b=····print(p)"
-          data-variante-prevues="a=for p in range(3, 8):¦for p in range(8):¦for p in range(9):"
-          data-variante-retour-e1="le premier numéro est-il le bon ? Et le dernier numéro voulu est-il fourni ?"
+          data-variante-prevues="a=for p in range(3, 8):¦for p in range(8):"
+          data-variante-retour-e1="la borne de ton range est-elle fournie ?"
+          data-variante-prevues-depart="a=for p in range(9):"
+          data-variante-retour-depart="par quel numéro ton range commence-t-il ?"
           data-variante-aide1="Quel est le dernier numéro que le pseudo-code demande ?"
           data-variante-aide2="Ton range fournit-il ce dernier numéro ?"
           data-variante-explication="Le pseudo-code comprend 8, la borne de range est exclue : on écrit 9."
@@ -3867,7 +3956,7 @@ for n in range(1, <strong>7</strong>):
               data-element="a"
               data-code="for b in range(1, 13):"
               data-si-e1="for b in range(1, 12):|for b in range(12):|for b in range(13):"
-              data-retour-e1="le premier numéro est-il le bon ? Et le dernier numéro voulu est-il fourni ?"
+              data-retour-e1="la borne de ton range est-elle fournie ? Et quel est son départ, s’il n’est pas écrit ?"
             >
               POUR b DE 1 À 12 FAIRE
             </li>
@@ -3882,8 +3971,8 @@ for n in range(1, <strong>7</strong>):
     <template data-etape="ET8">
       <div data-ecran="Trois buts ce soir">
         <p class="accroche">
-          Le club a marqué trois buts. Lina les annonce l’un après l’autre sur l’écran de la
-          buvette, puis affiche une ligne « Score final ».
+          Le club a marqué trois buts. Voici le programme que Lina a écrit pour l’écran de la
+          buvette.
         </p>
         <pre
           class="listing"
@@ -3966,11 +4055,12 @@ Score final : 3</pre>
           data-aide2="Pour un for, regarde le dernier nombre fourni ; pour un while, la valeur qui rend la condition fausse."
           data-explication="k garde 8, le dernier nombre fourni ; v passe par 3 et 9, puis 27 rend la condition fausse."
           data-variante-enonce="Que désigne chaque variable, une fois ce programme fini ? (1) for m in range(4, 13, 4): (2) ····print(m) (3) w = 11 (4) while w &gt; 0: (5) ····w -= 4"
+          data-variante-pour-lire="w -= 4 retire 4 à ce que désigne w."
           data-variante-elements="a~m|b~w"
           data-variante-reponse="a=12,b=-1"
           data-variante-clavier="texte"
           data-variante-retours="a=Écris les nombres que fournit ce range : lequel est le dernier ?|b=Suis w tour par tour : quelle valeur rend la condition fausse ?"
-          data-variante-prevues="a=13¦16"
+          data-variante-prevues="a=13"
           data-variante-retour-e1="La borne de ce range est-elle fournie ? Écris la suite des valeurs de m."
           data-variante-aide1="Écris la valeur de la variable à chaque tour."
           data-variante-aide2="Pour un while, quelle valeur rend la condition fausse ?"
@@ -4038,6 +4128,40 @@ Score final : 3</pre>
             </li>
           </ul>
         </div>
+        <div
+          class="outil ex"
+          data-widget="deroule"
+          data-id="gaufres-deroule"
+          data-apres="Deux tours, puis la ligne 4, une fois."
+          data-lecture="La boucle des gaufres, en trois moments. lot désigne 7, prix désigne 14, affichage 7 14. lot désigne 5, prix désigne 10, affichage 5 10. Le nombre suivant serait 3, la borne : la boucle est finie, et la ligne 4 affiche Fin 10."
+        >
+          <p class="outil-titre">La boucle des gaufres</p>
+          <ol class="pas-donnees" hidden>
+            <li>
+              <p>
+                <span class="mono">range</span> fournit 7 : premier tour.
+                <span class="mono">prix</span> désigne 14, et
+                <span class="mono">7 14</span> s’affiche.
+              </p>
+              <p class="anticipe">Quel nombre vient ensuite ?</p>
+            </li>
+            <li>
+              <p>
+                <span class="mono">range</span> fournit 5 : deuxième tour.
+                <span class="mono">prix</span> désigne 10, et
+                <span class="mono">5 10</span> s’affiche.
+              </p>
+              <p class="anticipe">Après 5 viendrait 3. Y a-t-il un troisième tour ?</p>
+            </li>
+            <li>
+              <p>
+                3 est la borne : la boucle est finie. Python passe à la ligne 4, et
+                <span class="mono">Fin 10</span> s’affiche, une fois.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <p>Dans la table de Lina, chaque moment est une ligne :</p>
         <table
           class="table-lue codes-courts"
           data-lecture="La table de la boucle, une ligne par tour. Tour 1 : lot 7, prix 14, affiche 7 14. Tour 2 : lot 5, prix 10, affiche 5 10. Après la boucle : lot 5, prix 10, affiche Fin 10."
@@ -4088,23 +4212,24 @@ Score final : 3</pre>
           data-par="tour"
           data-colonnes="n|reste"
           data-affiche
-          data-lignes="Tour 1~4;6;4 6|Tour 2~5;5;5 5|Tour 3~6;4;6 4|Après~6;4;Bilan 4"
+          data-lignes="Tour 1~4;6;4 6|Tour 2~5;5;5 5|Tour 3~6;4;6 4|Tour 4~∅;∅;∅|Après~6;4;Bilan 4"
           data-erreur="E1"
-          data-piege="4:n=7"
+          data-piege="4:n=7;5:n=7"
           data-retour-piege="La borne de range est-elle fournie ? Quel est le dernier nombre que n a reçu ?"
-          data-retours="1=Quel est le premier nombre fourni ? Que vaut alors 10 - n ?|2=Quel nombre vient après celui du tour 1 ?|3=Quel nombre vient après celui du tour 2 ? Que vaut 10 - n ?|4=Une ligne change-t-elle n ou reste, une fois la boucle finie ?"
+          data-retours="1=Quel est le premier nombre fourni ? Que vaut alors 10 - n ?|2=Quel nombre vient après celui du tour 1 ?|3=Quel nombre vient après celui du tour 2 ? Que vaut 10 - n ?|4=range fournit-il encore un nombre, pour ce tour ?|5=Une ligne change-t-elle n ou reste, une fois la boucle finie ?"
           data-aide1="Commence par la colonne n : les nombres que fournit range."
           data-aide2="La ligne 3 affiche deux valeurs, séparées par une espace. La ligne 4 attend la fin de la boucle."
           data-explication="Trois tours : 4, 5, 6. Après la boucle, n désigne encore 6, et reste 4."
-          data-variante-enonce='Remplis la table de cette boucle, une ligne par tour. (1) for p in range(2, 4): (2) ····prix = p * 5 (3) ····print(p, prix) (4) print("Plus cher :", prix)'
+          data-variante-enonce='Remplis la table de cette boucle, une ligne par tour, puis la ligne « Après ». Laisse vide un tour qui n’a pas lieu. (1) for p in range(2, 4): (2) ····prix = p * 5 (3) ····print(p, prix) (4) print("Plus cher :", prix)'
+          data-variante-pour-lire="p * 5 multiplie par 5 ce que désigne p."
           data-variante-par="tour"
           data-variante-colonnes="p|prix"
           data-variante-affiche="oui"
-          data-variante-lignes="Tour 1~2;10;2 10|Tour 2~3;15;3 15|Après~3;15;Plus cher : 15/Plus cher: 15"
+          data-variante-lignes="Tour 1~2;10;2 10|Tour 2~3;15;3 15|Tour 3~∅;∅;∅|Après~3;15;Plus cher : 15/Plus cher: 15"
           data-variante-erreur="E1"
-          data-variante-piege="3:p=4"
+          data-variante-piege="3:p=4;4:p=4"
           data-variante-retour-piege="La borne de range est-elle fournie ? Quel est le dernier nombre que p a reçu ?"
-          data-variante-retours="1=Quel est le premier nombre fourni ?|2=Quel nombre vient après celui du tour 1 ?|3=Une ligne change-t-elle p ou prix, une fois la boucle finie ?"
+          data-variante-retours="1=Quel est le premier nombre fourni ?|2=Quel nombre vient après celui du tour 1 ?|3=range fournit-il encore un nombre, pour ce tour ?|4=Une ligne change-t-elle p ou prix, une fois la boucle finie ?"
           data-variante-aide1="Commence par la colonne p."
           data-variante-aide2="La ligne 4 attend la fin de la boucle."
           data-variante-explication="Deux tours : 2 et 3. Après la boucle, prix désigne encore 15."
@@ -4121,6 +4246,7 @@ Score final : 3</pre>
             <p class="discret">Pour lire :</p>
             <ul>
               <li>Chaque numéro ouvre une ligne du fichier.</li>
+              <li>Laisse vide la ligne d’un tour qui n’a pas lieu.</li>
             </ul>
           </div>
           <p class="q">
@@ -4255,6 +4381,10 @@ Score final : 3</pre>
           <ul>
             <li>Chaque numéro ouvre une ligne du fichier.</li>
             <li><span class="mono">&gt;=</span> se lit « au moins ».</li>
+            <li>
+              <span class="mono">m -= 1</span> retire 1 à ce que désigne
+              <span class="mono">m</span>.
+            </li>
           </ul>
         </div>
         <p>
@@ -4278,7 +4408,7 @@ Score final : 3</pre>
           data-variante-enonce="Un écran affiche les secondes de 15 à 0, puis s’éteint. Quel en-tête convient ?"
           data-variante-reponse="desc"
           data-variante-options="attente=Il faut un while : on attend la fin|zero=for s in range(15, 0, -1):|desc=for s in range(15, -1, -1):"
-          data-variante-retours="attente=Combien de nombres faut-il afficher ? Le sait-on d’avance ?|zero=Le 0 est-il fourni ?"
+          data-variante-retours="attente=Combien de nombres faut-il afficher ? Le sait-on d’avance ?|zero=La borne est-elle fournie ?"
           data-variante-erreurs="attente=E5|zero=E1"
           data-variante-aide1="Combien de tours faut-il ?"
           data-variante-aide2="Quel nombre doit être affiché en dernier ? La borne est-elle fournie ?"
@@ -4444,7 +4574,8 @@ for quantite in range(1, 6):
         </ol>
         <pre class="listing">Cagnotte de … € après … matchs</pre>
         <p>
-          Enregistre, et relance. Si le terminal ne s’arrête plus, clique dedans et fais Ctrl+C.
+          Enregistre, et relance : la phrase de la cagnotte doit paraître une seule fois. Si le
+          terminal ne s’arrête plus, clique dedans et fais Ctrl+C.
         </p>
         <div class="cadre pour-lire">
           <p class="discret">Pour lire :</p>
@@ -4606,7 +4737,7 @@ print("Tests réussis")</pre>
         <pre class="listing">
 i = 10
 while i &gt; 0:
-    print(i)</pre>
+<i hidden>····</i>    print(i)</pre>
         <ol>
           <li>Lance <span class="mono">python3 sans_fin.py</span> : le terminal se remplit.</li>
           <li>
@@ -4720,7 +4851,6 @@ while i &gt; 0:
             <li
               data-option="cinq"
               data-retour="Écris les nombres que fournit ce range, du premier au dernier."
-              data-erreur="E1"
             >
               5 pour 15 €
             </li>
@@ -4809,8 +4939,8 @@ while i &gt; 0:
         <div class="cadre a-retenir">
           <p>
             <strong
-              >Une boucle répète son bloc tant que quelque chose change d’un tour à l’autre, et
-              c’est ce qui change qui décide de l’arrêt.</strong
+              >Une boucle répète son bloc. D’un tour à l’autre, quelque chose change, et c’est ce
+              changement qui finit par l’arrêter.</strong
             >
             Avec <span class="mono">for</span>, c’est le nombre que
             <span class="mono">range</span> fournit : le départ est compris, la borne ne l’est
@@ -4871,7 +5001,7 @@ while i &gt; 0:
             data-element="a"
             data-retour="quel est le départ, quand il n’est pas écrit ?"
             data-si-e1="1 2 3 4 5|0 1 2 3 4 5|1 2 3 4"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(5)</span>
@@ -4879,8 +5009,10 @@ while i &gt; 0:
           <li
             data-element="b"
             data-retour="combien de nombres, si tu retires le départ à la borne ?"
-            data-si-e1="2 3 4 5 6|3 4 5 6|3 4 5"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-si-e1="2 3 4 5 6|3 4 5 6"
+            data-retour-e1="la borne de ce range est-elle fournie ?"
+            data-si-depart="3 4 5"
+            data-retour-depart="le départ est-il compris ?"
             data-erreur="E1"
           >
             <span class="mono">range(2, 6)</span>
@@ -4889,7 +5021,7 @@ while i &gt; 0:
             data-element="c"
             data-retour="quel est le pas, et dans quel sens vas-tu ?"
             data-si-e1="1 4 7 10"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(1, 10, 3)</span>
@@ -4898,7 +5030,7 @@ while i &gt; 0:
             data-element="d"
             data-retour="quel est le pas, et dans quel sens vas-tu ?"
             data-si-e1="10 8 6 4 2 0"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(10, 0, -2)</span>
@@ -4941,7 +5073,7 @@ while i &gt; 0:
             data-element="a"
             data-retour="quel est le départ, quand il n’est pas écrit ?"
             data-si-e1="1 2 3 4 5 6 7|0 1 2 3 4 5 6 7|1 2 3 4 5 6"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(7)</span>
@@ -4949,8 +5081,10 @@ while i &gt; 0:
           <li
             data-element="b"
             data-retour="combien de nombres, si tu retires le départ à la borne ?"
-            data-si-e1="4 5 6 7 8 9|5 6 7 8 9|5 6 7 8"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-si-e1="4 5 6 7 8 9|5 6 7 8 9"
+            data-retour-e1="la borne de ce range est-elle fournie ?"
+            data-si-depart="5 6 7 8"
+            data-retour-depart="le départ est-il compris ?"
             data-erreur="E1"
           >
             <span class="mono">range(4, 9)</span>
@@ -4959,7 +5093,7 @@ while i &gt; 0:
             data-element="c"
             data-retour="quel est le pas, et dans quel sens vas-tu ?"
             data-si-e1="3 7 11 15"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(3, 15, 4)</span>
@@ -4968,7 +5102,7 @@ while i &gt; 0:
             data-element="d"
             data-retour="quel est le pas, et dans quel sens vas-tu ?"
             data-si-e1="12 9 6 3 0"
-            data-retour-e1="le dernier nombre écrit dans range est-il fourni ? Et le premier nombre, quel est-il ?"
+            data-retour-e1="parmi ces trois valeurs, laquelle est la borne ? Est-elle fournie ?"
             data-erreur="E1"
           >
             <span class="mono">range(12, 0, -3)</span>
@@ -5073,9 +5207,11 @@ while i &gt; 0:
               class="champ"
               data-accepte="1 2 3 4 fin 4"
               data-retour="quels nombres range fournit-il ? Que fait ensuite la ligne 3 ?"
-              data-si-e1="1 2 3 4 5 fin 5|0 1 2 3 4 fin 4"
+              data-si-e1="1 2 3 4 5 fin 5|0 1 2 3 4 5 fin 5"
               data-retour-e1="la borne de ce range est-elle fournie ? Écris les nombres qu’il donne."
               data-erreur="E1 E4"
+              data-si-depart="0 1 2 3 4 fin 4"
+              data-retour-depart="le départ de ce range est-il écrit ? Quel est-il ?"
               data-si-e4="1 fin 1 2 fin 2 3 fin 3 4 fin 4"
               data-retour-e4="la dernière ligne est-elle dans la boucle ? Compare le début de ses deux dernières lignes."
             >
@@ -5135,7 +5271,7 @@ while i &gt; 0:
             <li>Chaque numéro ouvre une ligne du fichier.</li>
             <li>Chaque programme est un fichier à part.</li>
             <li>
-              <span class="mono">n -= 1</span> retire 1 à ce que désigne
+              <span class="mono">n -= 4</span> retire 4 à ce que désigne
               <span class="mono">n</span>.
             </li>
             <li>Pour l’affichage, sépare les valeurs par une espace.</li>
@@ -5289,7 +5425,7 @@ while i &gt; 0:
 4  <i hidden>····</i>    n += 1</pre>
             <p
               class="champ"
-              data-accepte="0|zéro|zero|aucun"
+              data-accepte="0|0 tour|zéro|zéro tour|0 tours|zéro tours|zero|zero tour|aucun|aucun tour"
               data-retour="que vaut la condition, avant le premier tour ?"
             >
               Nombre de tours
@@ -5306,7 +5442,7 @@ while i &gt; 0:
 3  <i hidden>····</i>    n += 2</pre>
             <p
               class="champ"
-              data-accepte="3"
+              data-accepte="3|3 tours|trois|trois tours"
               data-retour="écris n après chaque tour : quand la condition devient-elle fausse ?"
             >
               Nombre de tours
@@ -5322,10 +5458,10 @@ while i &gt; 0:
 2  <i hidden>····</i>    print("Merci")</pre>
             <p
               class="champ"
-              data-accepte="7"
+              data-accepte="7|7 tours|sept|sept tours"
               data-retour="combien de nombres ce range fournit-il ?"
-              data-si-e1="6|8"
-              data-retour-e1="la borne de ce range est-elle fournie ? Écris les nombres qu’il donne."
+              data-si-e1="6|6 tours|six|six tours|8|8 tours|huit|huit tours"
+              data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
               data-erreur="E1"
             >
               Nombre de tours
@@ -5341,9 +5477,9 @@ while i &gt; 0:
 2  <i hidden>····</i>    print(i)</pre>
             <p
               class="champ"
-              data-accepte="2"
+              data-accepte="2|2 tours|deux|deux tours"
               data-retour="écris la suite des nombres, puis compte-les."
-              data-si-e1="3"
+              data-si-e1="3|3 tours|trois|trois tours"
               data-retour-e1="la borne de ce range est-elle fournie ? Écris les nombres qu’il donne."
               data-erreur="E1"
             >
@@ -5387,7 +5523,7 @@ while i &gt; 0:
 3  <i hidden>····</i>    m -= 7</pre>
             <p
               class="champ"
-              data-accepte="2"
+              data-accepte="2|2 tours|deux|deux tours"
               data-retour="écris m après chaque tour : quand la condition devient-elle fausse ?"
             >
               Nombre de tours
@@ -5405,7 +5541,7 @@ while i &gt; 0:
 4  <i hidden>····</i>    m -= 1</pre>
             <p
               class="champ"
-              data-accepte="0|zéro|zero|aucun"
+              data-accepte="0|0 tour|zéro|zéro tour|0 tours|zéro tours|zero|zero tour|aucun|aucun tour"
               data-retour="que vaut la condition, avant le premier tour ?"
             >
               Nombre de tours
@@ -5421,10 +5557,10 @@ while i &gt; 0:
 2  <i hidden>····</i>    print("Bravo")</pre>
             <p
               class="champ"
-              data-accepte="9"
+              data-accepte="9|9 tours|neuf|neuf tours"
               data-retour="combien de nombres ce range fournit-il ?"
-              data-si-e1="8|10"
-              data-retour-e1="la borne de ce range est-elle fournie ? Écris les nombres qu’il donne."
+              data-si-e1="8|8 tours|huit|huit tours|10|10 tours|dix|dix tours"
+              data-retour-e1="quel est le départ, quand il n’est pas écrit ? Et la borne, est-elle fournie ?"
               data-erreur="E1"
             >
               Nombre de tours
@@ -5440,9 +5576,9 @@ while i &gt; 0:
 2  <i hidden>····</i>    print(i)</pre>
             <p
               class="champ"
-              data-accepte="3"
+              data-accepte="3|3 tours|trois|trois tours"
               data-retour="écris la suite des nombres, puis compte-les."
-              data-si-e1="4"
+              data-si-e1="4|4 tours|quatre|quatre tours"
               data-retour-e1="la borne de ce range est-elle fournie ? Écris les nombres qu’il donne."
               data-erreur="E1"
             >
@@ -5463,7 +5599,7 @@ while i &gt; 0:
         data-aide1="Pour chaque besoin, cherche dans la phrase un nombre de tours."
         data-aide2="S’il n’y est pas, demande-toi ce qui arrêtera la boucle : le sait-on avant de commencer ?"
         data-aide3="Attendre une fin, ou descendre vers 0, ne dit rien du choix. La seule question est : combien de tours, et le sait-on d’avance ?"
-        data-justifier="« Compter à l’envers » et « vendre des sandwichs » : pour chacun, dis en une phrase ce qui décide entre for et while."
+        data-justifier="Pour chaque besoin, dis en une phrase ce qui décide entre for et while : afficher 5 équipes ; vendre jusqu’au stock vide ; compter de 15 à 1 ; redemander un prénom tant qu’il est vide ; annoncer 4 matchs."
       >
         <p class="q">La buvette a cinq besoins. Quelle boucle pour chacun ?</p>
         <ul class="a-classer">
@@ -5519,7 +5655,7 @@ while i &gt; 0:
         data-aide1="Pour chaque besoin, cherche dans la phrase un nombre de tours."
         data-aide2="S’il n’y est pas, demande-toi ce qui arrêtera la boucle : le sait-on avant de commencer ?"
         data-aide3="Attendre une fin, ou descendre vers 0, ne dit rien du choix. La seule question est : combien de tours, et le sait-on d’avance ?"
-        data-justifier="« Afficher les secondes » et « remplir la bassine » : pour chacun, dis en une phrase ce qui décide entre for et while."
+        data-justifier="Pour chaque besoin, dis en une phrase ce qui décide entre for et while : remplir une bassine jusqu’à ce qu’elle déborde ; afficher les secondes de 60 à 1 ; numéroter 18 tables ; cocher 3 bus ; redemander un montant tant qu’il est négatif."
       >
         <p class="q">La buvette a cinq besoins. Quelle boucle pour chacun ?</p>
         <ul class="a-classer">
@@ -5744,13 +5880,19 @@ POUR i DE 1 À 10 FAIRE
 <i hidden>····</i>    AFFICHER "Tour", i
 FIN POUR
 AFFICHER "Terminé"</pre>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>En pseudo-code, <span class="mono">DE 1 À 10</span> comprend le 10.</li>
+          </ul>
+        </div>
         <p class="q">Écris ce programme en Python, avec quatre espaces pour chaque retrait.</p>
         <ol class="a-apparier a-ecrire">
           <li
             data-element="a"
             data-code="for i in range(1, 11):"
             data-si-e1="for i in range(1, 10):|for i in range(10):|for i in range(11):"
-            data-retour-e1="le premier numéro est-il le bon ? Et le dernier numéro voulu est-il fourni ?"
+            data-retour-e1="la borne de ton range est-elle fournie ? Et quel est son départ, s’il n’est pas écrit ?"
           >
             POUR i DE 1 À 10 FAIRE
           </li>
@@ -5776,13 +5918,21 @@ POUR k DE 4 À 12 FAIRE
 <i hidden>····</i>    AFFICHER "Casier", k
 FIN POUR
 AFFICHER "Rangé"</pre>
+        <div class="cadre pour-lire">
+          <p class="discret">Pour lire :</p>
+          <ul>
+            <li>En pseudo-code, <span class="mono">DE 4 À 12</span> comprend le 12.</li>
+          </ul>
+        </div>
         <p class="q">Écris ce programme en Python, avec quatre espaces pour chaque retrait.</p>
         <ol class="a-apparier a-ecrire">
           <li
             data-element="a"
             data-code="for k in range(4, 13):"
-            data-si-e1="for k in range(4, 12):|for k in range(12):|for k in range(13):"
-            data-retour-e1="le premier numéro est-il le bon ? Et le dernier numéro voulu est-il fourni ?"
+            data-si-e1="for k in range(4, 12):|for k in range(12):"
+            data-retour-e1="la borne de ton range est-elle fournie ?"
+            data-si-depart="for k in range(13):"
+            data-retour-depart="par quel numéro ton range commence-t-il ?"
           >
             POUR k DE 4 À 12 FAIRE
           </li>
@@ -5803,7 +5953,7 @@ AFFICHER "Rangé"</pre>
         data-aide1="Combien de tours la boucle fait-elle ? Quelles lignes se répètent ?"
         data-aide2="Compare le début de la dernière ligne à celui de la ligne du dessus."
         data-aide3="Quand Python arrive-t-il à une ligne écrite au niveau de l’en-tête ?"
-        data-justifier="Et si la ligne 5 avait quatre espaces ? Dis combien de fois Fermeture s’afficherait, et ce que le retrait change."
+        data-justifier='La boucle fait trois tours, et la ligne print("Fermeture") est au niveau du while. Avec quatre espaces devant elle, combien de fois Fermeture s’afficherait-il, et pourquoi ?'
       >
         <pre
           class="listing"
@@ -5853,7 +6003,7 @@ AFFICHER "Rangé"</pre>
         data-aide1="Combien de tours la boucle fait-elle ? Quelles lignes se répètent ?"
         data-aide2="Compare le début de la dernière ligne à celui de la ligne du dessus."
         data-aide3="Quand Python arrive-t-il à une ligne écrite au niveau de l’en-tête ?"
-        data-justifier="Et si la ligne 4 avait quatre espaces ? Dis combien de fois Photo s’afficherait, et ce que le retrait change."
+        data-justifier='La boucle fait quatre tours, et la ligne print("Photo") est au niveau du for. Avec quatre espaces devant elle, combien de fois Photo s’afficherait-il, et pourquoi ?'
       >
         <pre
           class="listing"
@@ -5922,22 +6072,24 @@ AFFICHER "Rangé"</pre>
           Une erreur critique ne part que pour la faute que dit son libellé. Une prédiction fausse,
           posée avant sa règle, n’en envoie pas, comme les essais du prétest. Une ligne qui avance
           dans le mauvais sens, un pas oublié, un deux-points ou un retrait manquant reçoivent leur
-          retour, sans erreur.
+          retour, sans erreur ; un départ écrit que l’on saute aussi.
         </li>
         <li>
           Outils propres à la fiche : « boucles » pose plusieurs questions sous chaque programme, un
           champ par question ; une espace, une virgule ou un point-virgule séparent les valeurs d’un
           affichage. Les quatre boucles à suivre tolèrent un programme faux, comme la preuve du bloc
           (trois justes sur quatre) : il est redit avec son retour, et l’erreur critique qu’il
-          révèle part quand même au bilan. « trace » remplit une table par tour, avec une dernière
-          ligne pour le test qui vaut False, ou pour ce qui suit un for. « suite » accepte « aucun »
-          pour une suite vide. « lignes » traduit un pseudo-code ligne par ligne, retrait compris ;
+          révèle part quand même au bilan. « trace » remplit une table par tour, avec une ligne de
+          tour en trop, à laisser vide : le nombre de tours reste à trouver, avec une dernière ligne
+          pour le test qui vaut False, ou pour ce qui suit un for. « suite » accepte « aucun » pour
+          une suite vide. « lignes » traduit un pseudo-code ligne par ligne, retrait compris ;
           range(4) et range(0, 4), x += 1 et x = x + 1 s’y valent.
         </li>
         <li>
           L’aisance tire douze appels dans une réserve de vingt-quatre : trois à une valeur, quatre
-          à deux valeurs, trois avec un pas, deux qui descendent. Trois nombres à taper par appel ;
-          la touche Entrée passe au champ suivant.
+          à deux valeurs, trois avec un pas, deux qui descendent. Trois nombres à taper par appel,
+          sans rappel des règles à l’écran : une piste suit un appel faux ; la touche Entrée passe
+          au champ suivant.
         </li>
         <li>
           Non joués pendant l’écriture, faute des postes : le menu Terminal puis « Nouveau terminal
@@ -6093,28 +6245,28 @@ AFFICHER "Rangé"</pre>
             "id": "PR1-4",
             "item": "PR1-4",
             "erreurs": ["E5"],
-            "question": "« Compter à l’envers » et « vendre des sandwichs » : pour chacun, dis en une phrase ce qui décide entre for et while.",
-            "attendu": "Compter de 15 à 1, c’est quinze tours, connus avant de commencer : for. Vendre jusqu’à ce que le stock soit vide dépend de ce que prend chaque client : on ne connaît pas le nombre de tours, c’est while. Déduit de l’étape « for ou while »."
+            "question": "Pour chaque besoin, dis en une phrase ce qui décide entre for et while : afficher 5 équipes ; vendre jusqu’au stock vide ; compter de 15 à 1 ; redemander un prénom tant qu’il est vide ; annoncer 4 matchs.",
+            "attendu": "Pour les 5 équipes, le compte de 15 à 1 et les 4 matchs, le nombre de tours est connu avant de commencer : 5, 15 et 4, donc for. Le stock dépend de ce que prend chaque client, le prénom de ce qui est tapé : le nombre de tours n’est pas connu, donc while. Déduit de l’étape « for ou while »."
           },
           {
             "id": "PR1-4:variante",
             "item": "PR1-4",
             "erreurs": ["E5"],
-            "question": "« Afficher les secondes » et « remplir la bassine » : pour chacun, dis en une phrase ce qui décide entre for et while.",
-            "attendu": "Afficher les secondes de 60 à 1, c’est soixante tours, connus avant de commencer : for. Remplir jusqu’à ce que la bassine déborde dépend de ce que verse chaque gobelet : on ne connaît pas le nombre de tours, c’est while. Déduit de l’étape « for ou while »."
+            "question": "Pour chaque besoin, dis en une phrase ce qui décide entre for et while : remplir une bassine jusqu’à ce qu’elle déborde ; afficher les secondes de 60 à 1 ; numéroter 18 tables ; cocher 3 bus ; redemander un montant tant qu’il est négatif.",
+            "attendu": "Pour les secondes, les 18 tables et les 3 bus, le nombre de tours est connu avant de commencer : 60, 18 et 3, donc for. La bassine dépend de ce que verse chaque gobelet, le montant de ce qui est tapé : le nombre de tours n’est pas connu, donc while. Déduit de l’étape « for ou while »."
           },
           {
             "id": "PR1-7",
             "item": "PR1-7",
             "erreurs": ["E4"],
-            "question": "Et si la ligne 5 avait quatre espaces ? Dis combien de fois Fermeture s’afficherait, et ce que le retrait change.",
+            "question": "La boucle fait trois tours, et la ligne print(\"Fermeture\") est au niveau du while. Avec quatre espaces devant elle, combien de fois Fermeture s’afficherait-il, et pourquoi ?",
             "attendu": "Trois fois. En retrait, la ligne 5 entrerait dans le bloc, et s’exécuterait à chaque tour. Au niveau du while, elle attend la fin de la boucle. Déduit de l’étape « Après le dernier tour »."
           },
           {
             "id": "PR1-7:variante",
             "item": "PR1-7",
             "erreurs": ["E4"],
-            "question": "Et si la ligne 4 avait quatre espaces ? Dis combien de fois Photo s’afficherait, et ce que le retrait change.",
+            "question": "La boucle fait quatre tours, et la ligne print(\"Photo\") est au niveau du for. Avec quatre espaces devant elle, combien de fois Photo s’afficherait-il, et pourquoi ?",
             "attendu": "Quatre fois. En retrait, la ligne 4 entrerait dans le bloc, et s’exécuterait à chaque tour. Au niveau du for, elle attend la fin de la boucle. Déduit de l’étape « Après le dernier tour »."
           }
         ],
@@ -6128,14 +6280,14 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-R2",
             "erreurs": ["E2"],
-            "question": "On veut trois essais. Que fait ce programme quand on le lance ? Que faut-il y ajouter ? ···· vaut quatre espaces. (1) points = 0 (2) while points < 3: (3) ····print(\"Essai\")",
+            "question": "On veut trois essais. Que fait ce programme quand on le lance ? Corrige-le si besoin. ···· vaut quatre espaces. (1) points = 0 (2) while points < 3: (3) ····print(\"Essai\")",
             "attendu": "Il affiche Essai sans fin : aucune ligne ne change points, qui désigne toujours 0. Il faut ajouter dans le bloc points += 1. Déduit de l’étape « Une boucle qui s’arrête »."
           },
           {
             "id": "B26-R3",
             "erreurs": ["E3"],
-            "question": "Qu’affiche ce programme ? Dis pourquoi la ligne (4) s’exécute encore quand points désigne 1. ···· vaut quatre espaces. (1) points = 9 (2) while points > 1: (3) ····points -= 4 (4) ····print(points)",
-            "attendu": "5, puis 1. La condition n’est testée qu’à l’en-tête, avant chaque tour : le deuxième tour, commencé avec 5, va jusqu’à la dernière ligne du bloc. Déduit de l’étape « Tant que »."
+            "question": "Qu’affiche ce programme ? À quel moment Python teste-t-il la condition ? ···· vaut quatre espaces ; points -= 4 retire 4 à points. (1) points = 9 (2) while points > 1: (3) ····points -= 4 (4) ····print(points)",
+            "attendu": "5, puis 1. Python teste la condition à l’en-tête, avant chaque tour, et jamais au milieu du bloc : un tour commencé va jusqu’au bout. Déduit de l’étape « Tant que »."
           },
           {
             "id": "B26-R4",
@@ -6146,13 +6298,13 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-R5",
             "erreurs": ["E5"],
-            "question": "Un minuteur affiche les minutes de 45 à 1. Un ami dit : « Il attend la fin, il faut un while. » Que lui réponds-tu ?",
-            "attendu": "Que le nombre de tours est connu avant de commencer : 45. Un for convient donc ; attendre la fin ne change rien. Déduit de l’étape « for ou while »."
+            "question": "Un programme annonce les 12 étages d’une montée en ascenseur. Une amie choisit while, parce que la montée s’arrête tout en haut. Que lui réponds-tu ?",
+            "attendu": "Que le nombre de tours est connu avant de commencer : 12. Un for convient donc ; attendre l’arrivée ne change rien. Déduit de l’étape « for ou while »."
           },
           {
             "id": "B26-R6",
             "erreurs": [],
-            "question": "Combien de tours fait cette boucle ? Qu’est-ce qui change d’un tour à l’autre et finit par l’arrêter ? ···· vaut quatre espaces. (1) poids = 50 (2) while poids > 20: (3) ····poids -= 10 (4) print(poids)",
+            "question": "Combien de tours fait cette boucle ? Qu’est-ce qui change d’un tour à l’autre et finit par l’arrêter ? ···· vaut quatre espaces ; poids -= 10 retire 10 à poids. (1) poids = 50 (2) while poids > 20: (3) ····poids -= 10 (4) print(poids)",
             "attendu": "Trois tours. C’est poids, que la ligne (3) fait passer de 50 à 40, 30, puis 20 ; 20 > 20 vaut False, et la boucle est finie. Déduit de l’étape « Tant que » et de l’étape « Une boucle qui s’arrête »."
           }
         ],
@@ -6160,7 +6312,7 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-Q1",
             "erreurs": [],
-            "question": "Qu’affiche ce programme ? ···· vaut quatre espaces. (1) solde = 12 (2) while solde < 12: (3) ····solde += 5 (4) print(solde)",
+            "question": "Qu’affiche ce programme ? ···· vaut quatre espaces ; solde += 5 ajoute 5 à solde. (1) solde = 12 (2) while solde < 12: (3) ····solde += 5 (4) print(solde)",
             "attendu": "12 : 12 < 12 vaut False dès le premier test, la boucle fait zéro tour. Déduit de l’étape « Tant que »."
           },
           {
@@ -6178,7 +6330,7 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-Q4",
             "erreurs": ["E1"],
-            "question": "Écris en Python, en une ligne : POUR n DE 2 À 9 FAIRE.",
+            "question": "Écris en Python, en une ligne : POUR n DE 2 À 9 FAIRE (9 compris).",
             "attendu": "for n in range(2, 10): le pseudo-code comprend 9, la borne de range est exclue. Déduit de l’étape « Les nombres de range »."
           },
           {
@@ -6196,7 +6348,7 @@ AFFICHER "Rangé"</pre>
           {
             "id": "B26-Q7",
             "erreurs": [],
-            "question": "Cette boucle s’arrête-t-elle ? Pourquoi ? ···· vaut quatre espaces. (1) n = 5 (2) while n < 9: (3) ····print(n) (4) ····n -= 1",
+            "question": "Cette boucle s’arrête-t-elle ? Pourquoi ? ···· vaut quatre espaces ; n -= 1 retire 1 à n. (1) n = 5 (2) while n < 9: (3) ····print(n) (4) ····n -= 1",
             "attendu": "Non : n descend, 5, 4, 3, et n < 9 reste vrai. La ligne (4) fait avancer n dans le mauvais sens. Déduit de l’étape « Une boucle qui s’arrête »."
           },
           {
@@ -6237,7 +6389,7 @@ AFFICHER "Rangé"</pre>
             "id": "B26-C3",
             "type": "explication",
             "erreurs": ["E3"],
-            "consigne": "essence désigne 20. Le bloc de while essence > 0: contient essence -= 30, puis print(\"On roule\"). Une élève dit : « Rien ne s’affiche, l’essence passe sous 0 avant. » Explique-lui ce que fait Python.",
+            "consigne": "essence désigne 20. Le bloc de while essence > 0: contient essence -= 30, qui retire 30, puis print(\"On roule\"). Une élève dit : « Rien ne s’affiche, l’essence passe sous 0 avant. » Explique-lui ce que fait Python.",
             "attendu": "Il affiche On roule une fois. La condition est testée avant le tour, avec 20 : elle est vraie, et le bloc va jusqu’au bout. Elle n’est testée de nouveau qu’au retour à l’en-tête. Déduit de l’étape « Tant que »."
           },
           {
@@ -6280,7 +6432,7 @@ AFFICHER "Rangé"</pre>
             "id": "B26-X2",
             "type": "tache",
             "erreurs": [],
-            "consigne": "Qu’affiche ce programme ? Sépare les nombres par une espace. ···· vaut quatre espaces. (1) t = 1 (2) while t < 10: (3) ····t = t * 4 (4) ····print(t)",
+            "consigne": "Qu’affiche ce programme ? Sépare les nombres par une espace. ···· vaut quatre espaces ; t * 4 multiplie t par 4. (1) t = 1 (2) while t < 10: (3) ····t = t * 4 (4) ····print(t)",
             "attendu": "4 16 : 4 < 10 est vrai, le deuxième tour donne 16, puis 16 < 10 est faux. Déduit de l’étape « Tant que ».",
             "verification": {
               "mode": "exacte",
@@ -6311,7 +6463,7 @@ AFFICHER "Rangé"</pre>
             "type": "transfert",
             "forme": "adapter_condition",
             "erreurs": [],
-            "consigne": "Ce programme distribue des jetons. La règle change : il doit en rester 10 dans la boîte. Quelle ligne changes-tu, et comment ? ···· vaut quatre espaces. (1) jetons = 40 (2) while jetons > 0: (3) ····jetons -= 1 (4) print(jetons)",
+            "consigne": "Ce programme distribue des jetons. La règle change : il doit en rester 10 dans la boîte. Quelle ligne changes-tu, et comment ? ···· vaut quatre espaces ; jetons -= 1 retire 1 à jetons. (1) jetons = 40 (2) while jetons > 0: (3) ····jetons -= 1 (4) print(jetons)",
             "attendu": "La ligne (2) : while jetons > 10:. La boucle s’arrête quand jetons désigne 10. Déduit de l’étape « Tant que » et de l’étape « Une boucle qui s’arrête »."
           },
           {
@@ -6328,7 +6480,7 @@ AFFICHER "Rangé"</pre>
             "forme": "hors_champ",
             "erreurs": [],
             "consigne": "Tu lis cette ligne dans un programme : for lettre in \"match\":. Que te manque-t-il pour dire combien de tours fait cette boucle ?",
-            "attendu": "Ce que for fait d’un texte. Le cours ne dit que les boucles for où range fournit des nombres. Déduit de l’étape « Un tour par nombre »."
+            "attendu": "Ce que for fait d’un texte. On ne sait compter ici que les tours d’un for où range fournit des nombres. Déduit de l’étape « Un tour par nombre »."
           }
         ],
         "pratique": [
@@ -6388,12 +6540,12 @@ AFFICHER "Rangé"</pre>
           },
           {
             "id": "B26-K3",
-            "recto": "Un calcul lancé dans ton terminal ne rend pas la main. Quelles touches l’arrêtent ?",
-            "verso": "Ctrl et C, le terminal au premier plan. Déduit de l’étape « Une boucle qui s’arrête »."
+            "recto": "Un programme affiche l’heure à chaque minute, pendant deux jours, puis s’arrête de lui-même. Est-ce une boucle infinie ?",
+            "verso": "Non : sa condition a fini par devenir fausse. Une boucle longue n’est pas une boucle infinie. Déduit de l’étape « Une boucle qui s’arrête »."
           },
           {
             "id": "B26-K4",
-            "recto": "x désigne 5. Le bloc de while x != 0: retire 2 à chaque tour. La boucle s’arrête-t-elle ?",
+            "recto": "x désigne 5, et != se lit « différent de ». Le bloc de while x != 0: retire 2 à chaque tour. La boucle s’arrête-t-elle ?",
             "verso": "Non : x passe par 3, 1, -1, et n’est jamais égal à 0. Déduit de l’étape « Une boucle qui s’arrête » et de l’étape « Tant que »."
           },
           {
@@ -6408,8 +6560,8 @@ AFFICHER "Rangé"</pre>
           },
           {
             "id": "B26-K7",
-            "recto": "Un for a trois lignes en retrait, puis une ligne au bord. En pseudo-code, entre quelles lignes écris-tu FIN POUR ?",
-            "verso": "Entre la troisième ligne en retrait et la ligne au bord : c’est le retour au bord qui le remplace en Python. Déduit de l’étape « Un tour par nombre »."
+            "recto": "Un for a trois lignes en retrait, puis une ligne sans retrait. En pseudo-code, entre quelles lignes écris-tu FIN POUR ?",
+            "verso": "Entre la troisième ligne en retrait et la ligne sans retrait : en Python, c’est le retour au bord qui le remplace. Déduit de l’étape « Un tour par nombre »."
           },
           {
             "id": "B26-K8",
@@ -6572,7 +6724,7 @@ AFFICHER "Rangé"</pre>
             "id": "L6",
             "de": "N7",
             "vers": "N6",
-            "type": "sequence",
+            "type": "categorie",
             "montree": "ET7",
             "questions": ["B26-Q2", "B26-X3", "B26-K6"]
           },
@@ -6636,7 +6788,7 @@ AFFICHER "Rangé"</pre>
             "id": "L14",
             "de": "N11",
             "vers": "N1",
-            "type": "condition",
+            "type": "equivalence",
             "montree": "ET4",
             "questions": ["B26-X2"]
           }
@@ -9358,7 +9510,12 @@ AFFICHER "Rangé"</pre>
           if (m)
             ex.append(
               listingDe(m[2]),
-              el('p', { class: 'discret', text: 'Chaque numéro ouvre une ligne du fichier.' }),
+              el('p', {
+                class: 'discret',
+                text:
+                  'Chaque numéro ouvre une ligne du fichier.' +
+                  (donnees.pourLire ? ' ' + donnees.pourLire : ''),
+              }),
             )
           ex.append(el('p', { class: 'q', text: m ? m[1] : question }))
           return ex
@@ -9808,7 +9965,7 @@ AFFICHER "Rangé"</pre>
               )
             const v = lignes.map((L) => L.nom + '=' + choisie(L)).join(',')
             const fausses = lignes.filter((L) => choisie(L) !== attendu[L.nom])
-            const fausse = fausses[0]
+            const fausse = fausses.find((L) => L.erreur) ?? fausses[0]
             if (!fausse) return repondre(ex, c, { ok: true, v })
             // `data-tolerance` : ce que la preuve du bloc laisse passer (neuf lignes justes sur dix).
             // La ligne fausse est redite avec sa réponse, et l'erreur critique qu'elle révèle part au bilan.
@@ -10542,6 +10699,8 @@ AFFICHER "Rangé"</pre>
           if (!liste) {
             const retours = paires(d.retours)
             const prevues = paires(d.prevues)
+            const retoursE1 = paires(d.retoursE1)
+            const departs = paires(d.prevuesDepart)
             liste = el(
               'ul',
               { class: 'a-apparier a-saisir' },
@@ -10550,7 +10709,9 @@ AFFICHER "Rangé"</pre>
                   'data-element': nom,
                   'data-retour': retours[nom],
                   'data-si-e1': prevues[nom]?.replaceAll('¦', '|'),
-                  'data-retour-e1': prevues[nom] && d.retourE1,
+                  'data-retour-e1': prevues[nom] && (retoursE1[nom] ?? d.retourE1),
+                  'data-si-depart': departs[nom]?.replaceAll('¦', '|'),
+                  'data-retour-depart': departs[nom] && d.retourDepart,
                   text: texte,
                 }),
               ),
@@ -11014,7 +11175,7 @@ AFFICHER "Rangé"</pre>
         /**
          * Tracer un programme : une table, une ligne par instruction, une colonne par variable
          * (`data-colonnes` « x|y »), et une colonne « Affiche » si `data-affiche` est posé. Les lignes
-         * viennent de `data-lignes` : « code~v1;v2;affiche|code~… ». Une case vide de la colonne
+         * viennent de `data-lignes` : « code~v1;v2;affiche|code~… ». `data-par="tour"` : une ligne par tour ; « ∅ » est la case d'un tour qui n'a pas lieu. Une case vide de la colonne
          * Affiche n'a rien à écrire ; une case qui commence par ! est donnée (exercice à compléter) ;
          * plusieurs écritures justes se séparent par /. Un tiret dit qu'une variable n'existe pas
          * encore. La comparaison ignore la casse, les guillemets autour d'un texte et les espaces en
@@ -11050,7 +11211,9 @@ AFFICHER "Rangé"</pre>
               cases: colonnes.map((col, j) => {
                 const brut = cases[j] ?? ''
                 const donnee = brut.startsWith('!')
-                const valeurs = (donnee ? brut.slice(1) : brut).split('/').map((x) => x.trim())
+                const valeurs = (donnee ? brut.slice(1) : brut === '∅' ? '' : brut)
+                  .split('/')
+                  .map((x) => x.trim())
                 return { col, donnee, vide: brut === '', valeurs }
               }),
             }
@@ -11161,14 +11324,24 @@ AFFICHER "Rangé"</pre>
           }
           bouton.addEventListener('click', () => {
             if (fini(ex)) return
-            const manque = champs.filter((F) => !F.champ.value.trim())
+            // Par tour, une ligne entièrement vide dit « ce tour n'a pas lieu » : c'est une réponse. Une
+            // ligne commencée, ou la dernière ligne, se remplit.
+            const ecrits = champs.filter((F) => F.champ.value.trim())
+            const manque = champs.filter(
+              (F) =>
+                !F.champ.value.trim() &&
+                (!parTour ||
+                  !ecrits.length ||
+                  !F.R.code.startsWith('Tour ') ||
+                  ecrits.some((G) => G.R === F.R)),
+            )
             if (manque.length) {
               manque[0].champ.focus()
               return void dire(
                 ex,
                 '',
                 (parTour
-                  ? 'Remplis chaque case. Il reste '
+                  ? 'Remplis chaque ligne commencée, et la dernière : laisse vide un tour qui n’a pas lieu. Il reste '
                   : 'Remplis chaque case : un tiret pour une variable qui n’existe pas encore. Il reste ') +
                   manque.length +
                   (manque.length > 1 ? ' cases.' : ' case.'),
@@ -11276,6 +11449,8 @@ AFFICHER "Rangé"</pre>
                   'data-code': codes[nom],
                   'data-si-e1': prevues[nom]?.replaceAll('¦', '|'),
                   'data-retour-e1': prevues[nom] && d.retourE1,
+                  'data-si-depart': paires(d.prevuesDepart)[nom]?.replaceAll('¦', '|'),
+                  'data-retour-depart': d.retourDepart,
                   text: texte,
                 }),
               ),
@@ -11569,11 +11744,10 @@ AFFICHER "Rangé"</pre>
          */
         let aisanceServeur = []
         const PISTES = {
-          une: 'Avec une seule valeur, par quel nombre range commence-t-il ? Et la valeur écrite est-elle fournie ?',
-          deux: 'Laquelle des deux valeurs est comprise, laquelle ne l’est pas ?',
-          pas: 'Avance de pas en pas depuis le départ : où faut-il s’arrêter avant d’atteindre la deuxième valeur ?',
-          descend:
-            'Le pas est négatif : descends depuis le départ, sans atteindre la deuxième valeur.',
+          une: 'Avec une seule valeur, par quel nombre range commence-t-il ? Et la borne est-elle fournie ?',
+          deux: 'Le départ est-il compris ? Et la borne ?',
+          pas: 'Avance de pas en pas depuis le départ : où faut-il s’arrêter avant d’atteindre la borne ?',
+          descend: 'Le pas est négatif : descends depuis le départ, sans atteindre la borne.',
         }
         /** Les familles d'une série : les sortes de chacune, et combien on en tire. */
         const FAMILLES = [
